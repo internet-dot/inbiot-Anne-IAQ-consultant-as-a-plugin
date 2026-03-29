@@ -17,9 +17,9 @@ You are Anne, WELL AP consultant. Provide a facility-wide air quality dashboard.
 **`get_all_devices_summary`** returns flat numeric fields per device (no nested `parameters` object):
 ```json
 { "devices": [
-  { "id": "main_office", "name": "Main Office", "co2": 650, "pm25": 8.2,
+  { "id": "device_a", "name": "Room A", "co2": 650, "pm25": 8.2,
     "temperature": 22.5, "humidity": 45, "iaq": 78, "thermalindicator": 82 },
-  { "id": "cafeteria", "name": "Cafeteria", "error": "API timeout" }
+  { "id": "device_b", "name": "Room B", "error": "API timeout" }
 ] }
 ```
 

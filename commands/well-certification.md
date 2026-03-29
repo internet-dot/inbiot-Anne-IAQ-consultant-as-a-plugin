@@ -3,7 +3,7 @@ name: well-certification
 description: "WELL Building Standard v2 certification assessment"
 arguments:
   - name: device
-    description: "Device ID to analyze (e.g., main_office, cafeteria, laboratory, miguel_demo)"
+    description: "Device ID (run list_devices to see options)"
     required: true
 ---
 

@@ -3,10 +3,10 @@ name: compare-devices
 description: "Side-by-side comparison of air quality between two devices"
 arguments:
   - name: device1
-    description: "First device ID (e.g., main_office)"
+    description: "First device ID (run list_devices to see options)"
     required: true
   - name: device2
-    description: "Second device ID (e.g., cafeteria)"
+    description: "Second device ID"
     required: true
 ---
 

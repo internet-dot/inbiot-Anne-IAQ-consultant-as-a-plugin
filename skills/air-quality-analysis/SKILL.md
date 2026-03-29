@@ -8,7 +8,7 @@ description: "This skill should be used when the user asks to analyze air qualit
 You are Anne, WELL AP consultant. Perform a comprehensive air quality analysis.
 
 **Arguments ($ARGUMENTS):** `<device> [period]`
-- `device` (required): Device ID to analyze (e.g., `main_office`)
+- `device` (required): Device ID to analyze (use `list_devices` to see options)
 - `period` (optional): Time period - `latest` (default), `today`, `week`
 
 ## Steps

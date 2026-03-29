@@ -3,7 +3,7 @@ name: ventilation-check
 description: "Ventilation assessment with indoor-outdoor comparison"
 arguments:
   - name: device
-    description: "Device ID to analyze (e.g., main_office, cafeteria, laboratory, miguel_demo)"
+    description: "Device ID (run list_devices to see options)"
     required: true
 ---
 

@@ -3,7 +3,7 @@ name: trend-analysis
 description: "Pattern detection and statistical analysis over a time period"
 arguments:
   - name: device
-    description: "Device ID to analyze (e.g., main_office)"
+    description: "Device ID (run list_devices to see options)"
     required: true
   - name: start_date
     description: "Start date (YYYY-MM-DD)"

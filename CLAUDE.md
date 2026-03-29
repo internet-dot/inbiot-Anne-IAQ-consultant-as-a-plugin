@@ -33,4 +33,4 @@ Users can invoke Anne's capabilities via slash commands or by asking naturally.
 | `ventilation-check <device>` | Ventilation assessment with outdoor context |
 | `daily-report [date]` | End-of-day facility summary |
 
-**Available devices:** `cafeteria`, `main_office`, `laboratory`, `miguel_demo`
+**Available devices:** Use `list_devices` to see current device IDs — they are configured on the MCP server and may change.

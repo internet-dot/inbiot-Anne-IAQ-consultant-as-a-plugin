@@ -64,11 +64,11 @@ To request a token, email **mescribano@inbiot.es**.
 
 ```
 /inbiot-anne:facility-dashboard
-/inbiot-anne:well-certification main_office
-/inbiot-anne:air-quality-analysis laboratory week
+/inbiot-anne:well-certification <device_id>
+/inbiot-anne:air-quality-analysis <device_id> week
 ```
 
-**Available devices:** `cafeteria`, `main_office`, `laboratory`, `miguel_demo`
+**Available devices:** Run `list_devices` to see current device IDs.
 
 ---
 
