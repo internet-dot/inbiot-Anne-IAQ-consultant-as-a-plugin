@@ -39,14 +39,14 @@ On Windows (PowerShell): `$env:MCP_INBIOT_TOKEN = "your-token-here"`
 
 ### 2a. Claude Code (CLI)
 
-Start `claude`, then run these **slash commands inside the session**:
+Run these commands in your terminal (not inside a Claude session):
 
-```
-/plugin marketplace add miguel-escribano/inbiot-Anne-IAQ-consultant-as-a-plugin
-/plugin install inbiot-anne@miguel-escribano-inbiot-anne-iaq-consultant-as-a-plugin
+```bash
+claude plugin marketplace add miguel-escribano/inbiot-Anne-IAQ-consultant-as-a-plugin
+claude plugin install inbiot-anne@inbiot-anne
 ```
 
-The plugin stays installed across sessions. Use `/plugin` to manage it.
+The plugin stays installed across sessions. Use `claude plugin list` to verify.
 
 ### 2b. Claude Desktop (Cowork)
 

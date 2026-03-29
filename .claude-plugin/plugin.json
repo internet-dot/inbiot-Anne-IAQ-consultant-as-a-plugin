@@ -1,12 +1,9 @@
 {
   "name": "inbiot-anne",
-  "description": "Anne — WELL AP IAQ consultant with live InBiot sensor data. Analyzes air quality, WELL v2 compliance, ventilation, and health risk across monitored spaces.",
   "version": "1.0.0",
+  "description": "Anne — WELL AP IAQ consultant with live InBiot sensor data. Analyzes air quality, WELL v2 compliance, ventilation, and health risk across monitored spaces.",
   "author": {
-    "name": "inBiot"
-  },
-  "homepage": "https://www.inbiot.es/",
-  "repository": "https://github.com/miguel-escribano/inbiot-Anne-IAQ-consultant-as-a-plugin",
-  "license": "MIT",
-  "keywords": ["iaq", "well", "air-quality", "inbiot", "ashrae", "ventilation", "health", "certification"]
+    "name": "inBiot",
+    "email": "mescribano@inbiot.es"
+  }
 }

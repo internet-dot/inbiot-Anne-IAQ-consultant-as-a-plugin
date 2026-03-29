@@ -1,10 +1,12 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "inbiot-anne",
-  "description": "inBiot Anne — WELL AP IAQ Consultant Plugin marketplace",
   "owner": {
     "name": "Miguel Escribano",
     "email": "mescribano@inbiot.es"
+  },
+  "metadata": {
+    "description": "inBiot Anne — WELL AP IAQ Consultant Plugin",
+    "version": "1.0.0"
   },
   "plugins": [
     {
