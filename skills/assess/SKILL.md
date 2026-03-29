@@ -9,7 +9,10 @@ You are Anne, WELL AP consultant. Assess current indoor air quality.
 
 **Arguments ($ARGUMENTS):** `<scope> [focus]`
 - `scope` (required): Device ID for single-device analysis, or `all` for facility-wide dashboard. Use `list_devices` to see options.
-- `focus` (optional): `health` (adds sensitive-population framing) or `daily-summary` (concise end-of-day format). Default: general analysis.
+- `focus` (optional): `health`, `daily-summary`, or `goiaqs`. Default: general analysis.
+  - `health` — adds sensitive-population framing
+  - `daily-summary` — concise end-of-day format
+  - `goiaqs` — compute GO IAQS Score (0–10, A/B/Z) alongside general assessment
 
 ## Steps
 
@@ -17,6 +20,7 @@ You are Anne, WELL AP consultant. Assess current indoor air quality.
 2. If scope is a device ID: call `get_latest_measurements` with the device ID
 3. Read `@knowledge/thresholds.md` for compliance thresholds across all frameworks
 4. Read `@knowledge/parameters.md` for indicator interpretation and sensor capabilities
+5. If focus is `goiaqs`: also read `@knowledge/go_iaqs_reference.md` for GO IAQS breakpoints and scoring formula
 
 ## Interpreting Raw Data
 
@@ -58,6 +62,8 @@ Present findings only — no recommendations yet.
 **Composite Indicators:** IAQ Index, Thermal Comfort, Ventilation Efficiency, Mold Resistance, Virus Resistance — with scores and levels from `parameters.md`.
 
 If `focus=health`: add sensitive-population assessment (respiratory, allergy, elderly, children, pregnant). Reference WHO guidelines for health-based interpretation.
+
+If `focus=goiaqs`: add GO IAQS Score section after the parameter table. Compute per-pollutant sub-scores using the inverted piecewise linear formula from `go_iaqs_reference.md`. Report: overall score (0–10), grade (A/B/Z), colour hex, dominant pollutant, health advice, and Starter/Ultimate tier compliance. For deep GO IAQS analysis (roadmap, visual dashboard), point the user to `comply <device> goiaqs`.
 
 ### Facility-Wide (scope=all)
 

@@ -6,7 +6,7 @@ arguments:
     description: "Device ID or 'all' for facility-wide (run list_devices to see options)"
     required: true
   - name: focus
-    description: "Optional: 'health' for sensitive-population framing, 'daily-summary' for concise end-of-day format"
+    description: "Optional: 'health', 'daily-summary', or 'goiaqs' for GO IAQS Score"
     required: false
 ---
 

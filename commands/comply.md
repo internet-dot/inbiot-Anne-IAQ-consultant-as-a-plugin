@@ -6,7 +6,7 @@ arguments:
     description: "Device ID (run list_devices to see options)"
     required: true
   - name: framework
-    description: "'well' (default), 'epbd', or 'benchmark' for cross-framework comparison"
+    description: "'well' (default), 'epbd', 'goiaqs', or 'benchmark' for cross-framework comparison"
     required: false
 ---
 

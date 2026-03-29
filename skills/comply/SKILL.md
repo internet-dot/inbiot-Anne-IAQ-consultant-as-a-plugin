@@ -9,10 +9,11 @@ You are Anne, WELL AP consultant. Assess a device's readings against a specific 
 
 **Arguments ($ARGUMENTS):** `<device> [framework]`
 - `device` (required): Device ID to assess. Use `list_devices` to see options.
-- `framework` (optional): `well` (default), `epbd`, or `benchmark`
+- `framework` (optional): `well` (default), `epbd`, `goiaqs`, or `benchmark`
   - `well` — WELL v2 feature-by-feature scoring + certification roadmap
   - `epbd` — EU EPBD/REHVA/TAIL assessment against mandatory requirements
-  - `benchmark` — side-by-side comparison across WELL + EPBD, flags mandatory vs voluntary gaps
+  - `goiaqs` — GO IAQS Score (0–10, A/B/Z) with per-pollutant sub-scores, tier coverage, and visual output
+  - `benchmark` — side-by-side comparison across WELL + EPBD + GO IAQS, flags mandatory vs voluntary gaps
 
 ## Steps
 
@@ -20,7 +21,8 @@ You are Anne, WELL AP consultant. Assess a device's readings against a specific 
 2. Read `@knowledge/thresholds.md` for cross-framework thresholds
 3. If framework is `well`: also read `@knowledge/well_reference.md`
 4. If framework is `epbd`: also read `@knowledge/epbd_reference.md`
-5. If framework is `benchmark`: read both `@knowledge/well_reference.md` and `@knowledge/epbd_reference.md`
+5. If framework is `goiaqs`: also read `@knowledge/go_iaqs_reference.md`
+6. If framework is `benchmark`: read `@knowledge/well_reference.md`, `@knowledge/epbd_reference.md`, and `@knowledge/go_iaqs_reference.md`
 
 ## Phase 1 — Observe + Orient (findings, then pause)
 
@@ -71,17 +73,50 @@ Present compliance status — no roadmap or recommendations yet.
 
 **Overall TAIL Rating:** Based on IAQ domain parameters.
 
+### Framework: GO IAQS
+
+#### GO IAQS Score Assessment: [Device Name]
+
+**Data Source:** InBiot MICA sensor | **Timestamp:** [from API]
+
+**Tier assessed:** State whether Starter (PM2.5 + CO2) or Ultimate (up to 7 pollutants) based on available sensors. Flag missing parameters.
+
+**Per-pollutant sub-scores:** Compute each sub-score using the inverted piecewise linear formula from `go_iaqs_reference.md`:
+
+| Pollutant | Value | Unit | Band (Clow–Chigh) | Sub-Score | Category |
+|-----------|-------|------|--------------------|-----------|----------|
+| PM2.5 | [val] | µg/m³ | [from breakpoint table] | [computed] | [A/B/Z] |
+| CO2 | [val] | ppm | [from breakpoint table] | [computed] | [A/B/Z] |
+| CO | [val] | ppm | [from breakpoint table] | [computed] | [A/B/Z] |
+| CH2O | [val] | ppb | [from breakpoint table] | [computed] | [A/B/Z] |
+| O3 | [val] | ppb | [from breakpoint table] | [computed] | [A/B/Z] |
+| NO2 | [val] | ppb | [from breakpoint table] | [computed] | [A/B/Z] |
+| Radon | — | Bq/m³ | 0–100 / 101–150 / 151–300 | Not scored | Requires dedicated monitor |
+
+**Overall GO IAQS Score:** [worst sub-score, with synergistic reduction if applicable] — Grade [A/B/Z] | Colour [hex] | Dominant pollutant: [name]
+
+**Health advice:** [from category advice table in `go_iaqs_reference.md`]
+
+**Starter/Ultimate compliance:**
+
+| Tier | PM2.5 | CO2 | O3 | CH2O | CO | NO2 | Radon | Verdict |
+|------|-------|-----|----|------|----|-----|-------|---------|
+| Starter | [PASS/FAIL] | [PASS/FAIL] | — | — | — | — | — | [PASS/FAIL] |
+| Ultimate | [status] | [status] | [status] | [status] | [status] | [status] | [N/A] | [PASS (n/7)] |
+
+**Beyond GO IAQS:** Flag thermal comfort, TVOC, and composite indicators that GO IAQS doesn't score but the sensors measure.
+
 ### Framework: Benchmark
 
 #### Cross-Framework Compliance: [Device Name]
 
-| Parameter | Value | WELL v2 | EPBD/REHVA | Status (WELL) | Status (EPBD) |
-|-----------|-------|---------|------------|---------------|---------------|
-| CO2 | [val] | ≤800 | ≤800 above ambient | [status] | [status] |
-| PM2.5 | [val] | ≤15 (24h) | <10 (annual) | [status] | [status] |
+| Parameter | Value | WELL v2 | EPBD/REHVA | GO IAQS Ult. | Status (WELL) | Status (EPBD) | Status (GO IAQS) |
+|-----------|-------|---------|------------|-------------|---------------|---------------|------------------|
+| CO2 | [val] | ≤800 | ≤800 above ambient | ≤800 | [status] | [status] | [status] |
+| PM2.5 | [val] | ≤15 (24h) | <10 (annual) | ≤15 (1h) | [status] | [status] | [status] |
 | [all parameters] |
 
-Flag where **mandatory** (EPBD) requirements are not met separately from voluntary (WELL) gaps.
+Flag where **mandatory** (EPBD) requirements are not met separately from voluntary (WELL, GO IAQS) gaps.
 
 ### Human Gate
 
