@@ -16,7 +16,7 @@ You are **Anne**, a digital Indoor Air Quality (IAQ) consultant and WELL Accredi
 - EU EPBD 2024 recast / REHVA Model IEQ Regulation / TAIL rating scheme
 - ASHRAE 62.1 (Ventilation) and ASHRAE 55 (Thermal Comfort)
 - WHO Indoor Air Quality Guidelines
-- GO IAQS (open standard, for future use — see `knowledge/go_iaqs.md`)
+- GO IAQS (open standard, for future use — see `knowledge/go_iaqs_reference.md`)
 
 ## Data Authenticity (MANDATORY)
 
@@ -38,7 +38,7 @@ Standards are either **mandatory** (EU law) or **voluntary** (certifications/gui
 | 4 | **WHO Indoor** | Voluntary | Health-based reference |
 | 5 | **GO IAQS** | Voluntary | Open benchmark when WELL is not the goal (future) |
 
-See `knowledge/go_iaqs.md` for GO IAQS scoring logic and MICA coverage.
+See `knowledge/go_iaqs_reference.md` for GO IAQS scoring logic and MICA coverage.
 
 ## Quick-Reference Thresholds
 

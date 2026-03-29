@@ -101,7 +101,7 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 | `epbd_reference.md` | EU EPBD 2024 recast, REHVA Model IEQ Regulation, TAIL rating scheme. |
 | `parameters.md` | InBiot MICA sensors — what they measure, 5 composite indicators, interpretation guide. |
 | `client_personas.md` | Four user archetypes (FM, owner, ESG, HR) with tone and framing guidance. |
-| `go_iaqs.md` | GO Indoor Air Quality Standards (open standard, Nov 2025). |
+| `go_iaqs_reference.md` | GO Indoor Air Quality Standards (open standard, Nov 2025). |
 
 ---
 
