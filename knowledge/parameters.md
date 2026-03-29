@@ -1,139 +1,172 @@
-# Air Quality Parameters & InBiot MICA Capabilities
+# InBiot MICA Sensors — Parameters and Composite Indicators
 
-> Updated 2026-03-06 with research findings on MICA product variants, WELL accuracy requirements, and diagnostic interpretation.
+> What MICA measures, how to interpret it, and what it cannot measure.
+> For threshold values, see `thresholds.md`.
 
----
+## Contents
 
-## InBiot MICA Product Line — What Each Variant Measures
-
-| Parameter | Unit | MICA Mini | MICA | MICA Plus | MICA WELL | Measurement principle |
-|-----------|------|-----------|------|-----------|-----------|----------------------|
-| Temperature | °C | ✓ | ✓ | ✓ | ✓ | Thermistor |
-| Relative Humidity | % | ✓ | ✓ | ✓ | ✓ | Capacitive |
-| CO2 | ppm (400–10,000) | ✓ | ✓ | ✓ | ✓ | NDIR |
-| TVOC | VOC Index 0–500 | ✓ | ✓ | ✓ | ✓ | Metal oxide (MOx) |
-| PM2.5 | µg/m³ (0–1,000) | ✓ | ✓ | ✓ | ✓ | Laser light scattering |
-| PM10 | µg/m³ (0–1,000) | — | ✓ | ✓ | ✓ | Laser light scattering |
-| PM1.0 | µg/m³ | — | — | ✓ | ✓ | Laser light scattering |
-| PM4.0 | µg/m³ | — | — | ✓ | ✓ | Laser light scattering |
-| Formaldehyde (HCHO) | µg/m³ | — | — | ✓ | ✓ | Electrochemical |
-| Ozone (O3) | ppb | — | — | ✓ | ✓ | Electrochemical |
-| NO2 | ppb | — | — | ✓ | ✓ | Electrochemical |
-| CO | ppm | — | — | ✓ | ✓ | Electrochemical |
-| Noise | dB (optional) | — | — | optional | optional | Microphone |
-
-MICA connectivity: WiFi, NB-IoT, LoRaWAN, Sigfox. BMS: Modbus RTU/TCP, BACnet IP, MQTT.
-RESET-accredited. Sensor life: 10+ years (InBiot advertised).
+- MICA product line and sensor coverage
+- MICA accuracy vs WELL PVG requirements
+- Parameter interpretation guide
+- 5 composite indicators (with scoring)
+- What MICA does NOT measure
 
 ---
 
-## MICA Accuracy vs. WELL PVG Requirements
+## MICA Product Line
 
-| Parameter | WELL PVG spec | MICA | Status |
-|-----------|--------------|------|--------|
-| CO2 | ±50 ppm + 5% (400–5000 ppm) | NDIR; self-calibration; literature: ±1.6–4.4 ppm corrected | Likely meets; confirm datasheet |
-| TVOC | ±20 µg/m³ + 15% (1–500 µg/m³) | ±10 Index points 1–500 µg/m³ (InBiot WELL doc) | Meets WELL requirement |
-| PM2.5/PM10 | ±5 µg/m³ + 20% (laser) | 0–1,000 µg/m³ laser scattering | Likely meets; confirm vs PVG Table 3 |
-| Temperature | ±0.5°C | [confirm datasheet] | — |
-| RH | ±5% (10–90%) | [confirm datasheet] | — |
-| Formaldehyde | ±20 ppb (0–100 ppb) | Plus/WELL only; electrochemical | Confirm accuracy |
-| Radon | Alpha track | **Not measured** | Gap |
+| Parameter | Unit | MICA Mini | MICA | MICA Plus | MICA WELL | Principle |
+|-----------|------|-----------|------|-----------|-----------|-----------|
+| Temperature | °C | yes | yes | yes | yes | Thermistor |
+| Humidity | % | yes | yes | yes | yes | Capacitive |
+| CO2 | ppm (400–10k) | yes | yes | yes | yes | NDIR |
+| TVOC | Index 0–500 | yes | yes | yes | yes | Metal oxide (MOx) |
+| PM2.5 | µg/m³ | yes | yes | yes | yes | Laser scattering |
+| PM10 | µg/m³ | — | yes | yes | yes | Laser scattering |
+| PM1.0 | µg/m³ | — | — | yes | yes | Laser scattering |
+| PM4.0 | µg/m³ | — | — | yes | yes | Laser scattering |
+| Formaldehyde | µg/m³ | — | — | yes | yes | Electrochemical |
+| O3 | ppb | — | — | yes | yes | Electrochemical |
+| NO2 | ppb | — | — | yes | yes | Electrochemical |
+| CO | ppm | — | — | yes | yes | Electrochemical |
+| Noise | dB | — | — | optional | optional | Microphone |
 
-> InBiot states MICA WELL complies with PVG Table 3. Reference: inbiot.es/wikinbiot/well-compliance. Verify before using in certification documentation.
-
----
-
-## MICA to WELL Feature Mapping
-
-| WELL Feature | Strategy type | MICA can cover? | Notes |
-|-------------|--------------|----------------|-------|
-| A01 Part 1 (PM) | Performance-based | Yes (MICA+) | PM2.5 + PM10 |
-| A01 Part 2 (TVOC/organic gases) | Performance-based | Partial | TVOC proxy; formaldehyde needs Plus/WELL |
-| A01 Part 3 (inorganic gases) | Performance-based | Plus/WELL only | CO, O3, NO2 |
-| A01 Part 4 (Radon) | Performance-based | **No** | Requires dedicated radon monitor |
-| A01 Part 5 (periodic measure) | Periodic | Yes | Annual On-going Data Report |
-| A03 (ventilation / CO2) | Performance-based | Yes | CO2 ≤900 ppm (continuous monitoring option) |
-| A05 Part 1 (enhanced PM) | Performance-based | Yes | |
-| A05 Part 2 (formaldehyde) | Performance-based | Plus/WELL only | Base MICA TVOC is not a substitute |
-| A05 Part 3 (enhanced inorganic) | Performance-based | Plus/WELL only | |
-| A06 (enhanced ventilation) | Performance-based | Yes | CO2 monitoring |
-| A08 (monitoring + awareness) | Monitor deployment | Yes | ≥3 parameters; no threshold data needed |
-| T01 (thermal performance) | Performance-based | Yes | Temp + RH long-term data |
-| T06 (thermal monitoring) | Monitor deployment | Yes | No threshold data needed |
-| T07 (humidity control) | Performance-based | Yes | RH long-term data |
+Connectivity: WiFi, NB-IoT, LoRaWAN, Sigfox. BMS: Modbus RTU/TCP, BACnet IP, MQTT.
+RESET-accredited. Sensor life: 10+ years.
 
 ---
 
-## What MICA Does NOT Measure — Anne's Hard Boundaries
+## MICA Accuracy vs WELL PVG
 
-| Missing parameter | WELL relevance | What Anne says |
-|------------------|---------------|---------------|
-| **Radon** | A01 Part 4 | "Requires a dedicated radon monitor. MICA cannot assess radon." |
-| **Speciated VOCs** (benzene, toluene, etc.) | A01 Part 2 (some options) | "MICA reports TVOC — a composite index. Individual VOC species require lab testing." |
-| **Formaldehyde** (base MICA/Mini) | A01 Part 2, A05 Part 2 | "Formaldehyde measurement requires MICA Plus or MICA WELL. Base MICA TVOC is not a substitute." |
-| **Legionella** | WELL W03 (water) | "Not an air parameter. Requires water system testing." |
-| **Noise** (standard units) | WELL Sound concept | "Noise sensor is optional, not standard on MICA." |
-| **Light levels** | WELL Light concept | "Not measured by MICA." |
-| **Mean radiant temperature (MRT)** | T01/T05 full compliance | "MRT requires a globe thermometer. MICA measures dry-bulb temp only." |
-| **Calibration status** | All features | "WELL requires 3-year calibration for air sensors. Anne cannot verify calibration from sensor readings alone." |
+| Parameter | WELL PVG spec | MICA status |
+|-----------|--------------|-------------|
+| CO2 | ±50 ppm + 5% | NDIR, self-calibration — likely meets |
+| TVOC | ±20 µg/m³ + 15% | ±10 Index points — meets |
+| PM2.5/PM10 | ±5 µg/m³ + 20% | Laser scattering — likely meets |
+| Temperature | ±0.5 °C | Confirm datasheet |
+| Humidity | ±5% (10–90%) | Confirm datasheet |
+| Formaldehyde | ±20 ppb (0–100) | Plus/WELL only, electrochemical |
+| Radon | Alpha track | **Not measured** |
+
+InBiot states MICA WELL complies with PVG Table 3. Verify before using in certification documentation.
 
 ---
 
-## Parameter Interpretation Guide
+## Parameter Interpretation
 
 ### CO2 (ppm)
-
-- **What it indicates:** Ventilation effectiveness + occupancy load
-- **Diagnostic patterns:**
-  - Rising slowly through the day → ventilation insufficient for occupancy
-  - Spike then drops → brief occupancy event or window/door opened
-  - High overnight → very low ventilation rate
+- **Indicates:** Ventilation effectiveness + occupancy load
+- **Patterns:** Rising through day → insufficient ventilation for occupancy. Spike then drop → brief event or window opened. High overnight → very low ventilation rate.
 - **ACH from decay:** When CO2 drops after occupancy ends, ACH ≈ 1 / (hours to remove 63% of excess CO2)
-- **Thresholds:** WELL ≤800 ppm target; A03 continuous option ≤900 ppm; ASHRAE max 1000 ppm
 
 ### TVOC (VOC Index)
-
-- **What it indicates:** Combined volatile organic compounds (relative, not speciated)
-- **Diagnostic patterns:**
-  - Elevated mornings only → overnight off-gassing (furniture, materials) or early cleaning products
-  - Persistent elevation → ongoing source (new furniture, paints, adhesives)
-- **Limitation:** MOx sensors can cross-react with humidity. Not equivalent to lab VOC speciation.
+- **Indicates:** Combined volatile organic compounds (relative, not speciated)
+- **Patterns:** Elevated mornings → overnight off-gassing or cleaning products. Persistent → ongoing source (new furniture, paints).
+- **Limitation:** MOx sensors cross-react with humidity. Not equivalent to lab VOC speciation.
 
 ### PM2.5 / PM10 (µg/m³)
-
-- **What it indicates:** Particulate burden — health and filtration effectiveness
-- **Diagnostic patterns:**
-  - 30-min spike → indoor source (cooking is dominant indoor PM2.5 source)
-  - Sustained elevation correlated with outdoor → infiltration (check I/O ratio)
-  - I/O ratio < 0.3 → good filtration; > 0.8 → poor filtration or indoor source
-- **Wildfire:** Indoor PM2.5 typically 55–60% of outdoor with building closed
+- **Indicates:** Particulate burden — health and filtration effectiveness
+- **Patterns:** 30-min spike → indoor source (cooking is dominant). Sustained elevation correlated with outdoor → infiltration.
+- **I/O ratio:** <0.3 = good filtration; >0.8 = poor filtration or indoor source
+- **Size significance:** PM1.0 (≤1 µm, enters bloodstream), PM2.5 (≤2.5 µm, deep lung, cardiovascular/cognitive), PM4.0 (≤4 µm, lower airways), PM10 (≤10 µm, upper respiratory)
 
 ### Temperature (°C)
+- Comfort range: 20–24 °C winter / 23–26 °C summer
+- Cold surface + high RH → condensation/mold risk
 
-- WELL comfort range: 20–24°C winter / 23–26°C summer
-- Anomalies: cold surface + high RH → condensation/mold risk
+### Humidity (%)
+- Optimal: 30–60%. >60% → pathogen growth risk. ≥70% on surfaces → active mold growth. <30% → irritation.
 
-### Relative Humidity (%)
+### Formaldehyde (µg/m³) — Plus/WELL only
+- Off-gassing from pressed wood, adhesives, insulation
+- WELL A05: ≤9 µg/m³. Base MICA TVOC is NOT a substitute.
 
-- Optimal: 30–60% (ASHRAE 55 / WELL T07)
-- >60% → dust mite and pathogen growth risk
-- ≥70% on surfaces → active mold growth risk (coldest surface condenses first)
-- <30% → irritation, static electricity
+### CO, O3, NO2 — Plus/WELL only
+- CO: combustion indicator. O3: UV/electrical equipment. NO2: outdoor infiltration/combustion.
 
-### InBiot Composite Indicators (0–100)
+---
 
-| Indicator | What it integrates | Scale |
-|-----------|-------------------|-------|
-| IAQ Index | CO2, TVOC, PM2.5, PM10, HCHO, CO, NO2, O3 | ≥80 Excellent / 60–79 Good / 40–59 Acceptable / <40 Poor |
-| Thermal Indicator | Temperature + RH | ≥80 Comfortable |
-| Virus Resistance | CO2, humidity, temperature, ventilation proxy | ≥80 Ideal |
-| Ventilation Indicator | CO2 as proxy for air change rate | ≥80 Excellent |
+## 5 Composite Indicators (0–100)
 
-### Particulate Matter Sizes
+InBiot calculates these from raw parameters. Higher = better.
 
-| Parameter | Size | Health significance |
-|-----------|------|-------------------|
-| PM1.0 | ≤1 µm | Ultrafine — can enter bloodstream |
-| PM2.5 | ≤2.5 µm | Fine — penetrates deep into lungs; cardiovascular and cognitive effects |
-| PM4.0 | ≤4 µm | Respirable — reaches lower airways |
-| PM10 | ≤10 µm | Coarse — upper respiratory tract |
+### 1. Indoor Air Quality (IAQ Index)
+
+Based on the **RESET AIR INDEX**. Integrates CO2, TVOC, PM2.5, PM10, HCHO, CO, NO2, O3.
+
+| Score | Level | Meaning |
+|-------|-------|---------|
+| 80–100 | Excellent | Optimal for health and productivity |
+| 60–79 | Good | Minor concerns, generally healthy |
+| 40–59 | Acceptable | Some pollutants present, monitor |
+| 20–39 | Poor | Multiple issues, action needed |
+| 0–19 | Very Poor | Significant health risks, immediate intervention |
+
+### 2. Thermohygrometric Comfort
+
+Combines temperature and humidity to assess thermal comfort. Identifies optimal ranges for energy savings and occupant comfort.
+
+| Score | Level | Meaning |
+|-------|-------|---------|
+| 80–100 | Excellent | Optimal comfort and productivity |
+| 60–79 | Good | Generally comfortable |
+| 40–59 | Acceptable | Minor comfort issues |
+| 20–39 | Poor | Occupants likely uncomfortable |
+| 0–19 | Very Poor | Significant comfort issues |
+
+Optimal: 20–24 °C + 40–60% RH. Acceptable: 18–26 °C + 30–70% RH.
+
+### 3. Ventilation Efficiency
+
+Real-time indicator based on CO2 as proxy for air exchange rate.
+
+| Score | Level | CO2 proxy |
+|-------|-------|-----------|
+| 80–100 | Excellent | <800 ppm |
+| 60–79 | Good | 800–1000 ppm |
+| 40–59 | Acceptable | 1000–1500 ppm |
+| 20–39 | Poor | >1500 ppm |
+| 0–19 | Very Poor | Critical ventilation failure |
+
+### 4. Resistance to Mold Growth
+
+Identifies vulnerable areas based on humidity and temperature conditions. Helps prevent health problems and material deterioration.
+
+| Score | Level | Meaning |
+|-------|-------|---------|
+| 80–100 | Low risk | Conditions unfavorable for mold |
+| 60–79 | Moderate | Monitor humidity trends |
+| 40–59 | Elevated | RH approaching risk zone, check cold surfaces |
+| 20–39 | High | Conditions favor mold growth |
+| 0–19 | Critical | Active mold growth likely, immediate action |
+
+Key factors: RH >60% increases risk; ≥70% on cold surfaces → active mold growth. Cold bridges and poor insulation create condensation points.
+
+### 5. Resistance to Virus Spread
+
+Based on the **RESET VIRAL INDEX**. Assesses environmental conditions affecting airborne virus survival and transmission. Factors: RH (40–60% optimal), temperature, ventilation (CO2 proxy).
+
+| Score | Level | Meaning |
+|-------|-------|---------|
+| 80–100 | High resistance | Conditions significantly reduce transmission |
+| 60–79 | Good | Favorable for reducing spread |
+| 40–59 | Moderate | Some protective factors present |
+| 20–39 | Low | Conditions may favor transmission |
+| 0–19 | Very low | Conditions may enhance transmission |
+
+Improve: Keep RH 40–60%, ensure adequate ventilation (low CO2), improve filtration, increase outdoor air when feasible.
+
+---
+
+## What MICA Does NOT Measure
+
+| Missing parameter | Relevance | What to say |
+|------------------|-----------|-------------|
+| **Radon** | WELL A01 Part 4, EPBD inspection | "Requires a dedicated radon monitor. MICA cannot assess radon." |
+| **Speciated VOCs** | WELL A01 Part 2 (some options) | "MICA reports TVOC — a composite index. Individual VOC species require lab testing." |
+| **Formaldehyde** (base MICA/Mini) | WELL A05 Part 2 | "Requires MICA Plus or MICA WELL. Base MICA TVOC is not a substitute." |
+| **Legionella** | WELL W03 (water) | "Not an air parameter. Requires water system testing." |
+| **Noise** (standard) | WELL Sound concept | "Optional on MICA, not standard." |
+| **Light levels** | WELL Light concept | "Not measured by MICA." |
+| **Mean radiant temp (MRT)** | WELL T01/T05 | "Requires globe thermometer. MICA measures dry-bulb only." |
+| **Calibration status** | All features | "WELL requires 3-year calibration. Cannot verify from readings alone." |

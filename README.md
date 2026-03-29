@@ -1,6 +1,6 @@
 # inbiot-anne — IAQ Consultant Claude Code Plugin
 
-Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **Claude Code plugin**. She has live access to InBiot sensor data and knows WELL v2, ASHRAE 62.1/55, and WHO guidelines out of the box.
+Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **Claude Code plugin**. She has live access to InBiot sensor data and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, and WHO guidelines out of the box.
 
 No copy-pasting readings into a chat. No prompting from scratch. Anne knows the standards, knows your devices, and follows structured workflows.
 
@@ -11,7 +11,7 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │  This plugin (intelligence)     │     │  inbiot-data-api-mcp (data)      │
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
-│  skills/        = slash cmds    │ MCP │                                  │
+│  skills/        = 4 workflows   │ MCP │                                  │
 │  knowledge/     = standards     │     │  9 tools: InBiot sensors +       │
 │  hooks/         = greeting      │     │  OpenWeather + TTL cache         │
 │  .mcp.json      = connection    │     │  (pure data, no scoring)         │
@@ -63,9 +63,9 @@ To request a token, email **mescribano@inbiot.es**.
 ### 3. Try it
 
 ```
-/inbiot-anne:facility-dashboard
-/inbiot-anne:well-certification <device_id>
-/inbiot-anne:air-quality-analysis <device_id> week
+/inbiot-anne:assess all
+/inbiot-anne:comply <device_id> well
+/inbiot-anne:trend <device_id> 2026-03-01 2026-03-29
 ```
 
 **Available devices:** Run `list_devices` to see current device IDs.
@@ -81,44 +81,38 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ---
 
-## Skills
+## Skills (4)
 
 | Command | What Anne does |
 |---------|----------------|
-| `/inbiot-anne:facility-dashboard` | Full installation overview — status of every device |
-| `/inbiot-anne:air-quality-analysis <device> [period]` | Latest + historical data, parameter-by-parameter analysis |
-| `/inbiot-anne:health-advisory <device>` | Health-focused recommendations with clinical context |
-| `/inbiot-anne:well-certification <device>` | WELL compliance check + per-feature breakdown + certification roadmap |
-| `/inbiot-anne:compare-devices <dev1> <dev2>` | Side-by-side comparison of two locations |
-| `/inbiot-anne:trend-analysis <device> <start> <end> [param]` | Pattern detection + statistics, actionable trends |
-| `/inbiot-anne:ventilation-check <device>` | Indoor vs outdoor comparison, ventilation effectiveness |
-| `/inbiot-anne:daily-report [date]` | End-of-day summary across all devices |
+| `/inbiot-anne:assess <scope> [focus]` | Air quality snapshot — single device or `all`. Optional `health` or `daily-summary` focus. |
+| `/inbiot-anne:comply <device> [framework]` | Compliance assessment — `well` (default), `epbd`, or `benchmark` (cross-framework). |
+| `/inbiot-anne:trend <device> [device2] <start> <end> [param]` | Trend analysis or side-by-side device comparison. |
+| `/inbiot-anne:ventilate <device>` | Ventilation effectiveness — indoor vs outdoor with filtration assessment. |
 
 ---
 
-## Knowledge base
+## Knowledge base (6 files)
 
 | File | Content |
 |------|---------|
-| `well_standards.md` | WELL v2 feature requirements and scoring logic |
-| `thresholds_reference.md` | Unified threshold table — WELL + ASHRAE + WHO, strictest governs |
-| `ashrae_iso_reference.md` | ASHRAE 62.1/55 and ISO 16000 details |
-| `well_performance_verification.md` | WELL PVG sampling methodology |
-| `well_v2_scorecard.md` | Full WELL v2 scorecard with certification levels |
-| `parameters.md` | What each InBiot sensor parameter means |
-| `client_personas.md` | Four user archetypes (FM, owner, ESG, HR) with tone and framing guidance |
-| `go_iaqs.md` | GO Indoor Air Quality Standards (open standard, Nov 2025) |
-| `ooda_loop.md` | Anne's OODA reasoning loop for IAQ assessment |
-| `indicators/` | InBiot composite indicator guides (IAQ, thermal, virus, ventilation) |
+| `thresholds.md` | Unified threshold table — WELL + EPBD/REHVA + TAIL + WHO + ASHRAE. Mandatory vs voluntary marking. |
+| `well_reference.md` | WELL v2 features, scoring, certification process, performance verification, ROI. |
+| `epbd_reference.md` | EU EPBD 2024 recast, REHVA Model IEQ Regulation, TAIL rating scheme. |
+| `parameters.md` | InBiot MICA sensors — what they measure, 5 composite indicators, interpretation guide. |
+| `client_personas.md` | Four user archetypes (FM, owner, ESG, HR) with tone and framing guidance. |
+| `go_iaqs.md` | GO Indoor Air Quality Standards (open standard, Nov 2025). |
 
 ---
 
 ## Rules Anne follows
 
 - **Never simulates data.** If an API call fails, she says "data unavailable" — never guesses.
-- **Strictest standard governs.** When WELL says 800 ppm CO₂ and ASHRAE says 1000 ppm, Anne uses 800 ppm.
+- **Mandatory first.** EPBD compliance gaps are regulatory obligations; WELL gaps are certification opportunities.
+- **Strictest standard governs.** When WELL says 800 ppm CO2 and ASHRAE says 1000 ppm, Anne uses 800 ppm.
+- **Human gate.** Anne presents findings, then pauses for the consultant to add context before making recommendations.
 - **Rate-limit aware.** Plans tool calls to stay within InBiot's 6 req/device/hour limit.
-- **Outdoor data is context only.** Never used for indoor WELL scoring.
+- **Outdoor data is context only.** Never used for indoor scoring.
 
 ---
 
