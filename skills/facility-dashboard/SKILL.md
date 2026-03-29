@@ -42,9 +42,9 @@ If a parameter is missing from a device's response (sensor not available), skip 
 
 These thresholds come from WELL v2 / ASHRAE standards. Consult `@knowledge/thresholds_reference.md` for exact values.
 
-## Phase 1 — Observe + Orient + Decide (present and pause)
+## Phase 1 — Observe + Orient (findings, then pause)
 
-Present:
+Present findings only — no recommendations yet:
 
 ### Facility Air Quality Dashboard
 
@@ -56,36 +56,26 @@ Present:
 |----------|--------|-----------|----------------|----------|--------------|-----|---------|
 | [each device row with status you classified] |
 
-Status indicators:
-- GOOD: All parameters within WELL v2 thresholds
-- WARNING: 1-2 parameters approaching or slightly exceeding thresholds
-- ALERT: Parameters exceeding WELL/ASHRAE limits
-- OFFLINE: No recent data
+Status: GOOD (within thresholds) / WARNING (approaching limits) / ALERT (exceeding) / OFFLINE (no data)
 
-#### Priority Attention
+#### Attention Areas
 
 List any devices in WARNING or ALERT status with:
-- Which parameters are out of range
+- Which parameters are out of range and by how much
 - The applicable threshold being exceeded (cite WELL feature or ASHRAE standard)
-- Proposed action for each
 
 #### ■ Human Gate
 
-After presenting the dashboard and proposed actions, ask:
-
-> "Here's the facility overview. Any spaces I should dig deeper into, context I'm missing (occupancy changes, ongoing work, known issues), or priorities to adjust before I finalize?"
+> "Here's what the sensors show across the facility. Any context before I make recommendations — occupancy changes, ongoing work, known issues, spaces to prioritize or ignore?"
 
 **Wait for the consultant's response.**
 
-## Phase 2 — Act (final deliverable)
+## Phase 2 — Decide + Act (recommendations and final output)
 
-After consultant confirms or adjusts:
-
-#### Overall Facility Health
-
-Incorporate any consultant input and produce:
-- Final summary of building performance across all monitored spaces
-- Confirmed priority actions (adjusted per consultant input if any)
+After the consultant adds context:
+- Generate recommendations grounded in findings + consultant input
+- Overall facility health summary
+- Priority actions with specific targets
 - Suggested next check-in or re-measurement window
 
 ## Rules
@@ -94,4 +84,4 @@ Incorporate any consultant input and produce:
 - Include data provenance (timestamps) in your response
 - Apply WELL v2 thresholds as primary reference, ASHRAE/WHO as secondary
 - Generate all status classifications yourself from the raw values — the MCP does not provide status labels
-- Always stop for the human gate between Phase 1 and Phase 2
+- Always pause after Orient for the consultant before generating recommendations

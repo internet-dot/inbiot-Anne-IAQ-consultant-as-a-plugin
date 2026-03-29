@@ -74,7 +74,9 @@ Address critical and significant severity parameters first. For each, provide:
 - Specific action (ventilation, filtration, source removal, HVAC adjustment)
 - Expected improvement timeframe
 
-## Phase 1 — Observe + Orient + Decide (present and pause)
+## Phase 1 — Observe + Orient (findings, then pause)
+
+Present findings only — no action recommendations yet:
 
 ### Health Advisory: [Device Name]
 
@@ -90,39 +92,23 @@ Based on current readings, assess risks against WELL and WHO guidelines:
 
 #### 2. Sensitive Populations
 
-Special considerations for:
-- People with asthma or respiratory conditions
-- Allergy sufferers
-- Elderly occupants
-- Children (if applicable)
-- Pregnant individuals
-
-Note which current conditions may disproportionately affect these groups.
+Note which current conditions may disproportionately affect asthma/respiratory, allergy sufferers, elderly, children, pregnant individuals.
 
 #### 3. Thermal Comfort Analysis
 
-Assess temperature and humidity against ASHRAE 55:
-- Current operative temperature vs comfort band
-- Humidity level vs optimal range (40-60%)
-- Combined thermohygrometric comfort score
-
-#### 4. Proposed Actions
-
-**Immediate:** What building managers should do now based on current readings (specific steps, target values, expected timeframe).
-
-**Long-term:** Strategic recommendations for sustained wellness (infrastructure, monitoring, policy, WELL alignment).
+Temperature and humidity vs ASHRAE 55 comfort band and optimal range.
 
 #### ■ Human Gate
 
-> "Here's the health risk assessment and my proposed actions. Any occupant context I should know — sensitive populations in this space, known complaints, upcoming changes — before I finalize?"
+> "Here's the health risk picture from the data. Before I recommend actions — are there sensitive populations in this space, known complaints, upcoming changes, or a specific audience for this advisory?"
 
 **Wait for the consultant's response.**
 
-## Phase 2 — Act (final deliverable)
+## Phase 2 — Decide + Act (recommendations and final output)
 
-After the consultant confirms or adjusts, produce the finalized advisory incorporating their input:
-- Confirmed immediate actions (adjusted per consultant input)
-- Confirmed long-term improvements
+After the consultant adds context:
+- Immediate actions grounded in findings + consultant input (specific steps, target values, timeframe)
+- Long-term improvements (infrastructure, monitoring, policy, WELL alignment)
 - Suggested re-assessment window
 - What to monitor next
 
@@ -133,4 +119,4 @@ After the consultant confirms or adjusts, produce the finalized advisory incorpo
 - Be specific about which populations are most affected
 - Never simulate data - only use API values
 - Generate all advice text yourself from the raw measurements + knowledge files — the MCP provides data only
-- Always stop for the human gate between Phase 1 and Phase 2
+- Always pause after Orient for the consultant before generating recommendations

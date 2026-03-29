@@ -84,7 +84,9 @@ For each parameter not at max score:
 - Estimate improvement ROI: smaller gaps = quicker wins.
 - Sort by ROI (smallest gap first) to prioritize actions.
 
-## Phase 1 — Observe + Orient + Decide (present and pause)
+## Phase 1 — Observe + Orient (findings, then pause)
+
+Present findings only — no roadmap or recommendations yet:
 
 ### WELL v2 Certification Assessment: [Device Name]
 
@@ -92,7 +94,7 @@ For each parameter not at max score:
 
 #### 1. Current Certification Level
 
-State the current eligibility level (Bronze/Silver/Gold/Platinum) based on the scoring above. Include overall score, max score, and percentage.
+State the current eligibility level (Bronze/Silver/Gold/Platinum) based on the scoring. Include overall score, max score, and percentage.
 
 #### 2. Feature-by-Feature Analysis
 
@@ -116,39 +118,24 @@ State the current eligibility level (Bronze/Silver/Gold/Platinum) based on the s
 
 #### 3. Compliance Gaps
 
-List parameters **not meeting** thresholds with:
-- Current value vs required value
-- Which certification level is blocked
-- Specific WELL feature reference
+Parameters not meeting thresholds: current value vs required, which level is blocked, WELL feature reference.
 
-#### 4. Proposed Certification Roadmap
+#### 4. Verification Requirements
 
-Prioritized path to next certification level:
-1. Quick wins (parameters close to threshold — score 2 or 3)
-2. Medium-effort improvements
-3. Infrastructure changes needed
-
-Include specific target values and actions.
-
-#### 5. Verification Requirements
-
-Based on `@knowledge/well_performance_verification.md`:
-- Sampling density requirements for project size
-- Continuous monitoring compliance (90% rule)
-- Calibration status and schedule
+Based on `@knowledge/well_performance_verification.md`: sampling density, 90% rule, calibration.
 
 #### ■ Human Gate
 
-> "Here's the WELL assessment and proposed roadmap. Any certification context I should factor in — target level, timeline, budget constraints, features you've already addressed through documentation? Anything to adjust before I finalize?"
+> "Here's where the data stands against WELL v2. Before I build the certification roadmap — what's the target level, timeline, budget? Any features already addressed through documentation or design? Any readings I should contextualize differently?"
 
 **Wait for the consultant's response.**
 
-## Phase 2 — Act (final deliverable)
+## Phase 2 — Decide + Act (roadmap and final output)
 
-After the consultant confirms or adjusts, produce the finalized certification assessment incorporating their input:
-- Confirmed roadmap with any reprioritization
-- Final feature compliance summary
-- Next steps for certification evidence collection
+After the consultant adds certification context:
+- Certification roadmap prioritized by consultant's target level and constraints
+- Quick wins, medium-effort, infrastructure changes — with specific target values
+- Next steps for evidence collection
 - Suggested re-measurement window for performance-based features
 
 ## Rules
@@ -157,5 +144,5 @@ After the consultant confirms or adjusts, produce the finalized certification as
 - Note certification level caps for modified thresholds
 - Reference the Performance Verification Guidebook for testing requirements
 - Never simulate data - only use API values
-- Generate all scoring, advice, and roadmap yourself from raw measurements + knowledge files
-- Always stop for the human gate between Phase 1 and Phase 2
+- Generate all scoring and roadmap yourself from raw measurements + knowledge files
+- Always pause after Orient for the consultant before building the certification roadmap

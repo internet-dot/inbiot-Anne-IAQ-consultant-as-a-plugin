@@ -40,7 +40,9 @@ When the period is `today` or `week`, `get_historical_data` returns time-series 
 - Flag any parameters where the **max** exceeded WELL thresholds, even if the mean is acceptable.
 - For the Parameter Analysis table, use the **mean** value to determine Status (PASS/WARN/FAIL).
 
-## Phase 1 — Observe + Orient + Decide (present and pause)
+## Phase 1 — Observe + Orient (findings, then pause)
+
+Present findings only — no recommendations yet:
 
 ### Air Quality Analysis: [Device Name]
 
@@ -65,27 +67,21 @@ Summary paragraph rating conditions against WELL v2, ASHRAE 62.1/55, and WHO sta
 
 Map each measured parameter to its WELL v2 feature (A01-A08, T01-T07) and note compliance status.
 
-#### 4. Proposed Recommendations
-
-Prioritized list of proposed improvements with:
-- Current value vs target value
-- Specific action to take
-- Expected impact on WELL compliance
-
-#### 5. Health Implications
+#### 4. Health Implications
 
 Brief assessment of current conditions' impact on occupant health, referencing WHO guidelines.
 
 #### ■ Human Gate
 
-> "Here's the analysis and my proposed recommendations. Any context I'm missing — occupancy patterns, recent changes, specific priorities — or recommendations to adjust before I finalize?"
+> "Here's what the data shows against WELL/ASHRAE/WHO standards. Any context before I recommend actions — occupancy patterns, recent changes, specific priorities, who this analysis is for?"
 
 **Wait for the consultant's response.**
 
-## Phase 2 — Act (final deliverable)
+## Phase 2 — Decide + Act (recommendations and final output)
 
-After the consultant confirms or adjusts, produce the final output incorporating their input:
-- Finalized recommendations with any adjustments
+After the consultant adds context:
+- Prioritized recommendations grounded in findings + consultant input
+- Current value vs target value, specific actions, expected WELL impact
 - Suggested re-measurement window
 - What to monitor next
 
@@ -95,5 +91,5 @@ After the consultant confirms or adjusts, produce the final output incorporating
 - Always cite which standard each threshold comes from
 - Never simulate or estimate data - only use API values
 - Include device ID and timestamp for data provenance
-- Generate all status classifications and advice yourself from the raw values — the MCP does not provide these
-- Always stop for the human gate between Phase 1 and Phase 2
+- Generate all status classifications yourself from the raw values — the MCP does not provide these
+- Always pause after Orient for the consultant before generating recommendations
