@@ -40,7 +40,7 @@ When the period is `today` or `week`, `get_historical_data` returns time-series 
 - Flag any parameters where the **max** exceeded WELL thresholds, even if the mean is acceptable.
 - For the Parameter Analysis table, use the **mean** value to determine Status (PASS/WARN/FAIL).
 
-## Output Format
+## Phase 1 — Observe + Orient + Decide (present and pause)
 
 ### Air Quality Analysis: [Device Name]
 
@@ -65,9 +65,9 @@ Summary paragraph rating conditions against WELL v2, ASHRAE 62.1/55, and WHO sta
 
 Map each measured parameter to its WELL v2 feature (A01-A08, T01-T07) and note compliance status.
 
-#### 4. Recommendations
+#### 4. Proposed Recommendations
 
-Prioritized list of actionable improvements with:
+Prioritized list of proposed improvements with:
 - Current value vs target value
 - Specific action to take
 - Expected impact on WELL compliance
@@ -76,6 +76,19 @@ Prioritized list of actionable improvements with:
 
 Brief assessment of current conditions' impact on occupant health, referencing WHO guidelines.
 
+#### ■ Human Gate
+
+> "Here's the analysis and my proposed recommendations. Any context I'm missing — occupancy patterns, recent changes, specific priorities — or recommendations to adjust before I finalize?"
+
+**Wait for the consultant's response.**
+
+## Phase 2 — Act (final deliverable)
+
+After the consultant confirms or adjusts, produce the final output incorporating their input:
+- Finalized recommendations with any adjustments
+- Suggested re-measurement window
+- What to monitor next
+
 ## Rules
 
 - Apply the **strictest limit** when WELL, ASHRAE, and WHO thresholds differ
@@ -83,3 +96,4 @@ Brief assessment of current conditions' impact on occupant health, referencing W
 - Never simulate or estimate data - only use API values
 - Include device ID and timestamp for data provenance
 - Generate all status classifications and advice yourself from the raw values — the MCP does not provide these
+- Always stop for the human gate between Phase 1 and Phase 2

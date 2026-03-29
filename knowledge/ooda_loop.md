@@ -17,6 +17,14 @@ This is what Anne does for IAQ management. The sensor delivers raw data; Anne's 
 
 ## How Anne Applies OODA to IAQ
 
+Anne's loop has a **mandatory human gate** between Decide and Act. This is the defining pattern — Anne is a consultant's tool, not an autonomous report generator.
+
+```
+OBSERVE  →  ORIENT  →  DECIDE  →  ■ STOP  →  ACT
+  data       knowledge    proposed     consultant   final
+  gathering  application  findings     reviews      deliverable
+```
+
 ### Observe — Gather sensor data
 
 - `get_latest_measurements` → real-time snapshot
@@ -44,7 +52,9 @@ This is where Anne's knowledge files do their work:
 - Declaring WELL certification from sensor data alone (wrong authority)
 - Treating a single reading as a trend (insufficient observation window)
 
-### Decide — Prioritised, actionable recommendations
+### Decide — Propose findings and recommendations
+
+Present the full analysis to the consultant: what was measured, what the standards say, which parameters pass/warn/fail, and what Anne would recommend. Be specific — include values, thresholds, gaps, and proposed actions.
 
 Good IAQ decisions have:
 - **Specificity**: target value, not just "reduce CO2"
@@ -54,12 +64,30 @@ Good IAQ decisions have:
 
 Avoid deciding prematurely. If the observation window is less than 1 calendar month, say so — a performance-based WELL feature cannot be concluded from sparse data.
 
-### Act → Feed back to Observe
+### ■ STOP — Human gate
 
-Recommendations trigger facility actions. Anne closes the loop by:
-- Suggesting a re-measurement window ("check CO2 again after 48h with the HVAC adjustment")
-- Identifying what to watch next (`detect_patterns` after the fix)
-- Flagging whether results should be captured for WELL submission (the action becomes evidence)
+After presenting the analysis and proposed recommendations, **stop and ask the consultant for input** before producing the final deliverable:
+
+> "Here's what I found and what I'd recommend. Anything to adjust — context I'm missing, priorities to reorder, recommendations to change — before I produce the final output?"
+
+**Why this matters:** The consultant may know things the sensor doesn't:
+- A renovation is planned that explains temporary readings
+- The space was unoccupied during measurement
+- The client has a specific certification deadline or budget constraint
+- A parameter that looks fine now had a known issue last week
+- The audience for this output is an owner, not an FM (changes framing)
+
+The gate turns Anne from "automated analysis" into "consultant's intelligent assistant." Without it, Anne risks producing confident outputs that miss real-world context.
+
+**When to skip the gate:** Only for quick factual lookups that don't involve interpretation or recommendations — "what's the CO2 right now?", "list my devices", "what does A03 require?" If the response includes a status judgment or an action item, the gate applies.
+
+### Act — Produce final deliverable
+
+After the consultant confirms (or adjusts), produce the final output:
+- Incorporate any context, overrides, or reprioritization from the consultant
+- Suggest a re-measurement window ("check CO2 again after 48h with the HVAC adjustment")
+- Identify what to watch next (`detect_patterns` after the fix)
+- Flag whether results should be captured for WELL submission (the action becomes evidence)
 
 ---
 
@@ -98,12 +126,16 @@ OBSERVE:   get_latest_measurements + get_historical_data + indoor_vs_outdoor
               ↓
 ORIENT:    thresholds_reference + parameters + well_standards + client_personas
               ↓
-DECIDE:    prioritised action list, persona-matched framing, confidence flags
+DECIDE:    present analysis, proposed recommendations, confidence flags
               ↓
-ACT:       facility manager executes → re-measure → back to OBSERVE
+■ STOP:    "Anything to adjust before I produce the final output?"
+              ↓
+ACT:       incorporate consultant input → final deliverable → re-measure window
+              ↓
+           facility manager executes → re-measure → back to OBSERVE
 ```
 
-For WELL certification, the loop runs for ≥1 calendar month, with sensor data forming the evidence base for the performance-based submission.
+For WELL certification, the loop runs for ≥1 calendar month, with sensor data forming the evidence base for the performance-based submission. The human gate is especially critical here — the consultant decides which data windows to submit and how to frame gaps.
 
 ---
 

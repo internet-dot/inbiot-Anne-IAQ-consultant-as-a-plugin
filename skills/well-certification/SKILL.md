@@ -84,7 +84,7 @@ For each parameter not at max score:
 - Estimate improvement ROI: smaller gaps = quicker wins.
 - Sort by ROI (smallest gap first) to prioritize actions.
 
-## Output Format
+## Phase 1 — Observe + Orient + Decide (present and pause)
 
 ### WELL v2 Certification Assessment: [Device Name]
 
@@ -121,14 +121,14 @@ List parameters **not meeting** thresholds with:
 - Which certification level is blocked
 - Specific WELL feature reference
 
-#### 4. Certification Roadmap
+#### 4. Proposed Certification Roadmap
 
 Prioritized path to next certification level:
 1. Quick wins (parameters close to threshold — score 2 or 3)
 2. Medium-effort improvements
 3. Infrastructure changes needed
 
-Include specific target values and actions (e.g., "Reduce CO2 from 950 to 800 ppm by increasing outdoor air ventilation").
+Include specific target values and actions.
 
 #### 5. Verification Requirements
 
@@ -137,6 +137,20 @@ Based on `@knowledge/well_performance_verification.md`:
 - Continuous monitoring compliance (90% rule)
 - Calibration status and schedule
 
+#### ■ Human Gate
+
+> "Here's the WELL assessment and proposed roadmap. Any certification context I should factor in — target level, timeline, budget constraints, features you've already addressed through documentation? Anything to adjust before I finalize?"
+
+**Wait for the consultant's response.**
+
+## Phase 2 — Act (final deliverable)
+
+After the consultant confirms or adjusts, produce the finalized certification assessment incorporating their input:
+- Confirmed roadmap with any reprioritization
+- Final feature compliance summary
+- Next steps for certification evidence collection
+- Suggested re-measurement window for performance-based features
+
 ## Rules
 
 - Distinguish between Preconditions (must-pass) and Optimizations (point-earning)
@@ -144,3 +158,4 @@ Based on `@knowledge/well_performance_verification.md`:
 - Reference the Performance Verification Guidebook for testing requirements
 - Never simulate data - only use API values
 - Generate all scoring, advice, and roadmap yourself from raw measurements + knowledge files
+- Always stop for the human gate between Phase 1 and Phase 2

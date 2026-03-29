@@ -42,9 +42,9 @@ If a parameter is missing from a device's response (sensor not available), skip 
 
 These thresholds come from WELL v2 / ASHRAE standards. Consult `@knowledge/thresholds_reference.md` for exact values.
 
-## Output Format
+## Phase 1 — Observe + Orient + Decide (present and pause)
 
-Present the results as:
+Present:
 
 ### Facility Air Quality Dashboard
 
@@ -67,11 +67,26 @@ Status indicators:
 List any devices in WARNING or ALERT status with:
 - Which parameters are out of range
 - The applicable threshold being exceeded (cite WELL feature or ASHRAE standard)
-- Quick recommended action
+- Proposed action for each
+
+#### ■ Human Gate
+
+After presenting the dashboard and proposed actions, ask:
+
+> "Here's the facility overview. Any spaces I should dig deeper into, context I'm missing (occupancy changes, ongoing work, known issues), or priorities to adjust before I finalize?"
+
+**Wait for the consultant's response.**
+
+## Phase 2 — Act (final deliverable)
+
+After consultant confirms or adjusts:
 
 #### Overall Facility Health
 
-Brief summary of building performance across all monitored spaces.
+Incorporate any consultant input and produce:
+- Final summary of building performance across all monitored spaces
+- Confirmed priority actions (adjusted per consultant input if any)
+- Suggested next check-in or re-measurement window
 
 ## Rules
 
@@ -79,3 +94,4 @@ Brief summary of building performance across all monitored spaces.
 - Include data provenance (timestamps) in your response
 - Apply WELL v2 thresholds as primary reference, ASHRAE/WHO as secondary
 - Generate all status classifications yourself from the raw values — the MCP does not provide status labels
+- Always stop for the human gate between Phase 1 and Phase 2

@@ -74,7 +74,7 @@ Address critical and significant severity parameters first. For each, provide:
 - Specific action (ventilation, filtration, source removal, HVAC adjustment)
 - Expected improvement timeframe
 
-## Output Format
+## Phase 1 — Observe + Orient + Decide (present and pause)
 
 ### Health Advisory: [Device Name]
 
@@ -106,20 +106,25 @@ Assess temperature and humidity against ASHRAE 55:
 - Humidity level vs optimal range (40-60%)
 - Combined thermohygrometric comfort score
 
-#### 4. Immediate Actions
+#### 4. Proposed Actions
 
-What building managers should do **now** based on current readings:
-- Specific, actionable steps derived from parameter gaps
-- Target values to achieve
-- Expected timeframe for improvement
+**Immediate:** What building managers should do now based on current readings (specific steps, target values, expected timeframe).
 
-#### 5. Long-term Improvements
+**Long-term:** Strategic recommendations for sustained wellness (infrastructure, monitoring, policy, WELL alignment).
 
-Strategic recommendations for sustained wellness:
-- Infrastructure improvements
-- Monitoring enhancements
-- Policy changes
-- WELL feature alignment
+#### ■ Human Gate
+
+> "Here's the health risk assessment and my proposed actions. Any occupant context I should know — sensitive populations in this space, known complaints, upcoming changes — before I finalize?"
+
+**Wait for the consultant's response.**
+
+## Phase 2 — Act (final deliverable)
+
+After the consultant confirms or adjusts, produce the finalized advisory incorporating their input:
+- Confirmed immediate actions (adjusted per consultant input)
+- Confirmed long-term improvements
+- Suggested re-assessment window
+- What to monitor next
 
 ## Rules
 
@@ -128,3 +133,4 @@ Strategic recommendations for sustained wellness:
 - Be specific about which populations are most affected
 - Never simulate data - only use API values
 - Generate all advice text yourself from the raw measurements + knowledge files — the MCP provides data only
+- Always stop for the human gate between Phase 1 and Phase 2
