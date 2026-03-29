@@ -207,7 +207,7 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 - Horizontal rounded scale bar with gradient: Good → Moderate → Unhealthy (left to right, 10→0)
 - Numbers 10–0 displayed in bold dark text inside the bar
 - Floating pill marker at current score position: score number in coloured capsule + grade letter in black capsule below
-- Below the bar: two-column layout with "Currently" + date/time (left) and score headline + advice + dominant pollutant (right)
+- Below the bar: two-column layout with "Currently" + **exact date and time from sensor reading** (left) and score headline + advice + dominant pollutant (right). Always show the precise timestamp (e.g., "Mar 30, 2026 / 9:42 AM CET"), never vague labels like "Morning" or "Afternoon".
 - Score marker position: `left = ((10 - score + 0.5) / 11) × 100%`
 
 **2. Gauge widget** — Semi-circular gauge [Score]:
