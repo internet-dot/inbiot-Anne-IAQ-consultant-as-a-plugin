@@ -8,13 +8,13 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 
 ```
 ┌─────────────────────────────────┐     ┌──────────────────────────────────┐
-│  This plugin (intelligence)     │     │  MCP Server (data)               │
-│                                 │     │                                  │
-│  agents/anne.md  = persona      │────>│  14 tools returning JSON from    │
-│  skills/        = slash cmds    │ MCP │  InBiot sensors + OpenWeather    │
-│  knowledge/     = standards     │     │  + WELL compliance engine        │
-│  hooks/         = greeting      │     │  + TTL cache (rate limit safe)   │
-│  .mcp.json      = connection    │     │                                  │
+│  This plugin (intelligence)     │     │  inbiot-data-api-mcp (data)      │
+│                                 │     │  github.com/miguel-escribano/    │
+│  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
+│  skills/        = slash cmds    │ MCP │                                  │
+│  knowledge/     = standards     │     │  14 tools: InBiot sensors +      │
+│  hooks/         = greeting      │     │  OpenWeather + WELL compliance   │
+│  .mcp.json      = connection    │     │  engine + TTL cache              │
 └─────────────────────────────────┘     └──────────────────────────────────┘
 ```
 
@@ -106,6 +106,9 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 | `well_performance_verification.md` | WELL PVG sampling methodology |
 | `well_v2_scorecard.md` | Full WELL v2 scorecard with certification levels |
 | `parameters.md` | What each InBiot sensor parameter means |
+| `client_personas.md` | Four user archetypes (FM, owner, ESG, HR) with tone and framing guidance |
+| `go_iaqs.md` | GO Indoor Air Quality Standards (open standard, Nov 2025) |
+| `ooda_loop.md` | Anne's OODA reasoning loop for IAQ assessment |
 | `indicators/` | InBiot composite indicator guides (IAQ, thermal, virus, ventilation) |
 
 ---
@@ -121,6 +124,7 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ## Links
 
+- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (sensors + WELL engine)
 - [InBiot](https://www.inbiot.es/) — Air quality monitoring devices
 - [My inBiot Platform](https://my.inbiot.es) — Device management and API credentials
 - [WELL Building Standard](https://www.wellcertified.com/) — Certification program

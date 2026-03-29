@@ -1,11 +1,11 @@
 {
   "mcpServers": {
-    "inbiot-anne-plugin": {
+    "inbiot-data-api-mcp": {
       "command": "npx",
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.miguel-escribano.com/inbiot-mcp-for-Anne-IAQ-consultant-as-a-plugin/sse",
+        "https://mcp.miguel-escribano.com/inbiot-data-api-mcp/sse",
         "--header",
         "X-MCP-Token: ${MCP_INBIOT_TOKEN}"
       ]

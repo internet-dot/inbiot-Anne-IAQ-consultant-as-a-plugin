@@ -1,6 +1,5 @@
 # Client Personas — Who Uses Anne and What They Need
 
-> Research basis: findings/02_client_personas_findings.md (2026-03-06)
 > Use this file to calibrate tone, emphasis, and output format for each conversation.
 
 ---

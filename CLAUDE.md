@@ -8,7 +8,7 @@ This session has the **inbiot-anne** Claude Code plugin loaded.
 
 ## MCP requirement
 
-All sensor data comes from the remote InBiot MCP server. You must set the token before Anne can call any tools:
+All sensor data comes from the **inbiot-data-api-mcp** MCP server ([github.com/miguel-escribano/inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp)). You must set the token before Anne can call any tools:
 
 ```bash
 export MCP_INBIOT_TOKEN=your-token-here
