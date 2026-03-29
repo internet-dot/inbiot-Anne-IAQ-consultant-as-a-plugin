@@ -96,72 +96,81 @@ When displaying the score, pair with category-appropriate advice. [Score] [Sim]
 
 ### Calculation methodology
 
-**Multi-pollutant, worst-score-wins.** Each measured pollutant gets its own sub-score (0–10) via piecewise linear interpolation between concentration breakpoints. The overall score equals the **lowest** pollutant sub-score, with one additional rule: [Score] [Sim]
+**Step 1 — Per-pollutant sub-score.** Each measured pollutant gets its own sub-score (0–10) via inverted piecewise linear interpolation. The formula produces an integer: higher concentration → lower score. [WP]
 
-**Synergistic-effects logic:** When two or more pollutant sub-scores fall in the **same Moderate or Unhealthy value**, the overall score is reduced by 1 (i.e. total = shared value − 1). This conservative adjustment reflects that combined exposure is worse than individual exposure. [Score] [Sim]
+```
+I = round( Ihigh − ((Ihigh − Ilow) / (Chigh − Clow)) × (C − Clow) )
+```
 
-**Dominant pollutant:** The pollutant(s) with the lowest sub-score are identified as the dominant pollutant(s) — this tells the user what to fix. [Sim]
+Where: C = measured concentration, Clow/Chigh = concentration band boundaries, Ihigh/Ilow = score band boundaries. If C < Clow of the best band, I = 10. If C > Chigh of the worst band, I = 0. [WP]
+
+**Step 2 — Overall score = worst sub-score.** The lowest pollutant sub-score becomes the overall GO IAQS Score. [Score] [Sim]
+
+**Step 3 — Synergistic-effects logic.** When all available pollutant sub-scores that fall in the Moderate or Unhealthy range share the **same integer value**, the overall score is reduced by 1 (total = shared value − 1). This conservative adjustment reflects that combined exposure is worse than individual exposure. [WP] [Sim]
+
+**Step 4 — Dominant pollutant.** The pollutant(s) with the lowest sub-score are reported as the dominant pollutant(s) — this tells the user what to fix. [Sim]
 
 ### Score breakpoint tables
 
-The per-pollutant breakpoints define how a raw concentration maps to a 0–10 sub-score via piecewise linear interpolation using the standard AQI formula:
+Source: White Paper v1.0, Appendix A (pp. 79) and Appendix D (pp. 82–83). [WP]
 
-```
-I = ((Ihigh - Ilow) / (Chigh - Clow)) × (C - Clow) + Ilow
-```
+#### Concentration bands per pollutant
 
-Where C = measured concentration, Clow/Chigh = concentration breakpoints, Ilow/Ihigh = score breakpoints. [WP]
+| Pollutant | Unit | Good (A) | Moderate (B) | Unhealthy (Z) | Source |
+|-----------|------|----------|-------------|---------------|--------|
+| **PM2.5** | µg/m³ | 0 – 10 | 11 – 25 | 26 – 100 | [WP] Aligned with TAIL [Score] |
+| **CO2** | ppm | 450 – 800 | 801 – 1400 | 1401 – 5000 | [WP] Good boundary = Ultimate limit [Score] |
+| **CO** | ppm | 0 – 1.7 | 1.8 – 9.0 | 9.1 – 31 | [WP] Good boundary = HK Excellent Class [WP] |
+| **CH2O** | ppb | 0 – 27 | 28 – 100 | 101 – 500 | [WP] Good boundary = Ultimate limit [Score] |
+| **O3** | ppb | 0 – 25 | 26 – 100 | 101 – 300 | [WP] Precautionary ~½ of WHO 8h [WP] |
+| **NO2** | ppb | 0 – 21 | 22 – 100 | 101 – 250 | [WP] WHO 8h TWA + HK Excellent [WP] |
+| **Radon** | Bq/m³ | 0 – 100 | 101 – 150 | 151 – 300 | [WP] Good boundary = Ultimate limit [Score] |
 
-Key design principles for the breakpoints [Score]:
-- The **lower limit of Good (score 8)** is set at the GO IAQS Ultimate threshold for CO2 (800 ppm), CH2O (27 ppb), and Rn (100 Bq/m³).
-- For PM2.5, the breakpoints are **real-time protective** and differ from the time-averaged Starter/Ultimate limits.
-- The breakpoints are tuned for **immediate occupant awareness**, not compliance reporting.
-- Official notifications and reports are triggered only by the **time-averaged** Starter or Ultimate limits being exceeded (e.g., PM2.5 > 15 µg/m³ on a 1-hour average). [Score]
+#### Score bands (index scale)
 
-#### GO IAQS Starter breakpoints (PM2.5 + CO2)
+| Category | Grade | Score range (Ihigh – Ilow) | Source |
+|----------|-------|---------------------------|--------|
+| Good | A | 10 – 8 | [WP] |
+| Moderate | B | 7 – 4 | [WP] |
+| Unhealthy | Z | 3 – 0 | [WP] |
 
-<!-- TODO: Fill from White Paper v1.0, Table X (exact table reference TBD) -->
-<!-- Verified data point from AirGradient simulator: PM2.5=12 µg/m³ → sub-score 7; CO2=950 ppm → sub-score 6 -->
+#### Worked calculation example
 
-**PM2.5 (µg/m³) → sub-score:**
+**Given:** PM2.5 = 12 µg/m³, CO2 = 950 ppm (Starter tier, 2 pollutants)
 
-| Score | Clow | Chigh | Source |
-|-------|------|-------|--------|
-| 10 | 0 | — | [WP] |
-| 9 | — | — | [WP] |
-| 8 | — | — | [WP] |
-| 7 | — | — | [WP] — verified: 12 µg/m³ = score 7 [Sim] |
-| 6 | — | — | [WP] |
-| 5 | — | — | [WP] |
-| 4 | — | — | [WP] |
-| 3 | — | — | [WP] |
-| 2 | — | — | [WP] |
-| 1 | — | — | [WP] |
-| 0 | — | ∞ | [WP] |
+**PM2.5 sub-score:** 12 falls in Moderate band (11–25). Ihigh=7, Ilow=4, Clow=11, Chigh=25.
+`I = round(7 − ((7−4)/(25−11)) × (12−11)) = round(7 − 0.214) = round(6.786) = 7`
 
-**CO2 (ppm) → sub-score:**
+**CO2 sub-score:** 950 falls in Moderate band (801–1400). Ihigh=7, Ilow=4, Clow=801, Chigh=1400.
+`I = round(7 − ((7−4)/(1400−801)) × (950−801)) = round(7 − 0.746) = round(6.254) = 6`
 
-| Score | Clow | Chigh | Source |
-|-------|------|-------|--------|
-| 10 | 400 | — | [WP] |
-| 9 | — | — | [WP] |
-| 8 | — | 800 | [WP] — Good/Moderate boundary at Ultimate limit [Score] |
-| 7 | 800 | — | [WP] |
-| 6 | — | — | [WP] — verified: 950 ppm = score 6 [Sim] |
-| 5 | — | — | [WP] |
-| 4 | — | — | [WP] |
-| 3 | — | — | [WP] |
-| 2 | — | — | [WP] |
-| 1 | — | — | [WP] |
-| 0 | — | ∞ | [WP] |
+**Overall:** worst = min(7, 6) = **6**. Sub-scores differ (7 ≠ 6), so no synergistic reduction.
+**Result:** Score **6**, Grade **B** (Moderate), Colour `#FFB000`, Dominant pollutant: **CO2**.
 
-> **ACTION REQUIRED:** The exact Clow/Chigh values per score level are in the White Paper v1.0 (Table/Appendix reference TBD). These tables must be completed from the White Paper to enable Anne to compute the GO IAQS Score numerically. Until then, Anne can assess against the Starter/Ultimate *limits* but cannot generate the 0–10 *score*.
+Verified against AirGradient simulator with identical inputs. [Sim]
 
-#### GO IAQS Ultimate breakpoints (7 pollutants)
+#### MICA sensor coverage for GO IAQS
 
-The Ultimate tier adds O3, CO, CH2O, NO2, and Radon sub-scores using the same piecewise linear method. Full breakpoint tables in the White Paper. [WP]
+| Pollutant | MICA Mini | MICA | MICA Plus | MICA WELL |
+|-----------|-----------|------|-----------|-----------|
+| PM2.5 | yes | yes | yes | yes |
+| CO2 | yes | yes | yes | yes |
+| CO | — | — | yes | yes |
+| CH2O | — | — | yes | yes |
+| O3 | — | — | yes | yes |
+| NO2 | — | — | yes | yes |
+| Radon | — | — | — | — |
 
-MICA can compute Ultimate sub-scores for all pollutants except Radon (requires dedicated monitor).
+- **Starter tier (PM2.5 + CO2):** calculable from any MICA variant.
+- **Ultimate tier (7 pollutants):** calculable from MICA Plus / MICA WELL for 6 of 7 pollutants. Radon always requires a dedicated monitor.
+
+#### Key design decisions for breakpoints [WP] [Score]
+
+- The **Good boundary** for CO2 (800 ppm), CH2O (27 ppb), and Radon (100 Bq/m³) matches the GO IAQS Ultimate threshold.
+- For **PM2.5**, the Good boundary (10 µg/m³) aligns with the TAIL scheme, not the WHO annual guideline of 5 µg/m³. This was a deliberate consensus decision to be protective yet achievable for real-time scoring.
+- For **O3**, the Good boundary (25 ppb) is approximately half the WHO 8h guideline (51 ppb), reflecting the precautionary principle for continuous indoor exposure.
+- For **CO**, the Good boundary (1.7 ppm) comes from the Hong Kong "Excellent Class" benchmark, far below the WHO 8h limit (9 ppm).
+- Breakpoints are tuned for **real-time occupant awareness**, not compliance reporting. Official GO IAQS notifications use the time-averaged Starter/Ultimate limits (e.g., PM2.5 > 15 µg/m³ on 1h average).
 
 ---
 
@@ -268,23 +277,31 @@ AirGradient (open-source air quality monitors, Chiang Mai, Thailand) is the firs
 
 **inBiot opportunity:** Implementing the GO IAQS Score across all MICA variants (with broader sensor coverage than AirGradient for Ultimate tier) would position inBiot as the first manufacturer offering **full GO IAQS Ultimate scoring** from a single device (MICA Plus / MICA WELL). AirGradient currently only implements Starter.
 
+**inBiot current breakpoints vs GO IAQS** (from White Paper Appendix D) [WP]:
+
+| Pollutant | inBiot current | GO IAQS | Delta |
+|-----------|---------------|---------|-------|
+| PM2.5 | 0–12 / 12–35 / 35+ | 0–10 / 11–25 / 26–100 | GO IAQS slightly stricter Good boundary (10 vs 12) |
+| CO2 | 400–800 / 800–1500 / 1500+ | 450–800 / 801–1400 / 1401–5000 | Very similar Good; GO IAQS tighter Moderate ceiling |
+| CO | 0–9 / 9–25 / 25+ | 0–1.7 / 1.8–9 / 9.1–31 | GO IAQS **much stricter** Good boundary (1.7 vs 9) |
+| CH2O | 0–57 / 57–97 / 97+ ppb | 0–27 / 28–100 / 101–500 | GO IAQS stricter Good (27 vs 57 ppb) |
+| O3 | 0–51 / 51–122 / 122+ ppb | 0–25 / 26–100 / 101–300 | GO IAQS stricter Good (25 vs 51 ppb) |
+
+Adopting GO IAQS breakpoints would make inBiot's indices more protective, particularly for CO, CH2O, and O3.
+
 ---
 
 ## How Anne uses GO IAQS
 
-### What Anne CAN do now
+### What Anne CAN do
 
-1. **Assess against Starter/Ultimate limits** — compare MICA readings to the threshold tables above
-2. **Identify dominant pollutant** — flag the worst-performing parameter
-3. **Explain the framework** — communicate GO IAQS to clients using the category/grade/colour system
-4. **Generate visual dashboards** — use the HTML template and colour palette above
-5. **Compare with WELL / EPBD** — cross-reference using `thresholds.md`
-
-### What Anne CANNOT do until breakpoints are populated
-
-1. **Compute the exact 0–10 sub-scores** — requires the piecewise linear breakpoint tables from the White Paper
-2. **Apply synergistic-effects logic** — needs numeric sub-scores first
-3. **Display the scale bar with precise position** — needs the score value
+1. **Compute the full GO IAQS Score** — apply the inverted piecewise linear formula using the breakpoint tables above
+2. **Identify dominant pollutant** — report which pollutant drives the worst sub-score
+3. **Apply synergistic-effects logic** — detect when all sub-scores in Moderate/Unhealthy share the same value and reduce by 1
+4. **Assess against Starter/Ultimate limits** — compare MICA readings to the time-averaged compliance thresholds
+5. **Explain the framework** — communicate GO IAQS to clients using the category/grade/colour system
+6. **Generate visual dashboards** — use the HTML template and colour palette above
+7. **Compare with WELL / EPBD** — cross-reference using `thresholds.md`
 
 ### Reporting rules
 
