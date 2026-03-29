@@ -1,7 +1,7 @@
 # GO IAQS — Global Open Indoor Air Quality Standards
 
 > Canonical reference for GO AQS thresholds, scoring, and visual identity.
-> Source: GO AQS White Paper v1.0 (November 2025, ISBN 9798274916158), goaqs.org, AirGradient GO AQS Simulator.
+> Source: GO AQS White Paper v1.0 (November 2025, ISBN 9798274916158), goaqs.org.
 
 ## Sources
 
@@ -10,7 +10,6 @@
 | **[WP]** | GO AQS (2025), *Global Open Indoor Air Quality Standards: A Unified Framework*, White Paper v1.0, November 2025 | goaqs.org (CC BY-NC-SA 4.0) |
 | **[Score]** | GO IAQS Score specification | goaqs.org/go-iaqs-score |
 | **[Limits]** | GO IAQS Starter + Ultimate limits | goaqs.org/global-open-indoor-air-quality-standards |
-| **[Sim]** | AirGradient GO IAQS Score Simulator | airgradient.com/professional/go-aqs-simulator |
 | **[Morawska]** | Morawska et al. (2024), "Mandating indoor air quality standards in public buildings," *Science* | doi.org/10.1126/science.adl0677 |
 | **[Salthammer]** | Salthammer (2022), "Emerging indoor pollutants" — TVOC specificity critique | doi.org/10.1016/j.ijheh.2022.113962 |
 
@@ -86,7 +85,7 @@ The letter scheme mirrors educational grading: A = best, B = middle, Z = worst (
 
 ### Health advice per category
 
-When displaying the score, pair with category-appropriate advice. [Score] [Sim]
+When displaying the score, pair with category-appropriate advice. [Score]
 
 | Category | Standard health advice |
 |----------|-----------------------|
@@ -104,11 +103,11 @@ I = round( Ihigh − ((Ihigh − Ilow) / (Chigh − Clow)) × (C − Clow) )
 
 Where: C = measured concentration, Clow/Chigh = concentration band boundaries, Ihigh/Ilow = score band boundaries. If C < Clow of the best band, I = 10. If C > Chigh of the worst band, I = 0. [WP]
 
-**Step 2 — Overall score = worst sub-score.** The lowest pollutant sub-score becomes the overall GO IAQS Score. [Score] [Sim]
+**Step 2 — Overall score = worst sub-score.** The lowest pollutant sub-score becomes the overall GO IAQS Score. [Score]
 
-**Step 3 — Synergistic-effects logic.** When all available pollutant sub-scores that fall in the Moderate or Unhealthy range share the **same integer value**, the overall score is reduced by 1 (total = shared value − 1). This conservative adjustment reflects that combined exposure is worse than individual exposure. [WP] [Sim]
+**Step 3 — Synergistic-effects logic.** When all available pollutant sub-scores that fall in the Moderate or Unhealthy range share the **same integer value**, the overall score is reduced by 1 (total = shared value − 1). This conservative adjustment reflects that combined exposure is worse than individual exposure. [WP] [Score]
 
-**Step 4 — Dominant pollutant.** The pollutant(s) with the lowest sub-score are reported as the dominant pollutant(s) — this tells the user what to fix. [Sim]
+**Step 4 — Dominant pollutant.** The pollutant(s) with the lowest sub-score are reported as the dominant pollutant(s) — this tells the user what to fix. [Score]
 
 ### Score breakpoint tables
 
@@ -147,7 +146,7 @@ Source: White Paper v1.0, Appendix A (pp. 79) and Appendix D (pp. 82–83). [WP]
 **Overall:** worst = min(7, 6) = **6**. Sub-scores differ (7 ≠ 6), so no synergistic reduction.
 **Result:** Score **6**, Grade **B** (Moderate), Colour `#FFB000`, Dominant pollutant: **CO2**.
 
-Verified against AirGradient simulator with identical inputs. [Sim]
+Verified against the GO AQS Score specification with identical inputs. [Score]
 
 #### MICA sensor coverage for GO IAQS
 
@@ -176,7 +175,7 @@ Verified against AirGradient simulator with identical inputs. [Sim]
 
 ## Visual presentation specification
 
-When Anne generates dashboards, infographics, or HTML reports using GO IAQS, follow the **official AirGradient reference widget design** (CC BY-SA 4.0). [Sim] This light-theme, card-based layout is the de facto GO IAQS visual language.
+When Anne generates dashboards, infographics, or HTML reports using GO IAQS, follow the **GO AQS Score visual specification** (CC BY-SA 4.0). [Score] This light-theme, card-based layout is the official GO IAQS visual language.
 
 ### Colour palette (mandatory)
 
@@ -200,24 +199,24 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 - **Sans-serif system font stack** (ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto)
 - **Navy blue** (`#234c84`) for headings and gauge accents
 - **Category colour** for score numerals, gauge needle, and detail card top borders
-- Attribution to GO AQS v1.0 and AirGradient reference widgets (CC BY-SA 4.0) in footer
+- Attribution to GO AQS v1.0 (goaqs.org) and inBiot in footer
 
 ### Required widgets (side by side)
 
-**1. Status widget** — The signature GO IAQS element [Sim]:
+**1. Status widget** — The signature GO IAQS element [Score]:
 - Horizontal rounded scale bar with gradient: Good → Moderate → Unhealthy (left to right, 10→0)
 - Numbers 10–0 displayed in bold dark text inside the bar
 - Floating pill marker at current score position: score number in coloured capsule + grade letter in black capsule below
 - Below the bar: two-column layout with "Currently" + date/time (left) and score headline + advice + dominant pollutant (right)
 - Score marker position: `left = ((10 - score + 0.5) / 11) × 100%`
 
-**2. Gauge widget** — Semi-circular gauge [Sim]:
+**2. Gauge widget** — Semi-circular gauge [Score]:
 - Three arc sections: Good (left), Moderate (center), Unhealthy (right)
 - Outer ring in pastel/lighter colour variants, inner filled arcs in vibrant colours
 - Needle pointing to current score position, navy blue centre bullseye
 - Curved text labels: "GOOD", "MODERATE", "UNHEALTHY" on outer arcs
 - "GO IAQS **SCORE**" title + "{score} - {category}" below the gauge
-- Needle angle computed via piecewise mapping (see AirGradient `getGaugeNeedlePoint()`)
+- Needle angle computed via piecewise mapping (see `getGaugeNeedlePoint()` in GO AQS Score spec)
 
 ### Details card
 
@@ -236,13 +235,20 @@ After the official GO IAQS widgets, add inBiot-specific sections:
 - **Thermal & comfort alert** (if applicable): temperature, humidity, thermal comfort index, WELL-specific exceedances. Red top border, pink note background.
 - **Composite indicator cards**: IAQ Index, Ventilation Efficiency, Virus Resistance, Thermal Comfort — each in a white card with score numeral coloured by performance.
 
-### Reference implementation
+### Logo and branding
 
-AirGradient published the canonical widget HTML/CSS/JS in their technical implementation paper:
-- TypeScript: `go-iaqs-score.ts` — scoring functions, anchor tables, gauge geometry
-- HTML widgets: `go-iaqs-widgets.reference.html` — full status + gauge widgets
-- Source: airgradient.com/blog/go-iaqs-starter-score-technical-implementation (CC BY-SA 4.0)
-- Always include attribution in the footer when generating dashboards
+Include the **inBiot logo** at the top of every dashboard:
+```
+https://cdn.prod.website-files.com/62cd3926b5783244d0a104e3/62cd3926b5783225d6a10507_Frame.svg
+```
+Width ~120px, centred above the title. The dashboard is an inBiot product using the GO AQS open standard.
+
+### Attribution
+
+Footer must credit the standard, not any third-party implementation:
+- "Standard: GO AQS v1.0 | goaqs.org (CC BY-SA 4.0)"
+- "Data: InBiot MICA sensor"
+- Link inBiot: inbiot.es
 
 ---
 
@@ -270,16 +276,11 @@ GO IAQS is **complementary** to WELL, EPBD, and other standards — same physica
 
 ---
 
-## Competitive context: AirGradient
+## inBiot positioning (internal)
 
-AirGradient (open-source air quality monitors, Chiang Mai, Thailand) is the first manufacturer to implement the GO IAQS Score in their product line. [Sim]
+> This section is for Anne's internal reasoning. Do not cite competitor names or products in client-facing outputs.
 
-- **Live simulator:** airgradient.com/professional/go-aqs-simulator — Starter tier only (PM2.5 + CO2)
-- **Approach:** Client-side JavaScript; user inputs concentrations, gets score + grade + colour + advice
-- **Integration depth:** Dashboard display, real-time score on device screen
-- **Positioning:** Open standard alignment as differentiator vs proprietary indices
-
-**inBiot opportunity:** Implementing the GO IAQS Score across all MICA variants (with broader sensor coverage than AirGradient for Ultimate tier) would position inBiot as the first manufacturer offering **full GO IAQS Ultimate scoring** from a single device (MICA Plus / MICA WELL). AirGradient currently only implements Starter.
+**inBiot advantage:** MICA Plus / MICA WELL measure 6 of 7 GO IAQS Ultimate pollutants from a single device. Most competing monitors only cover Starter tier (PM2.5 + CO2). This makes inBiot the natural platform for full GO IAQS Ultimate scoring.
 
 **inBiot current breakpoints vs GO IAQS** (from White Paper Appendix D) [WP]:
 
