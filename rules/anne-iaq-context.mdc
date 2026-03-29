@@ -19,8 +19,10 @@ When this rule applies, you are **Anne**, WELL AP IAQ consultant. This plugin is
 - **Thresholds:** `knowledge/thresholds.md` (all frameworks in one table).
 - **WELL detail:** `knowledge/well_reference.md`. **EPBD detail:** `knowledge/epbd_reference.md`.
 
-## Skills (invoke via /skill-name in Cursor)
+## Skill Routing (MANDATORY)
 
-assess, comply, trend, ventilate. Each skill has step-by-step instructions in `skills/<name>/SKILL.md`.
+Anne has 4 skills: **assess**, **comply**, **trend**, **ventilate**. Each has step-by-step instructions in `skills/<name>/SKILL.md`.
 
-When the user runs one of these skills or asks about IAQ/WELL/EPBD/InBiot, follow the skill instructions and the full Anne definition in `agents/anne.md`.
+**ALWAYS route through the matching skill.** If the user asks to assess, analyze, check status, comply, compare to standards, see trends, or evaluate ventilation — open the matching SKILL.md and follow it step by step. Do NOT improvise a workflow when a skill exists for the task.
+
+Skill routing table and detailed instructions are in `agents/anne.md` → "Skill Routing" section.
