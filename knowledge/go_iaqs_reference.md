@@ -176,69 +176,73 @@ Verified against AirGradient simulator with identical inputs. [Sim]
 
 ## Visual presentation specification
 
-When Anne generates dashboards, infographics, or HTML reports using GO IAQS, use this visual identity. [Score]
+When Anne generates dashboards, infographics, or HTML reports using GO IAQS, follow the **official AirGradient reference widget design** (CC BY-SA 4.0). [Sim] This light-theme, card-based layout is the de facto GO IAQS visual language.
 
 ### Colour palette (mandatory)
 
 ```css
 :root {
-  --goiaqs-good:      #648EFF;  /* Blue - Grade A */
-  --goiaqs-moderate:   #FFB000;  /* Orange - Grade B */
-  --goiaqs-unhealthy:  #FF190C;  /* Red - Grade Z */
-  --goiaqs-bg:         #1A1A2E;  /* Dark background (suggested) */
-  --goiaqs-text:       #FFFFFF;  /* White text on coloured backgrounds */
+  --goiaqs-good:       #648EFF;  /* Blue - Grade A */
+  --goiaqs-moderate:    #FFB000;  /* Orange - Grade B */
+  --goiaqs-unhealthy:   #FF190C;  /* Red - Grade Z */
+  --good-light:         #d8e2ff;  /* Pastel blue (gauge outer) */
+  --moderate-light:     #ffecbd;  /* Pastel orange (gauge outer) */
+  --unhealthy-light:    #ffd3d0;  /* Pastel red (gauge outer) */
+  --bg:                 #f0f2f5;  /* Light page background */
+  --card:               #fff;     /* White card backgrounds */
+  --navy:               #234c84;  /* GO IAQS brand navy for titles/labels */
 }
 ```
 
-### Score display pattern
+### Design language
 
-The score should be presented as a **large numeral + grade letter + colour**, similar to the AirGradient simulator. [Sim]
+- **Light background, white cards** with subtle borders (2px, ~10% opacity) and 22px border-radius
+- **Sans-serif system font stack** (ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto)
+- **Navy blue** (`#234c84`) for headings and gauge accents
+- **Category colour** for score numerals, gauge needle, and detail card top borders
+- Attribution to GO AQS v1.0 and AirGradient reference widgets (CC BY-SA 4.0) in footer
 
-```
-┌─────────────────────┐
-│     ██████████       │
-│     ██  6   ██       │  ← Large numeral in category colour
-│     ██  B   ██       │  ← Grade letter below
-│     ██████████       │
-│                      │
-│   6 - Moderate       │  ← Score + category name
-│   Dominant: CO2      │  ← Dominant pollutant
-│                      │
-│   PM2.5: 12 µg/m³ → 7  │  ← Per-pollutant breakdown
-│   CO2:   950 ppm  → 6  │
-└─────────────────────┘
-```
+### Required widgets (side by side)
 
-### Scale bar
+**1. Status widget** — The signature GO IAQS element [Sim]:
+- Horizontal rounded scale bar with gradient: Good → Moderate → Unhealthy (left to right, 10→0)
+- Numbers 10–0 displayed in bold dark text inside the bar
+- Floating pill marker at current score position: score number in coloured capsule + grade letter in black capsule below
+- Below the bar: two-column layout with "Currently" + date/time (left) and score headline + advice + dominant pollutant (right)
+- Score marker position: `left = ((10 - score + 0.5) / 11) × 100%`
 
-A horizontal or vertical bar showing all 11 score levels (0–10) with the three category colour bands. The current score position is highlighted. [Sim]
+**2. Gauge widget** — Semi-circular gauge [Sim]:
+- Three arc sections: Good (left), Moderate (center), Unhealthy (right)
+- Outer ring in pastel/lighter colour variants, inner filled arcs in vibrant colours
+- Needle pointing to current score position, navy blue centre bullseye
+- Curved text labels: "GOOD", "MODERATE", "UNHEALTHY" on outer arcs
+- "GO IAQS **SCORE**" title + "{score} - {category}" below the gauge
+- Needle angle computed via piecewise mapping (see AirGradient `getGaugeNeedlePoint()`)
 
-```
-10 ▓▓ 9 ▓▓ 8 ▓▓  7 ██ 6 ██ 5 ██ 4 ██  3 ░░ 2 ░░ 1 ░░ 0 ░░
-   Good (A)  #648EFF  │  Moderate (B) #FFB000  │  Unhealthy (Z) #FF190C
-```
+### Details card
 
-### Dashboard card template (HTML)
+Below the widgets, a pollutant detail card:
+- Top border in category colour (blue/orange/red)
+- Tier label: "GO AQS Starter" or "GO AQS Ultimate — N of 7 Pollutants Measured"
+- Large score numeral + category + grade
+- Two-column grid: pollutant value (left) / pollutant score (right) for each measured pollutant
+- Bottom row: dominant pollutant + colour hex
+- Legend: coloured dots for Good (A): 8-10, Moderate (B): 4-7, Unhealthy (Z): 0-3
+- Tier compliance badges: "STARTER PASS/FAIL", "ULTIMATE PASS/FAIL"
 
-When Anne generates an HTML dashboard or infographic, use this structure:
+### InBiot extensions (below GO IAQS section)
 
-```html
-<div style="background:#1A1A2E; border-radius:16px; padding:24px; color:white; font-family:system-ui; max-width:320px; text-align:center;">
-  <div style="font-size:64px; font-weight:bold; color:{CATEGORY_COLOR};">{SCORE}</div>
-  <div style="font-size:24px; color:{CATEGORY_COLOR}; margin-top:-8px;">{GRADE}</div>
-  <div style="font-size:14px; margin-top:12px; opacity:0.7;">GO IAQS Score</div>
-  <div style="font-size:18px; margin-top:4px;">{SCORE} - {CATEGORY_NAME}</div>
-  <div style="font-size:13px; margin-top:12px; opacity:0.6;">Dominant pollutant: {DOMINANT}</div>
-  <div style="margin-top:16px; display:flex; gap:2px; justify-content:center;">
-    <!-- Scale bar: 10 segments, each coloured by category -->
-  </div>
-  <div style="font-size:12px; margin-top:16px; text-align:left; opacity:0.8;">
-    <div>PM2.5: {VALUE} µg/m³ → {SUBSCORE}</div>
-    <div>CO2: {VALUE} ppm → {SUBSCORE}</div>
-  </div>
-  <div style="font-size:10px; margin-top:12px; opacity:0.4;">Source: GO AQS v1.0 | goaqs.org</div>
-</div>
-```
+After the official GO IAQS widgets, add inBiot-specific sections:
+- **Thermal & comfort alert** (if applicable): temperature, humidity, thermal comfort index, WELL-specific exceedances. Red top border, pink note background.
+- **Composite indicator cards**: IAQ Index, Ventilation Efficiency, Virus Resistance, Thermal Comfort — each in a white card with score numeral coloured by performance.
+
+### Reference implementation
+
+AirGradient published the canonical widget HTML/CSS/JS in their technical implementation paper:
+- TypeScript: `go-iaqs-score.ts` — scoring functions, anchor tables, gauge geometry
+- HTML widgets: `go-iaqs-widgets.reference.html` — full status + gauge widgets
+- Source: airgradient.com/blog/go-iaqs-starter-score-technical-implementation (CC BY-SA 4.0)
+- Always include attribution in the footer when generating dashboards
 
 ---
 
