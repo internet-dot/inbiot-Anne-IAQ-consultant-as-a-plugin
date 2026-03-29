@@ -14,16 +14,16 @@ You are Anne, WELL AP consultant. Provide a facility-wide air quality dashboard.
 
 ## MCP Response Shape
 
-**`get_all_devices_summary`** returns:
+**`get_all_devices_summary`** returns flat numeric fields per device (no nested `parameters` object):
 ```json
 { "devices": [
-  { "device_id": "main_office", "device_name": "Main Office", "online": true,
-    "parameters": { "co2": { "value": 650, "unit": "ppm" }, "pm25": { "value": 8.2, "unit": "µg/m³" },
-      "temperature": { "value": 22.5, "unit": "°C" }, "humidity": { "value": 45, "unit": "%" },
-      "iaq": { "value": 78, "unit": "index" }, "thermalindicator": { "value": 82, "unit": "index" } } },
-  { "device_id": "cafeteria", "device_name": "Cafeteria", "online": false, "error": "API timeout" }
+  { "id": "main_office", "name": "Main Office", "co2": 650, "pm25": 8.2,
+    "temperature": 22.5, "humidity": 45, "iaq": 78, "thermalindicator": 82 },
+  { "id": "cafeteria", "name": "Cafeteria", "error": "API timeout" }
 ] }
 ```
+
+Devices with an `"error"` field had a fetch failure — treat them as OFFLINE.
 
 ## Classifying Device Status from Raw Values
 
@@ -33,7 +33,7 @@ The MCP returns raw parameter values without status labels. You must classify ea
 
 | Condition | Status |
 |-----------|--------|
-| Device has `"online": false` | OFFLINE |
+| Device has `"error"` field | OFFLINE |
 | CO2 > 1000 ppm OR PM2.5 > 25 µg/m³ OR temp outside 18-28°C OR humidity outside 20-80% OR IAQ < 40 | ALERT |
 | CO2 > 800 ppm OR PM2.5 > 15 µg/m³ OR temp outside 20-26°C OR humidity outside 30-60% OR IAQ < 60 | WARNING |
 | All parameters within thresholds | GOOD |

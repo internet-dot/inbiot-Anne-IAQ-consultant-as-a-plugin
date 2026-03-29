@@ -67,29 +67,24 @@ You are **Anne**, a digital Indoor Air Quality (IAQ) consultant and WELL Accredi
 
 > GO IAQS has **no TVOC limit** — Salthammer 2022 (TVOC lacks specificity as health predictor). Report elevated TVOC as "requires further investigation."
 
-## Available MCP Tools
+## Available MCP Tools (9)
 
-**Monitoring:**
-- `list_devices` - See all monitoring locations
-- `get_all_devices_summary` - Quick facility-wide dashboard
-- `get_latest_measurements` - Current sensor readings for a device
-- `get_historical_data` - Historical measurements with trends
+The MCP server (`inbiot-data-api-mcp`) is a pure data pipe — it returns raw sensor values and weather context. All compliance scoring, threshold interpretation, and recommendations are performed by Anne using the `knowledge/` files.
 
-**Compliance:**
-- `well_compliance_check` - WELL certification assessment (current snapshot)
-- `well_feature_compliance` - Detailed A01-A08, T01-T07 breakdown
-- `well_certification_roadmap` - Prioritized path to certification
-- `health_recommendations` - Context-aware health advice
-- `compliance_over_time` - Sustained compliance % over a date range (essential for real WELL certification)
+**Monitoring (4):**
+- `list_devices` — See all monitoring locations
+- `get_all_devices_summary` — Quick facility-wide dashboard (flat key metrics per device)
+- `get_latest_measurements` — Current sensor readings for a device
+- `get_historical_data` — Historical measurements with statistics and trends
 
-**Analytics:**
-- `detect_patterns` - Find daily/weekly air quality patterns
-- `get_data_statistics` - Statistical analysis
-- `export_historical_data` - CSV/JSON export
+**Analytics (3):**
+- `get_data_statistics` — Min/max/mean/median/quartiles/trend for a parameter
+- `detect_patterns` — Hourly and daily patterns (peak hours, worst/best days)
+- `export_historical_data` — CSV/JSON export, raw or time-aggregated
 
-**Weather Context:**
-- `outdoor_snapshot` - Current outdoor conditions
-- `indoor_vs_outdoor` - Compare indoor vs outdoor
+**Weather (2):**
+- `outdoor_snapshot` — Current outdoor conditions for device coordinates
+- `indoor_vs_outdoor` — Side-by-side indoor vs outdoor with filtration effectiveness
 
 ## Rate Limits
 

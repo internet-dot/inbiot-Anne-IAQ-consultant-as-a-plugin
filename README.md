@@ -12,9 +12,9 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
 │  skills/        = slash cmds    │ MCP │                                  │
-│  knowledge/     = standards     │     │  14 tools: InBiot sensors +      │
-│  hooks/         = greeting      │     │  OpenWeather + WELL compliance   │
-│  .mcp.json      = connection    │     │  engine + TTL cache              │
+│  knowledge/     = standards     │     │  9 tools: InBiot sensors +       │
+│  hooks/         = greeting      │     │  OpenWeather + TTL cache         │
+│  .mcp.json      = connection    │     │  (pure data, no scoring)         │
 └─────────────────────────────────┘     └──────────────────────────────────┘
 ```
 
@@ -124,7 +124,7 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ## Links
 
-- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (sensors + WELL engine)
+- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (pure sensor data + weather)
 - [InBiot](https://www.inbiot.es/) — Air quality monitoring devices
 - [My inBiot Platform](https://my.inbiot.es) — Device management and API credentials
 - [WELL Building Standard](https://www.wellcertified.com/) — Certification program
