@@ -63,7 +63,7 @@ Present findings only — no recommendations yet.
 
 If `focus=health`: add sensitive-population assessment (respiratory, allergy, elderly, children, pregnant). Reference WHO guidelines for health-based interpretation.
 
-If `focus=goiaqs`: add GO IAQS Score section after the parameter table. Compute per-pollutant sub-scores using the inverted piecewise linear formula from `go_iaqs_reference.md`. Report: overall score (0–10), grade (A/B/Z), dominant pollutant, health advice, and Starter/Ultimate tier compliance. For deep GO IAQS analysis (roadmap, visual dashboard), point the user to `comply <device> goiaqs`.
+If `focus=goiaqs`: add GO IAQS Score section after the parameter table. Compute per-pollutant sub-scores using the inverted piecewise linear formula from `go_iaqs_reference.md`. Report: overall score (0–10), grade (A/B/Z), dominant pollutant, health advice, and Starter/Ultimate tier compliance. Generate a brief narrative (2–3 sentences) interpreting the GO IAQS results: overall category, dominant pollutant with proximity to nearest band boundary, Starter/Ultimate compliance, and radon status. This narrative appears as a note block below the pollutant table in the dashboard — write it as natural prose, not bullet points or structured data. For deep GO IAQS analysis (roadmap, visual dashboard), point the user to `comply <device> goiaqs`.
 
 ### Facility-Wide (scope=all)
 

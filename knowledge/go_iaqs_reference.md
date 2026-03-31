@@ -280,9 +280,7 @@ Below the widgets, a pollutant detail card. The score, grade, and category are a
 - Top border in category colour (blue/orange/red)
 - Tier label: "GO AQS Starter" or "GO AQS Ultimate — N of 7 Pollutants Measured". Style as a **section heading** (14px, weight 700, navy `#234c84`, uppercase, left-aligned) — same format as all other dashboard section titles for consistency.
 - **Compact pollutant table** with three columns: Pollutant | Value | Score. One row per pollutant (7 for Ultimate, 2 for Starter), plus a greyed-out row for Radon ("Not measured / —")
-- **Footer below the table** in two parts: Dominant Pollutant (left) and Health Advice (right, category-appropriate message from "Health advice per category" section)
-- Legend: coloured dots for Good (A): 8-10, Moderate (B): 4-7, Unhealthy (Z): 0-3
-- Tier compliance badges: "STARTER PASS/FAIL", "ULTIMATE PASS/FAIL"
+- **Narrative note block** below the table. Anne writes 2–3 sentences of natural prose (not bullets or structured data) interpreting the GO IAQS results for this specific reading: overall category and how many pollutants are in each band, which pollutant is dominant and how close to a band boundary, Starter/Ultimate compliance status, radon note if not measured. Styled as a light-blue rounded box: `background: #f0f4ff; border: 1px solid #c7d7ff; border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #5d5d5d; line-height: 1.6`. This mirrors the thermal note block (pink/amber tones) but in blue to match GO IAQS colour identity.
 
 ### InBiot extensions (below GO IAQS section)
 
