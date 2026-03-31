@@ -200,6 +200,7 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 - **Navy blue** (`#234c84`) for headings and gauge accents
 - **Category colour** for score numerals, gauge needle, and detail card top borders
 - Attribution to GO AQS v1.0 (goaqs.org) and inBiot in footer
+- **Header hierarchy:** Title (28px, weight 800, navy `#234c84`) → Location/device line (18px, weight 600, dark text `#111`) → Metadata (12px, muted grey). The location line (e.g., "Main Office Space WELL — InBiot HQ") identifies which sensor and physical space the dashboard refers to — critical for multi-device facilities, so it must be prominent, not muted.
 
 **Typography scale (minimum sizes for dashboard readability):**
 
@@ -295,7 +296,7 @@ Include the **inBiot logo** at the top of every dashboard:
 ```
 https://cdn.prod.website-files.com/62cd3926b5783244d0a104e3/62cd3926b5783225d6a10507_Frame.svg
 ```
-Width ~120px, centred above the title. The dashboard is an inBiot product using the GO AQS open standard.
+Width ~160px, centred above the title. The dashboard is an inBiot product using the GO AQS open standard.
 
 ### Attribution
 
