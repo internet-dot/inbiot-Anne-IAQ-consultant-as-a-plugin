@@ -205,10 +205,51 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 
 **1. Status widget** — The signature GO IAQS element [Score]:
 - Horizontal rounded scale bar with gradient: Good → Moderate → Unhealthy (left to right, 10→0)
-- Numbers 10–0 displayed in bold dark text inside the bar
-- Floating pill marker at current score position: score number in coloured capsule + grade letter in black capsule below
+- Numbers 10–0 displayed in bold dark text (1.3rem) inside the bar
+- Floating oval marker at current score position — creates a "zoom" effect where the score number appears magnified/popping out of the bar
 - Below the bar: two-column layout with "Currently" + **exact date and time from sensor reading** (left) and score headline + advice + dominant pollutant (right). Always show the precise timestamp (e.g., "Mar 30, 2026 / 9:42 AM CET"), never vague labels like "Morning" or "Afternoon".
 - Score marker position: `left = ((10 - score + 0.5) / 11) × 100%`
+
+**Score marker CSS (mandatory):**
+
+```css
+.scale-marker {
+  position: absolute;
+  top: 50%;
+  transform: translateX(-50%) translateY(-38%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.scale-marker-score {
+  width: 44px;
+  height: 62px;
+  border-radius: 22px;
+  background: var(--aqs-color);
+  color: #111;
+  font-size: 1.85rem;
+  font-weight: 800;
+  border: 2px solid rgb(0 0 0 / 0.3);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+.scale-marker-letter {
+  width: 36px;
+  height: 26px;
+  margin-top: -10px;
+  padding-top: 6px;
+  border-radius: 0 0 14px 14px;
+  background: #141414;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border: 2px solid rgb(0 0 0 / 0.3);
+  border-top: 0;
+}
+```
+
+**Dynamic colour:** `--aqs-color` must be set at runtime based on overall score: 8–10 → `#648EFF`, 4–7 → `#FFB000`, 0–3 → `#FF190C`. This same variable drives the marker oval, gauge needle area, detail card top border, and score numerals throughout.
+
+**Design rationale:** The oval is centred on the scale bar (half above, half below), matching the official GO IAQS widget. The grade letter capsule merges with the oval via negative margin — they read as a single continuous shape. The marker font (1.85rem) is larger than bar numbers (1.3rem) to reinforce the zoom metaphor. The colour matches the bar zone at that position, making the marker feel like a natural extension rather than a separate overlay.
 
 **2. Gauge widget** — Semi-circular gauge [Score]:
 - Three arc sections: Good (left), Moderate (center), Unhealthy (right)
