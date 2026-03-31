@@ -322,6 +322,22 @@
     color: var(--text-muted); margin-top: 24px; line-height: 1.7;
   }
   .footer a { color: var(--good); text-decoration: none; }
+
+  /* ── Methodology legend ── */
+  .methodology {
+    margin-top: 28px; padding: 20px 24px;
+    background: #f8f9fb; border: 1px solid #e2e6ed; border-radius: 14px;
+  }
+  .methodology h2 {
+    font-size: 14px; font-weight: 700; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 14px 0;
+  }
+  .methodology p {
+    font-size: 13px; color: var(--text-dim); line-height: 1.7; margin: 0 0 10px 0;
+  }
+  .methodology p:last-child { margin-bottom: 0; }
+  .methodology strong { color: #333; }
+  .methodology a { color: var(--good); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -463,6 +479,42 @@
   <p class="section-title">inBiot Composite Indicators</p>
   <div class="composites">
     {{COMPOSITE_CARDS}}
+  </div>
+
+  <!-- ═══ Methodology ═══ -->
+  <div class="methodology">
+    <h2>How this score is calculated</h2>
+    <p>
+      <strong>Standard:</strong> The GO IAQS Score follows the
+      <a href="https://goaqs.org/">GO AQS White Paper v1.0</a> (November 2025),
+      an open, science-based framework developed by 160+ professionals from 32+ countries.
+    </p>
+    <p>
+      <strong>Per-pollutant scoring:</strong> Each pollutant is scored individually (0–10)
+      using piecewise linear interpolation against health-based breakpoints. inBiot computes
+      scores for all seven GO IAQS pollutants — PM2.5, CO₂, CO, formaldehyde (CH₂O),
+      ozone (O₃), NO₂, and radon — not just the Starter pair (PM2.5 + CO₂). Radon requires
+      a dedicated monitor and is flagged when unavailable.
+    </p>
+    <p>
+      <strong>Overall score:</strong> The final score equals the <em>worst</em> individual
+      pollutant score (worst-pollutant-wins). When multiple pollutants share the same score
+      in the Moderate or Unhealthy range, a synergistic reduction of −1 is applied to reflect
+      combined exposure risk.
+    </p>
+    <p>
+      <strong>Categories:</strong>
+      8–10 = <span style="color:#648EFF;font-weight:700">Good (A)</span>,
+      4–7 = <span style="color:#FFB000;font-weight:700">Moderate (B)</span>,
+      0–3 = <span style="color:#FF190C;font-weight:700">Unhealthy (Z)</span>.
+      Colours are CVD-accessible (tested across Protan, Deutan, and Tritan profiles).
+    </p>
+    <p>
+      <strong>Calculation:</strong> Deterministic — performed by
+      <a href="https://www.inbiot.es/">inBiot</a> scoring engine from live sensor data.
+      Same inputs always produce the same score. TVOC is excluded from scoring per
+      GO AQS [Salthammer] due to lack of specificity as a health predictor.
+    </p>
   </div>
 
   <p class="footer">
