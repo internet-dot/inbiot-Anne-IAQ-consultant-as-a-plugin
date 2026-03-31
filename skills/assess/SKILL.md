@@ -65,8 +65,6 @@ If `focus=health`: add sensitive-population assessment (respiratory, allergy, el
 
 If `focus=goiaqs`: add GO IAQS Score section after the parameter table. Compute per-pollutant sub-scores using the inverted piecewise linear formula from `go_iaqs_reference.md`. Report: overall score (0–10), grade (A/B/Z), dominant pollutant, health advice, and Starter/Ultimate tier compliance. Generate a brief narrative (2–3 sentences) interpreting the GO IAQS results: overall category, dominant pollutant with proximity to nearest band boundary, Starter/Ultimate compliance, and radon status. This narrative appears as a note block below the pollutant table in the dashboard — write it as natural prose, not bullet points or structured data. For deep GO IAQS analysis (roadmap, visual dashboard), point the user to `comply <device> goiaqs`.
 
-If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `@knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify the CSS or JavaScript — only substitute tokens and write prose for `{{GOIAQS_NARRATIVE}}` and `{{THERMAL_NARRATIVE}}`. The token reference is in the template's header comment. Save the completed HTML as a file (e.g., `go-iaqs-{device_id}.html`).
-
 ### Facility-Wide (scope=all)
 
 #### Facility Air Quality Dashboard
