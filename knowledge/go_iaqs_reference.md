@@ -365,7 +365,7 @@ Adopting GO IAQS breakpoints would make inBiot's indices more protective, partic
 
 1. State which tier is being assessed (Starter / Ultimate)
 2. State which parameters are available vs. missing from the MICA variant
-3. When breakpoints are available: give score (0–10), grade (A/B/Z), colour, and dominant pollutant
+3. When breakpoints are available: give score (0–10), grade (A/B/Z), category, health advice, and dominant pollutant
 4. Flag radon as always requiring separate testing
 5. Flag TVOC as "elevated — further investigation recommended" (not scored in GO AQS)
 6. Always attribute: "Source: GO AQS v1.0 | goaqs.org"
