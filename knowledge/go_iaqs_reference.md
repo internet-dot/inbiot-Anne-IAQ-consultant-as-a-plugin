@@ -278,7 +278,7 @@ The hierarchy stays the same — labels < body < scores < display — just ensur
 Below the widgets, a pollutant detail card. The score, grade, and category are already prominently displayed in the Status Widget and Gauge Widget above — do **not** repeat them here.
 
 - Top border in category colour (blue/orange/red)
-- Tier label: "GO AQS Starter" or "GO AQS Ultimate — N of 7 Pollutants Measured"
+- Tier label: "GO AQS Starter" or "GO AQS Ultimate — N of 7 Pollutants Measured". Style as a **section heading** (14px, weight 700, navy `#234c84`, uppercase, left-aligned) — same format as all other dashboard section titles for consistency.
 - **Compact pollutant table** with three columns: Pollutant | Value | Score. One row per pollutant (7 for Ultimate, 2 for Starter), plus a greyed-out row for Radon ("Not measured / —")
 - **Footer below the table** in two parts: Dominant Pollutant (left) and Health Advice (right, category-appropriate message from "Health advice per category" section)
 - Legend: coloured dots for Good (A): 8-10, Moderate (B): 4-7, Unhealthy (Z): 0-3
@@ -287,7 +287,7 @@ Below the widgets, a pollutant detail card. The score, grade, and category are a
 ### InBiot extensions (below GO IAQS section)
 
 After the official GO IAQS widgets, add inBiot-specific sections:
-- **Thermal & comfort alert** (if applicable): temperature, humidity, thermal comfort index, WELL-specific exceedances. Red top border, pink note background.
+- **Thermal & Comfort** (if applicable): temperature, humidity, thermal comfort index, WELL-specific exceedances. Red top border, pink note background. Title is just "Thermal & Comfort" — no "Beyond GO IAQS" prefix; the visual separation between cards already makes the domain boundary clear.
 - **Composite indicator cards**: IAQ Index, Ventilation Efficiency, Virus Resistance, Thermal Comfort — each in a white card with score numeral coloured by performance.
 
 ### Logo and branding
