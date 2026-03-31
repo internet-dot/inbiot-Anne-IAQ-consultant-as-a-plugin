@@ -225,7 +225,7 @@ Below the widgets, a pollutant detail card:
 - Tier label: "GO AQS Starter" or "GO AQS Ultimate — N of 7 Pollutants Measured"
 - Large score numeral + category + grade
 - Two-column grid: pollutant value (left) / pollutant score (right) for each measured pollutant
-- Bottom row: dominant pollutant + colour hex
+- Bottom row: dominant pollutant + health advice (category-appropriate message from "Health advice per category" section)
 - Legend: coloured dots for Good (A): 8-10, Moderate (B): 4-7, Unhealthy (Z): 0-3
 - Tier compliance badges: "STARTER PASS/FAIL", "ULTIMATE PASS/FAIL"
 
