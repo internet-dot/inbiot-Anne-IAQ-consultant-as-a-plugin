@@ -201,6 +201,19 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 - **Category colour** for score numerals, gauge needle, and detail card top borders
 - Attribution to GO AQS v1.0 (goaqs.org) and inBiot in footer
 
+**Typography scale (minimum sizes for dashboard readability):**
+
+| Element | Min size | Notes |
+|---------|----------|-------|
+| Uppercase labels (table headers, metric labels, tier labels) | 12px | Dashboard context needs legibility |
+| Body text (tables, notes) | 14px | Base readable size |
+| Score values in pollutant table | 1.15rem | Slightly larger than body to draw the eye |
+| Legend, badges, secondary labels | 13–14px | |
+| Composite indicator level text | 13px | |
+| Display elements (big scores, gauge title, headings) | No change | Already sized appropriately |
+
+The hierarchy stays the same — labels < body < scores < display — just ensure nothing drops below 12px.
+
 ### Required widgets (side by side)
 
 **1. Status widget** — The signature GO IAQS element [Score]:
@@ -261,12 +274,12 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 
 ### Details card
 
-Below the widgets, a pollutant detail card:
+Below the widgets, a pollutant detail card. The score, grade, and category are already prominently displayed in the Status Widget and Gauge Widget above — do **not** repeat them here.
+
 - Top border in category colour (blue/orange/red)
 - Tier label: "GO AQS Starter" or "GO AQS Ultimate — N of 7 Pollutants Measured"
-- Large score numeral + category + grade
-- Two-column grid: pollutant value (left) / pollutant score (right) for each measured pollutant
-- Bottom row: dominant pollutant + health advice (category-appropriate message from "Health advice per category" section)
+- **Compact pollutant table** with three columns: Pollutant | Value | Score. One row per pollutant (7 for Ultimate, 2 for Starter), plus a greyed-out row for Radon ("Not measured / —")
+- **Footer below the table** in two parts: Dominant Pollutant (left) and Health Advice (right, category-appropriate message from "Health advice per category" section)
 - Legend: coloured dots for Good (A): 8-10, Moderate (B): 4-7, Unhealthy (Z): 0-3
 - Tier compliance badges: "STARTER PASS/FAIL", "ULTIMATE PASS/FAIL"
 
