@@ -59,7 +59,7 @@ Present findings only — no recommendations yet.
 |-----------|-------|------|-----------------|--------|----------|
 | [each available parameter with value, limit, and which standard the limit comes from] |
 
-**Composite Indicators:** IAQ Index, Thermal Comfort, Ventilation Efficiency, Mold Resistance, Virus Resistance — with scores and levels from `parameters.md`.
+**inBiot Composite Indicators:** IAQ Index, Thermal Comfort, Ventilation Efficiency, Mold Resistance, Virus Resistance — with scores and levels from `parameters.md`. These are calculated by inBiot firmware (RESET Air/Viral indices), not part of any external standard.
 
 If `focus=health`: add sensitive-population assessment (respiratory, allergy, elderly, children, pregnant). Reference WHO guidelines for health-based interpretation.
 

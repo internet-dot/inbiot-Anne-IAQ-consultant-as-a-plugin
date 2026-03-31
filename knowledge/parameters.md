@@ -86,7 +86,7 @@ InBiot states MICA WELL complies with PVG Table 3. Verify before using in certif
 
 ---
 
-## 5 Composite Indicators (0–100)
+## 5 inBiot Composite Indicators (0–100)
 
 InBiot calculates these from raw parameters. Higher = better.
 
