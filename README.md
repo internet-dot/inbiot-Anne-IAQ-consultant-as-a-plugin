@@ -12,9 +12,9 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
 │  skills/        = 4 workflows   │ MCP │                                  │
-│  knowledge/     = standards     │     │  9 tools: InBiot sensors +       │
-│  hooks/         = greeting      │     │  OpenWeather + TTL cache         │
-│  .mcp.json      = connection    │     │  (pure data, no scoring)         │
+│  knowledge/     = standards     │     │  10 tools: InBit sensors +       │
+│  hooks/         = greeting      │     │  OpenWeather + GO IAQS scoring   │
+│  .mcp.json      = connection    │     │  + TTL cache                     │
 └─────────────────────────────────┘     └──────────────────────────────────┘
 ```
 
@@ -85,8 +85,8 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 | Command | What Anne does |
 |---------|----------------|
-| `/inbiot-anne:assess <scope> [focus]` | Air quality snapshot — single device or `all`. Optional `health` or `daily-summary` focus. |
-| `/inbiot-anne:comply <device> [framework]` | Compliance assessment — `well` (default), `epbd`, or `benchmark` (cross-framework). |
+| `/inbiot-anne:assess <scope> [focus]` | Air quality snapshot — single device or `all`. Optional `health`, `daily-summary`, or `goiaqs` focus. |
+| `/inbiot-anne:comply <device> [framework]` | Compliance assessment — `well` (default), `epbd`, `goiaqs`, or `benchmark` (cross-framework). |
 | `/inbiot-anne:trend <device> [device2] <start> <end> [param]` | Trend analysis or side-by-side device comparison. |
 | `/inbiot-anne:ventilate <device>` | Ventilation effectiveness — indoor vs outdoor with filtration assessment. |
 
@@ -118,7 +118,7 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ## Links
 
-- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (pure sensor data + weather)
+- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (sensor data + weather + GO IAQS scoring)
 - [InBiot](https://www.inbiot.es/) — Air quality monitoring devices
 - [My inBiot Platform](https://my.inbiot.es) — Device management and API credentials
 - [WELL Building Standard](https://www.wellcertified.com/) — Certification program
