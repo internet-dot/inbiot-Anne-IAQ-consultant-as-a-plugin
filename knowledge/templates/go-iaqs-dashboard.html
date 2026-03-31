@@ -1,0 +1,542 @@
+<!--
+  GO IAQS Dashboard Template — inBiot
+  ====================================
+  Usage: Anne reads this template and replaces all {{PLACEHOLDER}} tokens
+  with actual values from the sensor reading. CSS and JS are fixed — only
+  the data tokens and generated prose blocks change per dashboard.
+
+  Token reference:
+    {{AQS_COLOR_HEX}}       — Category hex: #648EFF (A), #FFB000 (B), #FF190C (Z)
+    {{DEVICE_NAME}}          — e.g. "Main Office Space WELL"
+    {{BUILDING}}             — e.g. "InBiot HQ"
+    {{MICA_VARIANT}}         — e.g. "InBiot MICA WELL"
+    {{TIMESTAMP}}            — e.g. "Mar 31, 2026 / 10:14 PM CEST"
+    {{DEVICE_ID}}            — e.g. "main_office"
+    {{SCORE}}                — Integer 0–10
+    {{GRADE}}                — A, B, or Z
+    {{CATEGORY}}             — Good, Moderate, or Unhealthy
+    {{MARKER_LEFT_PCT}}      — ((10 - score + 0.5) / 11) × 100, e.g. "40.91"
+    {{DATE_LINE}}            — e.g. "Mar 31, 2026"
+    {{TIME_LINE}}            — e.g. "10:14 PM CEST"
+    {{HEALTH_ADVICE}}        — Category health message
+    {{DOMINANT_POLLUTANT}}   — e.g. "O₃"
+    {{TIER_LABEL}}           — e.g. "GO AQS Ultimate — 6 of 7 Pollutants Measured"
+    {{POLLUTANT_ROWS}}       — <tr> elements (see pattern below)
+    {{GOIAQS_NARRATIVE}}     — 2–3 sentences of prose interpreting GO IAQS results
+    {{TEMP_VALUE}}           — e.g. "18.8°C"
+    {{TEMP_STATUS_COLOR}}    — e.g. "#e05252"
+    {{TEMP_STATUS_TEXT}}     — e.g. "⚠ Below range"
+    {{HUMIDITY_VALUE}}       — e.g. "43.7%"
+    {{HUMIDITY_STATUS_COLOR}} — e.g. "#22c55e"
+    {{HUMIDITY_STATUS_TEXT}} — e.g. "✓ Optimal"
+    {{THERMAL_INDEX_VALUE}}  — e.g. "70"
+    {{THERMAL_INDEX_COLOR}}  — e.g. "#f59e0b"
+    {{THERMAL_INDEX_LEVEL}}  — e.g. "Good"
+    {{THERMAL_NARRATIVE}}    — 2–3 sentences of prose on thermal conditions
+    {{COMPOSITE_INDICATORS}} — Indicator tiles (see pattern below)
+    {{FOOTER_DATE}}          — e.g. "Mar 31, 2026"
+
+  Pollutant row patterns:
+    Normal:   <tr><td>PM2.5</td><td>2 µg/m³</td><td class="center"><span class="score-badge" style="background:var(--goiaqs-good)">10</span></td></tr>
+    Dominant: <tr class="dominant"><td>Ozone (O₃) ★</td><td>44 ppb</td><td class="center"><span class="score-badge" style="background:var(--goiaqs-moderate)">6</span></td></tr>
+    N/A:      <tr class="na"><td>Radon</td><td>Not measured</td><td class="center">—</td></tr>
+    Badge background: scores 8–10 → var(--goiaqs-good), 4–7 → var(--goiaqs-moderate), 0–3 → var(--goiaqs-unhealthy)
+
+  Composite indicator tile pattern:
+    <div class="indicator-tile">
+      <div class="indicator-score" style="color:{{COLOR}};">{{VALUE}}</div>
+      <div class="indicator-level" style="color:{{COLOR}};">{{LEVEL}}</div>
+      <div class="indicator-name">{{NAME}}</div>
+    </div>
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO IAQS Dashboard — {{DEVICE_NAME}}</title>
+  <style>
+    :root {
+      --goiaqs-good:      #648EFF;
+      --goiaqs-moderate:  #FFB000;
+      --goiaqs-unhealthy: #FF190C;
+      --good-light:       #d8e2ff;
+      --moderate-light:   #ffecbd;
+      --unhealthy-light:  #ffd3d0;
+      --bg:               #f0f2f5;
+      --card:             #fff;
+      --navy:             #234c84;
+      --aqs-color:        {{AQS_COLOR_HEX}};
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #111;
+      padding: 28px 16px 48px;
+    }
+    .dashboard { max-width: 880px; margin: 0 auto; }
+
+    .header { text-align: center; margin-bottom: 32px; }
+    .logo   { width: 160px; display: block; margin: 0 auto 18px; }
+    .title  { font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .location { font-size: 18px; font-weight: 600; color: #111; margin-bottom: 5px; }
+    .meta   { font-size: 12px; color: #999; }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      border: 2px solid rgba(0,0,0,0.07);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    .widgets-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 620px) { .widgets-row { grid-template-columns: 1fr; } }
+
+    /* ── Status Widget ── */
+    .status-card { border-top: 4px solid var(--aqs-color); }
+
+    .scale-bar-outer {
+      position: relative;
+      height: 62px;
+      margin: 10px 0 20px;
+    }
+    .scale-bar {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 0; right: 0;
+      height: 36px;
+      border-radius: 18px;
+      background: linear-gradient(to right, #648EFF 0%, #FFB000 50%, #FF190C 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+    }
+    .scale-bar span {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: rgba(0,0,0,0.62);
+      user-select: none;
+    }
+    .scale-marker {
+      position: absolute;
+      top: 50%;
+      transform: translateX(-50%) translateY(-38%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .scale-marker-score {
+      width: 44px;
+      height: 62px;
+      border-radius: 22px;
+      background: var(--aqs-color);
+      color: #111;
+      font-size: 1.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(0,0,0,0.3);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .scale-marker-letter {
+      width: 36px;
+      height: 26px;
+      margin-top: -10px;
+      padding-top: 6px;
+      border-radius: 0 0 14px 14px;
+      background: #141414;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top: 0;
+    }
+
+    .status-below {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .col-label {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .col-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.35;
+    }
+
+    /* ── Gauge Widget ── */
+    .gauge-card {
+      border-top: 4px solid var(--aqs-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gauge-label {
+      font-size: 14px;
+      color: #555;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* ── Details card ── */
+    .details-card { border-top: 4px solid var(--aqs-color); }
+
+    .pollutant-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .pollutant-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 8px 9px;
+      border-bottom: 2px solid #eee;
+      text-align: left;
+    }
+    .pollutant-table th.center,
+    .pollutant-table td.center { text-align: center; }
+    .pollutant-table td {
+      font-size: 14px;
+      padding: 9px 8px;
+      border-bottom: 1px solid #f2f2f2;
+      color: #333;
+    }
+    .pollutant-table tr:last-child td { border-bottom: 0; }
+    .pollutant-table tr.na td { color: #ccc; }
+    .pollutant-table tr.dominant td { font-weight: 600; }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .note-blue {
+      background: #f0f4ff;
+      border: 1px solid #c7d7ff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #5d5d5d;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    /* ── Thermal & Comfort ── */
+    .thermal-card { border-top: 4px solid #e05252; }
+
+    .thermal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 480px) { .thermal-grid { grid-template-columns: repeat(2, 1fr); } }
+    .thermal-metric {
+      text-align: center;
+      padding: 14px 8px 11px;
+      background: #fafafa;
+      border-radius: 14px;
+    }
+    .thermal-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .thermal-name {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .thermal-status { font-size: 12px; font-weight: 600; }
+
+    .note-thermal {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #5d5d5d;
+      line-height: 1.6;
+    }
+
+    /* ── Composite Indicators ── */
+    .indicators-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 580px) { .indicators-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .indicator-tile {
+      background: #fafafa;
+      border-radius: 16px;
+      padding: 16px 10px 14px;
+      text-align: center;
+      border: 1.5px solid rgba(0,0,0,0.06);
+    }
+    .indicator-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .indicator-level {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .indicator-name {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 28px;
+      line-height: 2;
+    }
+    .footer a { color: var(--navy); text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img class="logo"
+      src="https://cdn.prod.website-files.com/62cd3926b5783244d0a104e3/62cd3926b5783225d6a10507_Frame.svg"
+      alt="inBiot">
+    <div class="title">GO IAQS Air Quality Dashboard</div>
+    <div class="location">{{DEVICE_NAME}} — {{BUILDING}}</div>
+    <div class="meta">{{MICA_VARIANT}} &nbsp;·&nbsp; {{TIMESTAMP}} &nbsp;·&nbsp; Device: {{DEVICE_ID}}</div>
+  </div>
+
+  <!-- WIDGETS ROW -->
+  <div class="widgets-row">
+
+    <!-- STATUS WIDGET -->
+    <div class="card status-card">
+      <div class="section-title">GO IAQS Score</div>
+      <div class="scale-bar-outer">
+        <div class="scale-bar">
+          <span>10</span><span>9</span><span>8</span><span>7</span><span>6</span>
+          <span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span>
+        </div>
+        <div class="scale-marker" style="left:{{MARKER_LEFT_PCT}}%">
+          <div class="scale-marker-score">{{SCORE}}</div>
+          <div class="scale-marker-letter">{{GRADE}}</div>
+        </div>
+      </div>
+      <div class="status-below">
+        <div>
+          <div class="col-label">Currently</div>
+          <div class="col-val">{{DATE_LINE}}</div>
+          <div class="col-val">{{TIME_LINE}}</div>
+        </div>
+        <div>
+          <div class="col-label">Condition</div>
+          <div class="col-val" style="font-size:1.05rem;font-weight:800;color:var(--aqs-color);">{{SCORE}} — {{CATEGORY}}</div>
+          <div style="font-size:13px;color:#555;margin-top:5px;line-height:1.45;">
+            {{HEALTH_ADVICE}}
+          </div>
+          <div style="font-size:12px;color:#aaa;margin-top:6px;text-transform:uppercase;letter-spacing:0.04em;">
+            ▲ Dominant: {{DOMINANT_POLLUTANT}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAUGE WIDGET -->
+    <div class="card gauge-card">
+      <div class="section-title" style="text-align:center;width:100%;">GO IAQS Score</div>
+      <svg id="gauge" width="290" height="172" viewBox="0 0 290 172" style="overflow:visible;"></svg>
+      <div class="gauge-label" style="margin-top:6px;">
+        <span style="font-size:1.5rem;font-weight:800;color:var(--aqs-color);">{{SCORE}}</span>
+        <span style="font-size:14px;color:#555;margin-left:6px;">— {{CATEGORY}}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DETAILS CARD -->
+  <div class="card details-card">
+    <div class="section-title">{{TIER_LABEL}}</div>
+    <table class="pollutant-table">
+      <thead>
+        <tr>
+          <th>Pollutant</th>
+          <th>Value</th>
+          <th class="center">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{POLLUTANT_ROWS}}
+      </tbody>
+    </table>
+    <div class="note-blue">
+      {{GOIAQS_NARRATIVE}}
+    </div>
+  </div>
+
+  <!-- THERMAL & COMFORT -->
+  <div class="card thermal-card">
+    <div class="section-title">Thermal &amp; Comfort</div>
+    <div class="thermal-grid">
+      <div class="thermal-metric">
+        <div class="thermal-val">{{TEMP_VALUE}}</div>
+        <div class="thermal-name">Temperature</div>
+        <div class="thermal-status" style="color:{{TEMP_STATUS_COLOR}};">{{TEMP_STATUS_TEXT}}</div>
+      </div>
+      <div class="thermal-metric">
+        <div class="thermal-val">{{HUMIDITY_VALUE}}</div>
+        <div class="thermal-name">Humidity</div>
+        <div class="thermal-status" style="color:{{HUMIDITY_STATUS_COLOR}};">{{HUMIDITY_STATUS_TEXT}}</div>
+      </div>
+      <div class="thermal-metric">
+        <div class="thermal-val" style="color:{{THERMAL_INDEX_COLOR}};">{{THERMAL_INDEX_VALUE}}</div>
+        <div class="thermal-name">Thermal Index</div>
+        <div class="thermal-status" style="color:{{THERMAL_INDEX_COLOR}};">{{THERMAL_INDEX_LEVEL}}</div>
+      </div>
+    </div>
+    <div class="note-thermal">
+      {{THERMAL_NARRATIVE}}
+    </div>
+  </div>
+
+  <!-- COMPOSITE INDICATORS -->
+  <div class="card">
+    <div class="section-title">inBiot Composite Indicators</div>
+    <div class="indicators-grid">
+      {{COMPOSITE_INDICATORS}}
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Standard: GO AQS v1.0 &nbsp;|&nbsp;
+    <a href="https://goaqs.org" target="_blank">goaqs.org</a> (CC BY-SA 4.0)<br>
+    Data: {{MICA_VARIANT}} sensor &nbsp;·&nbsp;
+    <a href="https://inbiot.es" target="_blank">inbiot.es</a><br>
+    Assessment: Anne IAQ Consultant (inBiot-Anne plugin) &nbsp;·&nbsp; {{FOOTER_DATE}}
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var svg = document.getElementById('gauge');
+  var cx = 150, cy = 162;
+  var outerR = 108, innerR = 60, pastelR = 122;
+  var score = {{SCORE}};
+
+  function rad(d) { return d * Math.PI / 180; }
+  function pt(r, deg) {
+    return [cx + r * Math.cos(rad(deg)), cy - r * Math.sin(rad(deg))];
+  }
+
+  function sector(ro, ri, a0, a1) {
+    var p = function(r,a){ return pt(r,a); };
+    var ox0 = p(ro,a0), ox1 = p(ro,a1), ix0 = p(ri,a1), ix1 = p(ri,a0);
+    var lg = (a1 - a0) > 180 ? 1 : 0;
+    return 'M'+ox0[0]+' '+ox0[1]+' A'+ro+' '+ro+' 0 '+lg+' 0 '+ox1[0]+' '+ox1[1]+' L'+ix0[0]+' '+ix0[1]+' A'+ri+' '+ri+' 0 '+lg+' 1 '+ix1[0]+' '+ix1[1]+'Z';
+  }
+
+  function el(tag, attrs, txt) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  var zones = [
+    [0,   72,  '#FF190C', '#ffd3d0'],
+    [72,  144, '#FFB000', '#ffecbd'],
+    [144, 180, '#648EFF', '#d8e2ff']
+  ];
+
+  zones.forEach(function(z) {
+    svg.appendChild(el('path', { d: sector(pastelR, outerR, z[0], z[1]), fill: z[3] }));
+    svg.appendChild(el('path', { d: sector(outerR,  innerR, z[0], z[1]), fill: z[2] }));
+  });
+
+  var midR = (outerR + innerR) / 2;
+  [[36,'UNHEALTHY'],[108,'MODERATE'],[162,'GOOD']].forEach(function(item) {
+    var p = pt(midR, item[0]);
+    svg.appendChild(el('text', {
+      x: p[0], y: p[1],
+      'text-anchor': 'middle', 'dominant-baseline': 'middle',
+      'font-size': '8', 'font-weight': '800', fill: '#fff',
+      'font-family': 'ui-sans-serif,system-ui,sans-serif',
+      'letter-spacing': '0.4'
+    }, item[1]));
+  });
+
+  var needleAngle = (score / 10) * 180;
+  var np = pt(outerR - 6, needleAngle);
+  svg.appendChild(el('line', {
+    x1: cx, y1: cy, x2: np[0], y2: np[1],
+    stroke: '#234c84', 'stroke-width': '3.5', 'stroke-linecap': 'round'
+  }));
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: '10', fill: '#234c84' }));
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: '4',  fill: '#fff' }));
+
+  svg.appendChild(el('text', {
+    x: cx, y: cy - innerR * 0.5,
+    'text-anchor': 'middle', 'dominant-baseline': 'middle',
+    'font-size': '9', 'font-weight': '700', fill: '#234c84',
+    'letter-spacing': '0.8',
+    'font-family': 'ui-sans-serif,system-ui,sans-serif'
+  }, 'GO IAQS SCORE'));
+})();
+</script>
+</body>
+</html>
