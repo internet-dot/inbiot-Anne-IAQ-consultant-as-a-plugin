@@ -358,7 +358,7 @@ Adopting GO IAQS breakpoints would make inBiot's indices more protective, partic
 3. **Apply synergistic-effects logic** — detect when all sub-scores in Moderate/Unhealthy share the same value and reduce by 1
 4. **Assess against Starter/Ultimate limits** — compare MICA readings to the time-averaged compliance thresholds
 5. **Explain the framework** — communicate GO IAQS to clients using the category/grade/colour system
-6. **Generate visual dashboards** — use the HTML template and colour palette above
+6. **Generate visual dashboards** — read `@knowledge/templates/go-iaqs-dashboard.html`, replace all `{{PLACEHOLDER}}` tokens with computed data (see token reference in template header). Do **not** modify CSS, SVG paths, or JS — only substitute data tokens and write prose for narrative blocks (`{{GOIAQS_NARRATIVE}}`, `{{THERMAL_NARRATIVE}}`). Block token patterns (pollutant rows, thermal metrics, params rows, composite cards) are documented in the template header.
 7. **Compare with WELL / EPBD** — cross-reference using `thresholds.md`
 
 ### Reporting rules

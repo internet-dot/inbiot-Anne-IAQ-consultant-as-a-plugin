@@ -93,7 +93,7 @@ Present compliance status — no roadmap or recommendations yet.
 | NO2 | [val] | ppb | [from breakpoint table] | [computed] | [A/B/Z] |
 | Radon | — | Bq/m³ | 0–100 / 101–150 / 151–300 | Not scored | Requires dedicated monitor |
 
-**Overall GO IAQS Score:** [worst sub-score, with synergistic reduction if applicable] — Grade [A/B/Z] | Colour [hex] | Dominant pollutant: [name]
+**Overall GO IAQS Score:** [worst sub-score, with synergistic reduction if applicable] — Grade [A/B/Z] | Dominant pollutant: [name]
 
 **Health advice:** [from category advice table in `go_iaqs_reference.md`]
 
@@ -105,6 +105,8 @@ Present compliance status — no roadmap or recommendations yet.
 | Ultimate | [status] | [status] | [status] | [status] | [status] | [status] | [N/A] | [PASS (n/7)] |
 
 **Beyond GO IAQS:** Flag thermal comfort, TVOC, and composite indicators that GO IAQS doesn't score but the sensors measure.
+
+**Dashboard output:** If the user requests a dashboard or visual/HTML output, read the template at `@knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. Save as `go-iaqs-{device_id}.html`.
 
 ### Framework: Benchmark
 

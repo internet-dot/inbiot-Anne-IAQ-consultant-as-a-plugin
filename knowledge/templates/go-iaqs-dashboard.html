@@ -1,0 +1,503 @@
+<!--
+  GO IAQS Dashboard Template — inBiot
+  ====================================
+  Anne reads this template and replaces all {{PLACEHOLDER}} tokens with
+  actual sensor data. CSS, SVG geometry, and JS are fixed — only the
+  data tokens and generated prose blocks change per dashboard.
+
+  ═══════════════════════════════════════════════════════════════
+  TOKEN REFERENCE
+  ═══════════════════════════════════════════════════════════════
+
+  Header
+    {{DEVICE_NAME}}           "Main Office Space WELL"
+    {{BUILDING}}              "InBiot HQ"
+    {{MICA_VARIANT}}          "InBiot MICA sensor (WELL variant)"
+    {{READING_DATE}}          "Mar 31, 2026"
+
+  Score (drives status widget, gauge, details card, and colours)
+    {{SCORE}}                 Integer 0–10
+    {{GRADE}}                 A (8–10), B (4–7), or Z (0–3)
+    {{CATEGORY}}              Good, Moderate, or Unhealthy
+    {{AQS_COLOR_HEX}}         #648EFF (A), #FFB000 (B), #FF190C (Z)
+    {{MARKER_LEFT_PCT}}       ((10 - score + 0.5) / 11) × 100, e.g. "13.6"
+
+  Status widget
+    {{DATE_LINE}}             "Mar 31, 2026"
+    {{HEALTH_ADVICE}}         Category health message (prose)
+    {{DOMINANT_POLLUTANT}}    "Ozone (O₃) — 14 ppb"
+
+  Details card
+    {{TIER_LABEL}}            "GO AQS Ultimate — 6 of 7 Pollutants Measured"
+    {{POLLUTANT_ROWS}}        <tr> elements (see pattern below)
+    {{GOIAQS_NARRATIVE}}      2–3 sentences prose, may use <strong> tags
+
+  Thermal & Comfort
+    {{THERMAL_STATUS_COLOR}}  CSS colour for border/heading: var(--warn) or var(--pass)
+    {{THERMAL_METRICS}}       Metric tile divs (see pattern below)
+    {{THERMAL_NARRATIVE}}     2–3 sentences prose, may use <strong> tags
+
+  Full Parameter Assessment
+    {{PARAMS_ROWS}}           <tr> elements (see pattern below)
+
+  Composite Indicators
+    {{COMPOSITE_CARDS}}       Composite card divs (see pattern below)
+
+  Footer
+    {{DEVICE_ID}}             "main_office"
+
+  ═══════════════════════════════════════════════════════════════
+  BLOCK PATTERNS — copy these patterns when generating rows/tiles
+  ═══════════════════════════════════════════════════════════════
+
+  Pollutant row ({{POLLUTANT_ROWS}}):
+    Normal:  <tr><td>PM2.5</td><td>2.0 µg/m³</td><td style="color:var(--good)">10</td></tr>
+    N/A:     <tr class="na"><td>Radon</td><td>Not measured</td><td>—</td></tr>
+    Score colour: 8–10 → var(--good), 4–7 → var(--moderate), 0–3 → var(--unhealthy)
+
+  Thermal metric ({{THERMAL_METRICS}}):
+    <div class="alert-metric">
+      <div class="a-label">Temperature</div>
+      <div class="a-val" style="color:var(--warn)">19.2°C</div>
+      <div class="a-sub">Limit: 20–26°C [ASHRAE]</div>
+    </div>
+    For composite index with /100:
+    <div class="alert-metric">
+      <div class="a-label">Thermal Comfort</div>
+      <div class="a-val" style="color:var(--good)">78<span style="font-size:14px;opacity:0.5">/100</span></div>
+      <div class="a-sub">Good</div>
+    </div>
+
+  Params row ({{PARAMS_ROWS}}):
+    <tr>
+      <td>CO₂</td>
+      <td class="val">448 ppm</td>
+      <td>≤800 ppm</td>
+      <td class="status-pass">PASS</td>
+      <td>[WELL] A03 / [GO IAQS]</td>
+    </tr>
+    Status classes: status-pass, status-warn, status-fail, status-na
+
+  Composite card ({{COMPOSITE_CARDS}}):
+    <div class="composite-card">
+      <div class="c-label">IAQ Index</div>
+      <div class="c-val" style="color:var(--good)">98</div>
+      <div class="c-level" style="color:var(--pass)">Excellent</div>
+    </div>
+-->
+<!DOCTYPE html>
+<html lang="en" style="--aqs-color: {{AQS_COLOR_HEX}};">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GO IAQS Dashboard — {{DEVICE_NAME}}</title>
+<style>
+  :root {
+    --aqs-color: {{AQS_COLOR_HEX}};
+    --good: #648EFF;
+    --moderate: #FFB000;
+    --unhealthy: #FF190C;
+    --good-light: #d8e2ff;
+    --moderate-light: #ffecbd;
+    --unhealthy-light: #ffd3d0;
+    --pass: #16a34a;
+    --fail: #dc2626;
+    --warn: #d97706;
+    --bg: #f0f2f5;
+    --card: #fff;
+    --border: rgb(0 0 0 / 0.1);
+    --text: #111;
+    --text-dim: #5d5d5d;
+    --text-muted: #999;
+    --radius: 22px;
+    --navy: #234c84;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 20px;
+  }
+
+  .dashboard { max-width: 960px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 28px; }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    color: var(--navy); letter-spacing: -0.5px;
+  }
+  .header .location {
+    font-size: 18px; font-weight: 600;
+    color: var(--text); margin-top: 6px; letter-spacing: -0.2px;
+  }
+  .header .meta { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+  .header .meta a { color: var(--good); text-decoration: none; }
+
+  .widgets {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-bottom: 20px;
+  }
+  @media (max-width: 768px) { .widgets { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem;
+  }
+
+  /* ── Status Widget ── */
+  .status-widget { display: flex; flex-direction: column; justify-content: center; }
+  .scale-wrap { display: flex; justify-content: center; margin-bottom: 1rem; }
+  .scale-track {
+    --good-end: 27.2727%;
+    --moderate-end: 63.6364%;
+    position: relative; width: 100%; max-width: 420px;
+    height: 46px; border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--good) 0 var(--good-end),
+      var(--moderate) var(--good-end) var(--moderate-end),
+      var(--unhealthy) var(--moderate-end) 100%
+    );
+    display: grid; grid-template-columns: repeat(11, minmax(0, 1fr));
+    align-items: center;
+  }
+  .scale-num {
+    text-align: center; font-weight: 700;
+    color: #212121; font-size: 1.3rem; line-height: 1; user-select: none;
+  }
+  .scale-marker {
+    position: absolute; top: 50%;
+    transform: translateX(-50%) translateY(-38%);
+    display: inline-flex; flex-direction: column; align-items: center;
+    transition: left 0.5s ease;
+  }
+  .scale-marker-score {
+    width: 44px; height: 62px; border-radius: 22px;
+    background: var(--aqs-color); color: #111;
+    display: grid; place-items: center;
+    font-size: 1.85rem; font-weight: 800;
+    border: 2px solid rgb(0 0 0 / 0.3);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  }
+  .scale-marker-letter {
+    width: 36px; height: 26px; margin-top: -10px; padding-top: 6px;
+    border-radius: 0 0 14px 14px;
+    background: #141414; color: #fff;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 0.85rem;
+    border: 2px solid rgb(0 0 0 / 0.3); border-top: 0;
+  }
+  .status-content {
+    display: grid; grid-template-columns: 1fr 1.65fr;
+    gap: 1rem; align-items: center; margin-top: 0.75rem;
+  }
+  .status-current-title { font-size: 1.5rem; font-weight: 700; line-height: 1.05; }
+  .status-time { font-size: 1rem; color: var(--text-dim); line-height: 1.3; }
+  .status-headline { display: flex; align-items: baseline; gap: 0.7rem; }
+  .status-big-score { font-size: 3.5rem; font-weight: 800; line-height: 1; }
+  .status-big-label { font-size: 2.2rem; font-weight: 700; line-height: 1; }
+  .status-subhead { margin: 0.5rem 0 0; font-size: 1.1rem; font-weight: 700; color: #222; }
+  .status-copy { font-size: 0.95rem; color: #3b3b3b; line-height: 1.3; }
+
+  /* ── Gauge Widget ── */
+  .gauge-widget {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; background: var(--card);
+  }
+  .iaqs-gauge { width: min(380px, 100%); height: auto; margin-top: 0.5rem; }
+  .gauge-outer-good      { fill: none; stroke: var(--good-light);      stroke-width: 34; stroke-linecap: butt; }
+  .gauge-outer-moderate   { fill: none; stroke: var(--moderate-light);  stroke-width: 34; stroke-linecap: butt; }
+  .gauge-outer-unhealthy  { fill: none; stroke: var(--unhealthy-light); stroke-width: 34; stroke-linecap: butt; }
+  .gauge-inner-good       { fill: var(--good); }
+  .gauge-inner-moderate    { fill: var(--moderate); }
+  .gauge-inner-unhealthy   { fill: var(--unhealthy); }
+  .gauge-needle { stroke: #194480; stroke-width: 8; stroke-linecap: round; }
+  .gauge-center-hole { fill: #fff; stroke: var(--navy); stroke-width: 7; }
+  .gauge-center-dot  { fill: var(--navy); }
+  .gauge-label {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.04em;
+    fill: #244c80; text-anchor: middle; dominant-baseline: middle;
+  }
+  .gauge-title { margin: 0.35rem 0 0; color: var(--navy); font-size: 1.8rem; line-height: 1; }
+  .gauge-title span { font-weight: 300; margin-right: 0.3rem; }
+  .gauge-title strong { font-weight: 800; }
+  .gauge-current { margin: 0.4rem 0 0; color: #3f4d66; font-size: 1rem; font-weight: 600; }
+
+  /* ── Details card ── */
+  .details-card { border-top: 4px solid var(--aqs-color); }
+  .details-tier {
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--navy); margin-bottom: 12px;
+  }
+  .pollutants-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pollutants-table th {
+    text-align: left; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--text-muted); padding: 8px 12px;
+    border-bottom: 2px solid rgb(0 0 0 / 0.1);
+  }
+  .pollutants-table th:last-child { text-align: center; }
+  .pollutants-table td { padding: 9px 12px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
+  .pollutants-table td:first-child { font-weight: 600; }
+  .pollutants-table td:last-child { text-align: center; font-weight: 700; font-size: 1.15rem; }
+  .pollutants-table .na td { opacity: 0.4; }
+  .details-note {
+    margin-top: 14px; font-size: 14px; color: var(--text-dim); line-height: 1.6;
+    padding: 12px 16px; background: #f0f4ff; border-radius: 12px; border: 1px solid #c7d7ff;
+  }
+
+  /* ── Thermal & Comfort ── */
+  .alert-section { margin-top: 20px; }
+  .alert-card h2 {
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .alert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .alert-grid { grid-template-columns: repeat(2, 1fr); } }
+  .alert-metric {
+    background: #fafafa; border-radius: 14px; padding: 16px 12px;
+    text-align: center; border: 1px solid rgb(0 0 0 / 0.06);
+  }
+  .alert-metric .a-label {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 6px;
+  }
+  .alert-metric .a-val { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+  .alert-metric .a-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .alert-note {
+    margin-top: 12px; font-size: 14px; color: var(--text-dim); line-height: 1.6;
+    padding: 12px 16px; background: #fffbeb; border-radius: 12px; border: 1px solid #fde68a;
+  }
+
+  /* ── Section title (composites) ── */
+  .section-title {
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--navy);
+    text-align: center; margin-top: 24px; margin-bottom: 10px;
+  }
+
+  /* ── Composite Indicators ── */
+  .composites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 600px) { .composites { grid-template-columns: repeat(2, 1fr); } }
+  .composite-card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 20px 12px; text-align: center;
+  }
+  .composite-card .c-label {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .composite-card .c-val { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+  .composite-card .c-level { font-size: 13px; margin-top: 5px; font-weight: 600; }
+
+  /* ── Full Parameter Assessment ── */
+  .params-section { margin-top: 20px; }
+  .params-card { border-top: 4px solid var(--navy); }
+  .params-card h2 {
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--navy); margin-bottom: 12px;
+  }
+  .params-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .params-table th {
+    text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); padding: 8px 10px;
+    border-bottom: 2px solid rgb(0 0 0 / 0.1);
+  }
+  .params-table td { padding: 10px 10px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
+  .params-table .val { font-weight: 700; }
+  .status-pass { color: var(--pass); font-weight: 700; }
+  .status-fail { color: var(--fail); font-weight: 700; }
+  .status-warn { color: var(--warn); font-weight: 700; }
+  .status-na { color: var(--text-muted); font-weight: 600; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center; font-size: 11px;
+    color: var(--text-muted); margin-top: 24px; line-height: 1.7;
+  }
+  .footer a { color: var(--good); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <div class="header">
+    <img src="https://cdn.prod.website-files.com/62cd3926b5783244d0a104e3/62cd3926b5783225d6a10507_Frame.svg"
+         alt="inBiot" width="160" style="margin-bottom: 12px;">
+    <h1>GO IAQS Dashboard</h1>
+    <p class="location">{{DEVICE_NAME}} — {{BUILDING}}</p>
+    <p class="meta">
+      {{MICA_VARIANT}} • Latest reading: {{READING_DATE}} •
+      Assessment by Anne, WELL AP •
+      <a href="https://goaqs.org/" target="_blank">GO AQS v1.0</a>
+    </p>
+  </div>
+
+  <!-- ═══ Two official widgets side by side ═══ -->
+  <div class="widgets">
+
+    <!-- Status Widget -->
+    <article class="card status-widget">
+      <div class="scale-wrap">
+        <div class="scale-track">
+          <span class="scale-num">10</span>
+          <span class="scale-num">9</span>
+          <span class="scale-num">8</span>
+          <span class="scale-num">7</span>
+          <span class="scale-num">6</span>
+          <span class="scale-num">5</span>
+          <span class="scale-num">4</span>
+          <span class="scale-num">3</span>
+          <span class="scale-num">2</span>
+          <span class="scale-num">1</span>
+          <span class="scale-num">0</span>
+          <div class="scale-marker" style="left: {{MARKER_LEFT_PCT}}%;">
+            <span class="scale-marker-score">{{SCORE}}</span>
+            <span class="scale-marker-letter">{{GRADE}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-content">
+        <div>
+          <p class="status-current-title">Currently</p>
+          <p class="status-time">{{DATE_LINE}}</p>
+        </div>
+        <div>
+          <p class="status-headline">
+            <span class="status-big-score" style="color:var(--aqs-color)">{{SCORE}}</span>
+            <span class="status-big-label" style="color:var(--aqs-color)">{{CATEGORY}}</span>
+          </p>
+          <p class="status-subhead">Advice</p>
+          <p class="status-copy">{{HEALTH_ADVICE}}</p>
+          <p class="status-subhead" style="margin-top:0.8rem;">Dominant Pollutant</p>
+          <p class="status-copy">{{DOMINANT_POLLUTANT}}</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Gauge Widget (static SVG — only needle moves via JS) -->
+    <article class="card gauge-widget">
+      <svg class="iaqs-gauge" viewBox="0 0 360 212" role="img" aria-label="GO IAQS gauge — Score {{SCORE}}">
+        <defs>
+          <path id="lbl-good" d="M 40 180 A 140 140 0 0 1 110 58.8"></path>
+          <path id="lbl-moderate" d="M 110 58.8 A 140 140 0 0 1 250 58.8"></path>
+          <path id="lbl-unhealthy" d="M 250 58.8 A 140 140 0 0 1 320 180"></path>
+        </defs>
+        <path class="gauge-outer-good" d="M 40 180 A 140 140 0 0 1 110 58.8"></path>
+        <path class="gauge-outer-moderate" d="M 110 58.8 A 140 140 0 0 1 250 58.8"></path>
+        <path class="gauge-outer-unhealthy" d="M 250 58.8 A 140 140 0 0 1 320 180"></path>
+        <path class="gauge-inner-good" d="M 180 180 L 62 180 A 118 118 0 0 1 121 77.8 Z"></path>
+        <path class="gauge-inner-moderate" d="M 180 180 L 121 77.8 A 118 118 0 0 1 239 77.8 Z"></path>
+        <path class="gauge-inner-unhealthy" d="M 180 180 L 239 77.8 A 118 118 0 0 1 298 180 Z"></path>
+        <line class="gauge-needle" x1="180" y1="180" x2="180" y2="80"></line>
+        <circle class="gauge-center-hole" cx="180" cy="180" r="24"></circle>
+        <circle class="gauge-center-dot" cx="180" cy="180" r="11"></circle>
+        <text class="gauge-label"><textpath href="#lbl-good" startOffset="50%">GOOD</textpath></text>
+        <text class="gauge-label"><textpath href="#lbl-moderate" startOffset="50%">MODERATE</textpath></text>
+        <text class="gauge-label"><textpath href="#lbl-unhealthy" startOffset="50%">UNHEALTHY</textpath></text>
+      </svg>
+      <p class="gauge-title"><span>GO IAQS</span><strong>SCORE</strong></p>
+      <p class="gauge-current">{{SCORE}} - {{CATEGORY}}</p>
+    </article>
+  </div>
+
+  <!-- ═══ Pollutant Details Card ═══ -->
+  <div class="card details-card" style="margin-bottom: 0;">
+    <p class="details-tier">{{TIER_LABEL}}</p>
+    <table class="pollutants-table">
+      <thead>
+        <tr><th>Pollutant</th><th>Value</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+        {{POLLUTANT_ROWS}}
+      </tbody>
+    </table>
+    <div class="details-note">
+      {{GOIAQS_NARRATIVE}}
+    </div>
+  </div>
+
+  <!-- ═══ Thermal & Comfort ═══ -->
+  <div class="alert-section">
+    <div class="card alert-card" style="border-top: 4px solid {{THERMAL_STATUS_COLOR}};">
+      <h2 style="color:{{THERMAL_STATUS_COLOR}};">Thermal &amp; Comfort</h2>
+      <div class="alert-grid">
+        {{THERMAL_METRICS}}
+      </div>
+      <div class="alert-note">
+        {{THERMAL_NARRATIVE}}
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Full Parameter Assessment ═══ -->
+  <div class="params-section">
+    <div class="card params-card">
+      <h2>Full Parameter Assessment — Multi-Framework</h2>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+            <th>Strictest Limit</th>
+            <th>Status</th>
+            <th>Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{PARAMS_ROWS}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ inBiot Composite Indicators ═══ -->
+  <p class="section-title">inBiot Composite Indicators</p>
+  <div class="composites">
+    {{COMPOSITE_CARDS}}
+  </div>
+
+  <p class="footer">
+    Standard: <a href="https://goaqs.org/">GO AQS v1.0</a> (CC BY-SA 4.0) •
+    Scoring: GO AQS White Paper v1.0<br>
+    Data: <a href="https://www.inbiot.es/">InBiot</a> MICA sensor • Device: {{DEVICE_ID}} • Assessment: Anne, WELL AP Consultant<br>
+    Radon requires a dedicated monitor — not scored. TVOC excluded per GO AQS [Salthammer].
+  </p>
+
+</div>
+
+<script>
+  function getGaugeNeedlePoint(totalScore, radius, cx, cy) {
+    radius = radius || 100; cx = cx || 180; cy = cy || 180;
+    var goodStart = 7.5, moderateStart = 3.5, theta;
+    if (totalScore >= goodStart)
+      theta = (2 * Math.PI) / 3 + ((totalScore - goodStart) * (Math.PI / 3)) / (10 - goodStart);
+    else if (totalScore >= moderateStart)
+      theta = Math.PI / 3 + ((totalScore - moderateStart) * (Math.PI / 3)) / (goodStart - moderateStart);
+    else
+      theta = (totalScore * (Math.PI / 3)) / moderateStart;
+    return { x: cx + radius * Math.cos(theta), y: cy - radius * Math.sin(theta) };
+  }
+
+  var score = {{SCORE}};
+  var root = document.documentElement;
+  if (score >= 8)      root.style.setProperty('--aqs-color', '#648EFF');
+  else if (score >= 4) root.style.setProperty('--aqs-color', '#FFB000');
+  else                 root.style.setProperty('--aqs-color', '#FF190C');
+
+  var pt = getGaugeNeedlePoint(score);
+  var needle = document.querySelector('.gauge-needle');
+  needle.setAttribute('x2', pt.x.toFixed(1));
+  needle.setAttribute('y2', pt.y.toFixed(1));
+</script>
+
+</body>
+</html>
