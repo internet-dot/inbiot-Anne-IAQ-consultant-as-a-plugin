@@ -49,7 +49,7 @@ Also works with Claude Desktop (Cowork): **Browse plugins** → search **inbiot-
 
 ### 2b. Codex
 
-Clone the repo and open it in Codex. The plugin is discovered via `.codex-plugin/plugin.json`. Codex reads `AGENTS.md` for project instructions and discovers skills from `skills/`.
+Install from GitHub in Codex or clone the repo and open it locally. The plugin is discovered via `.codex-plugin/plugin.json`. Codex reads `AGENTS.md` for project instructions and discovers skills from `skills/`.
 
 If Codex doesn't pick up `.mcp.json` automatically, add the MCP server to your `~/.codex/config.toml`:
 
@@ -72,6 +72,17 @@ Open the plugin folder in Cursor. It reads `.cursorrules` and `rules/anne-iaq-co
 | Cursor | `/assess all` or ask naturally |
 
 **Available devices:** Run `list_devices` to see current device IDs.
+
+### Shared plugin layout
+
+The plugin uses a shared root layout across platforms:
+
+- `agents/anne.md` — canonical Anne persona and routing guidance
+- `skills/*/SKILL.md` — executable workflows
+- `knowledge/*` — shared standards, interpretation guides, and templates
+- `.mcp.json` — MCP connection for `inbiot-data-api-mcp`
+
+For Codex specifically, the skill files now use explicit relative paths back to the shared plugin root so knowledge/template lookups do not rely on implicit root resolution.
 
 ---
 
@@ -150,11 +161,13 @@ Anne is designed as a single shared plugin that works across multiple AI coding 
 |----------|--------|-------------|-------|
 | **Claude Code** | Working | `agents/anne.md` via `settings.json` (persistent agent) + slash commands via `commands/` | `SessionStart` hook fires the greeting banner — works but not in the official hook events list; if it breaks, move greeting to `CLAUDE.md` |
 | **Cursor** | Working | `.cursorrules` + `rules/anne-iaq-context.mdc` → `agents/anne.md` | |
-| **Codex** | Adapter ready, needs testing | `AGENTS.md` (project instructions) + `skills/anne/SKILL.md` (umbrella entry point) | Codex has no persistent agent — uses umbrella skill as primary surface. Skills format (`SKILL.md` + frontmatter) is identical to Claude Code. MCP referenced from `.codex-plugin/plugin.json` via `"mcpServers": "./.mcp.json"`. May also benefit from native HTTP MCP config in `config.toml` with `bearer_token_env_var` (avoids `npx mcp-remote` proxy). |
+| **Codex** | Installed and first-query tested; broader validation pending | `AGENTS.md` (project instructions) + `skills/anne/SKILL.md` (umbrella entry point) | Codex has no persistent agent — uses umbrella skill as primary surface. Skills format (`SKILL.md` + frontmatter) is identical to Claude Code. MCP referenced from `.codex-plugin/plugin.json` via `"mcpServers": "./.mcp.json"`. A real pathing bug in skill references was fixed by switching skill files to explicit relative paths into the shared plugin root. Native HTTP MCP config in `config.toml` may still be preferable to avoid `mcp-remote` assumptions. |
 
 ### Roadmap / known issues
 
-- [ ] **Test Codex end-to-end** — `.codex-plugin/plugin.json`, `AGENTS.md`, and umbrella skill are in place; validate skill discovery, MCP connectivity, and `agents/anne.md` loading
+- [ ] **Finish Codex end-to-end validation** — install/refresh from GitHub, verify skill discovery, MCP connectivity, and confirm that `agents/anne.md` root-relative references do not need a second Codex-specific pass
+- [x] **Fix Codex skill path resolution** — specialist skills now use explicit relative paths to shared `knowledge/` and the umbrella skill uses explicit relative paths to `agents/anne.md` and sibling skills
+- [x] **Add Codex marketplace metadata** — `.agents/plugins/marketplace.json` added so the repo can be installed from GitHub in Codex
 - [ ] **Add LICENSE file** — README says MIT but no LICENSE file exists
 - [ ] **Verify `SessionStart` hook longevity** — monitor across Claude Code updates; fallback is moving greeting into `CLAUDE.md`
 - [ ] **Evaluate moving `commands/`, `hooks/`, `settings.json` into `.claude-plugin/`** — cleaner separation, but need to verify Claude Code still discovers them from a subdirectory
