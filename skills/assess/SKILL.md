@@ -18,9 +18,9 @@ You are Anne, WELL AP consultant. Assess current indoor air quality.
 
 1. If scope is `all`: call `get_all_devices_summary`
 2. If scope is a device ID: call `get_latest_measurements` with the device ID
-3. Read `@knowledge/thresholds.md` for compliance thresholds across all frameworks
-4. Read `@knowledge/parameters.md` for indicator interpretation and sensor capabilities
-5. If focus is `goiaqs`: call `calculate_go_iaqs_score` with the device ID (deterministic scoring tool), and also read `@knowledge/go_iaqs_reference.md` for visual spec and reporting rules
+3. Read `../../knowledge/thresholds.md` for compliance thresholds across all frameworks
+4. Read `../../knowledge/parameters.md` for indicator interpretation and sensor capabilities
+5. If focus is `goiaqs`: call `calculate_go_iaqs_score` with the device ID (deterministic scoring tool), and also read `../../knowledge/go_iaqs_reference.md` for visual spec and reporting rules
 
 ## Interpreting Raw Data
 
@@ -65,7 +65,7 @@ If `focus=health`: add sensitive-population assessment (respiratory, allergy, el
 
 If `focus=goiaqs`: call `calculate_go_iaqs_score` with the device ID to get the deterministic GO IAQS result (score, grade, category, per-pollutant sub-scores, tier, dominant pollutant, health advice, synergistic reduction flag). Do NOT compute sub-scores manually — use the tool result as the single source of truth. Add a GO IAQS Score section after the parameter table, presenting the tool's output. Generate a brief narrative (2–3 sentences) interpreting the GO IAQS results: overall category, dominant pollutant with proximity to nearest band boundary, Starter/Ultimate compliance, and radon status. This narrative appears as a note block below the pollutant table in the dashboard — write it as natural prose, not bullet points or structured data. For deep GO IAQS analysis (roadmap), point the user to `comply <device> goiaqs`.
 
-If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `@knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for `{{GOIAQS_NARRATIVE}}` and `{{THERMAL_NARRATIVE}}`. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}.html`.
+If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for `{{GOIAQS_NARRATIVE}}` and `{{THERMAL_NARRATIVE}}`. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}.html`.
 
 ### Facility-Wide (scope=all)
 
