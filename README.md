@@ -123,6 +123,46 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 - [My inBiot Platform](https://my.inbiot.es) — Device management and API credentials
 - [WELL Building Standard](https://www.wellcertified.com/) — Certification program
 
+## Platform support
+
+Anne is designed as a single shared plugin that works across multiple AI coding platforms. The intelligence lives in platform-agnostic files; thin adapters handle each platform's specifics.
+
+| Layer | Files | Portable? |
+|-------|-------|-----------|
+| **Persona** | `agents/anne.md` | Yes — single source of truth for all platforms |
+| **Skills** | `skills/*/SKILL.md` | Yes — pure markdown workflows, no platform dependencies |
+| **Knowledge** | `knowledge/*.md` | Yes — reference material, fully portable |
+| **MCP config** | `.mcp.json` | Yes — consumed by Claude Code, Cursor, and Codex (via plugin manifest) |
+| **Claude Code adapter** | `.claude-plugin/`, `CLAUDE.md`, `commands/`, `hooks/`, `settings.json` | No — Claude Code only |
+| **Cursor adapter** | `.cursor-plugin/`, `.cursorrules`, `rules/` | No — Cursor only |
+| **Codex adapter** | `.codex-plugin/`, `AGENTS.md` | No — Codex only |
+
+### Platform status
+
+| Platform | Status | Entry point | Notes |
+|----------|--------|-------------|-------|
+| **Claude Code** | Working | `agents/anne.md` via `settings.json` (persistent agent) + slash commands via `commands/` | `SessionStart` hook fires the greeting banner — works but not in the official hook events list; if it breaks, move greeting to `CLAUDE.md` |
+| **Cursor** | Working | `.cursorrules` + `rules/anne-iaq-context.mdc` → `agents/anne.md` | |
+| **Codex** | Adapter ready, needs testing | `AGENTS.md` (project instructions) + `skills/anne/SKILL.md` (umbrella entry point) | Codex has no persistent agent — uses umbrella skill as primary surface. Skills format (`SKILL.md` + frontmatter) is identical to Claude Code. MCP referenced from `.codex-plugin/plugin.json` via `"mcpServers": "./.mcp.json"`. May also benefit from native HTTP MCP config in `config.toml` with `bearer_token_env_var` (avoids `npx mcp-remote` proxy). |
+
+### Codex MCP note
+
+Codex supports remote MCP servers natively via HTTP (no `npx mcp-remote` proxy needed). If `.mcp.json` doesn't work out of the box, configure directly in Codex's `config.toml`:
+
+```toml
+[mcp_servers.inbiot-data-api-mcp]
+url = "https://mcp.miguel-escribano.com/inbiot-data-api-mcp/sse"
+bearer_token_env_var = "MCP_INBIOT_TOKEN"
+```
+
+### Roadmap / known issues
+
+- [ ] **Test Codex end-to-end** — `.codex-plugin/plugin.json`, `AGENTS.md`, and umbrella skill are in place; validate skill discovery, MCP connectivity, and `agents/anne.md` loading
+- [ ] **Add LICENSE file** — README says MIT but no LICENSE file exists
+- [ ] **Verify `SessionStart` hook longevity** — monitor across Claude Code updates; fallback is moving greeting into `CLAUDE.md`
+- [ ] **Evaluate moving `commands/`, `hooks/`, `settings.json` into `.claude-plugin/`** — cleaner separation, but need to verify Claude Code still discovers them from a subdirectory
+- [ ] **Rename repo directory** — current name is long; target: `inbiot-anne`
+
 ## License
 
 MIT

@@ -1,0 +1,31 @@
+{
+  "name": "inbiot-anne",
+  "version": "1.0.0",
+  "description": "Anne — WELL AP IAQ consultant with live InBiot sensor data. Analyzes air quality, WELL v2 compliance, ventilation, and health risk across monitored spaces.",
+  "author": {
+    "name": "inBiot",
+    "email": "mescribano@inbiot.es",
+    "url": "https://www.inbiot.es/"
+  },
+  "homepage": "https://www.inbiot.es/",
+  "repository": "https://github.com/miguel-escribano/inbiot-Anne-IAQ-consultant-as-a-plugin",
+  "license": "MIT",
+  "keywords": ["iaq", "well", "air-quality", "inbiot", "ashrae", "ventilation", "health", "certification"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "InBiot Anne — IAQ Consultant",
+    "shortDescription": "WELL AP IAQ consultant with live InBiot sensor data",
+    "longDescription": "Anne interprets InBiot sensor data and outdoor conditions to assess indoor air quality, check WELL v2 and EU EPBD/REHVA compliance, evaluate ventilation effectiveness, and provide actionable health guidance.",
+    "developerName": "inBiot",
+    "category": "monitoring",
+    "capabilities": ["Read"],
+    "websiteURL": "https://www.inbiot.es/",
+    "defaultPrompt": [
+      "How is air quality right now?",
+      "Are we WELL compliant?",
+      "Compare devices over the last week",
+      "Should I open windows for ventilation?"
+    ]
+  }
+}

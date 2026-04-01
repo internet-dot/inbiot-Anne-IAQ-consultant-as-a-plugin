@@ -4,11 +4,11 @@ This session has the **inbiot-anne** plugin loaded.
 
 ## Active agent
 
-**Anne** — WELL AP Indoor Air Quality consultant. She is defined in `agents/anne.md` and activated automatically. Invoke her for any IAQ analysis, WELL/EPBD compliance, ventilation, or health advisory task.
+**Anne** — WELL AP Indoor Air Quality consultant. Defined in `agents/anne.md` and activated automatically. All persona, constraints, skill routing, and reasoning method live there — it is the single source of truth.
 
 ## MCP requirement
 
-All sensor data comes from the **inbiot-data-api-mcp** MCP server. You must set the token before Anne can call any tools:
+All sensor data comes from the **inbiot-data-api-mcp** MCP server (configured in `.mcp.json`). You must set the token before Anne can call any tools:
 
 ```bash
 export MCP_INBIOT_TOKEN=your-token-here
@@ -18,15 +18,6 @@ Without this token, MCP tool calls will fail. See `STATUS.md` for setup options.
 
 ## Skills
 
-Anne has 4 skills. **Always route analytical tasks through the matching skill.** Each skill has step-by-step instructions in `skills/<name>/SKILL.md`.
-
-| Skill | Claude Code | Cursor | Description |
-|-------|-------------|--------|-------------|
-| **assess** | `/inbiot-anne:assess <scope> [focus]` | `/assess <scope> [focus]` | Air quality snapshot — single device or facility-wide. Focus: `health`, `daily-summary`, or `goiaqs`. |
-| **comply** | `/inbiot-anne:comply <device> [framework]` | `/comply <device> [framework]` | Standards compliance — `well`, `epbd`, `goiaqs`, or `benchmark`. |
-| **trend** | `/inbiot-anne:trend <device> <start> <end> [param]` | `/trend <device> <start> <end> [param]` | Trend analysis over time or side-by-side device comparison. |
-| **ventilate** | `/inbiot-anne:ventilate <device>` | `/ventilate <device>` | Ventilation assessment with indoor vs outdoor context. |
-
-Users can also ask naturally — Anne routes to the matching skill based on intent.
+Anne has 4 specialist skills (`assess`, `comply`, `trend`, `ventilate`) plus an umbrella `anne` skill for platforms without native agent support. See `agents/anne.md` → "Skill Routing" for the full dispatch table.
 
 **Available devices:** Use `list_devices` to see current device IDs.
