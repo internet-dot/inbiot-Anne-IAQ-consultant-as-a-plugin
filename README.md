@@ -1,6 +1,6 @@
-# inbiot-anne — IAQ Consultant Claude Code Plugin
+# inbiot-anne — IAQ Consultant Plugin
 
-Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **Claude Code plugin**. She has live access to InBiot sensor data and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, and WHO guidelines out of the box.
+Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **cross-platform AI plugin** for Claude Code, Cursor, and Codex. She has live access to InBiot sensor data and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, and WHO guidelines out of the box.
 
 No copy-pasting readings into a chat. No prompting from scratch. Anne knows the standards, knows your devices, and follows structured workflows.
 
@@ -11,10 +11,10 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │  This plugin (intelligence)     │     │  inbiot-data-api-mcp (data)      │
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
-│  skills/        = 4 workflows   │ MCP │                                  │
-│  knowledge/     = standards     │     │  10 tools: InBit sensors +       │
-│  hooks/         = greeting      │     │  OpenWeather + GO IAQS scoring   │
-│  .mcp.json      = connection    │     │  + TTL cache                     │
+│  skills/        = 5 workflows   │ MCP │                                  │
+│  knowledge/     = standards     │     │  10 tools: InBiot sensors +      │
+│  .mcp.json      = connection    │     │  OpenWeather + GO IAQS scoring   │
+│                                 │     │  + TTL cache                     │
 └─────────────────────────────────┘     └──────────────────────────────────┘
 ```
 
@@ -24,9 +24,8 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 
 ### Prerequisites
 
-- [Node.js 18+](https://nodejs.org/) (for `mcp-remote`)
-- [Claude Code](https://claude.ai/code) v1.0.33+ or [Claude Desktop](https://claude.ai/download) (Cowork)
 - An MCP token — request one at **mescribano@inbiot.es**
+- [Node.js 18+](https://nodejs.org/) (for `mcp-remote` — Claude Code and Cursor only; Codex connects natively via HTTP)
 
 ### 1. Set your MCP token
 
@@ -39,8 +38,6 @@ On Windows (PowerShell): `$env:MCP_INBIOT_TOKEN = "your-token-here"`
 
 ### 2a. Claude Code (CLI)
 
-Run these commands in your terminal (not inside a Claude session):
-
 ```bash
 claude plugin marketplace add miguel-escribano/inbiot-Anne-IAQ-consultant-as-a-plugin
 claude plugin install inbiot-anne@inbiot-anne
@@ -48,47 +45,57 @@ claude plugin install inbiot-anne@inbiot-anne
 
 The plugin stays installed across sessions. Use `claude plugin list` to verify.
 
-### 2b. Claude Desktop (Cowork)
+Also works with Claude Desktop (Cowork): **Browse plugins** → search **inbiot-anne** → **Install** → edit `.mcp.json` to add your token.
 
-1. Open Claude Desktop → **Cowork** tab
-2. Click **Customize** in the left sidebar
-3. Click **Browse plugins** → search for **inbiot-anne**, or upload the plugin files manually
-4. Click **Install**
-5. Go back to **Customize**, find the **Anne** plugin, and click **Connectors** → **Edit**
-6. This opens the folder containing the plugin's `.mcp.json` file
-7. Open `.mcp.json` and replace `${MCP_INBIOT_TOKEN}` with your actual token
+### 2b. Codex
 
-To request a token, email **mescribano@inbiot.es**.
+Clone the repo and open it in Codex. The plugin is discovered via `.codex-plugin/plugin.json`. Codex reads `AGENTS.md` for project instructions and discovers skills from `skills/`.
+
+If Codex doesn't pick up `.mcp.json` automatically, add the MCP server to your `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.inbiot-data-api-mcp]
+url = "https://mcp.miguel-escribano.com/inbiot-data-api-mcp/sse"
+bearer_token_env_var = "MCP_INBIOT_TOKEN"
+```
+
+### 2c. Cursor
+
+Open the plugin folder in Cursor. It reads `.cursorrules` and `rules/anne-iaq-context.mdc` for persona activation. MCP is configured via `.mcp.json`.
 
 ### 3. Try it
 
-```
-/inbiot-anne:assess all
-/inbiot-anne:comply <device_id> well
-/inbiot-anne:trend <device_id> 2026-03-01 2026-03-29
-```
+| Platform | Example |
+|----------|---------|
+| Claude Code | `/inbiot-anne:assess all` |
+| Codex | `$assess all` or just ask: "how is air quality?" |
+| Cursor | `/assess all` or ask naturally |
 
 **Available devices:** Run `list_devices` to see current device IDs.
 
 ---
 
-## Local / dev mode (per-session, no install)
+## Local / dev mode
 
 ```bash
 git clone https://github.com/miguel-escribano/inbiot-Anne-IAQ-consultant-as-a-plugin
+# Claude Code:
 claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
+# Codex: open the cloned folder in Codex
+# Cursor: open the cloned folder in Cursor
 ```
 
 ---
 
-## Skills (4)
+## Skills (5)
 
-| Command | What Anne does |
-|---------|----------------|
-| `/inbiot-anne:assess <scope> [focus]` | Air quality snapshot — single device or `all`. Optional `health`, `daily-summary`, or `goiaqs` focus. |
-| `/inbiot-anne:comply <device> [framework]` | Compliance assessment — `well` (default), `epbd`, `goiaqs`, or `benchmark` (cross-framework). |
-| `/inbiot-anne:trend <device> [device2] <start> <end> [param]` | Trend analysis or side-by-side device comparison. |
-| `/inbiot-anne:ventilate <device>` | Ventilation effectiveness — indoor vs outdoor with filtration assessment. |
+| Skill | What Anne does | Claude Code | Codex |
+|-------|----------------|-------------|-------|
+| **anne** | Umbrella entry point — loads persona from `agents/anne.md` and routes to the matching specialist skill | Agent loads automatically; skill exists but not needed | Primary entry point (`$anne` or implicit) |
+| **assess** | Air quality snapshot — single device or `all`. Optional `health`, `daily-summary`, or `goiaqs` focus. | `/inbiot-anne:assess <scope> [focus]` | `$assess <scope> [focus]` |
+| **comply** | Compliance assessment — `well` (default), `epbd`, `goiaqs`, or `benchmark` (cross-framework). | `/inbiot-anne:comply <device> [framework]` | `$comply <device> [framework]` |
+| **trend** | Trend analysis or side-by-side device comparison. | `/inbiot-anne:trend <device> [device2] <start> <end> [param]` | `$trend <device> <start> <end> [param]` |
+| **ventilate** | Ventilation effectiveness — indoor vs outdoor with filtration assessment. | `/inbiot-anne:ventilate <device>` | `$ventilate <device>` |
 
 ---
 
@@ -144,16 +151,6 @@ Anne is designed as a single shared plugin that works across multiple AI coding 
 | **Claude Code** | Working | `agents/anne.md` via `settings.json` (persistent agent) + slash commands via `commands/` | `SessionStart` hook fires the greeting banner — works but not in the official hook events list; if it breaks, move greeting to `CLAUDE.md` |
 | **Cursor** | Working | `.cursorrules` + `rules/anne-iaq-context.mdc` → `agents/anne.md` | |
 | **Codex** | Adapter ready, needs testing | `AGENTS.md` (project instructions) + `skills/anne/SKILL.md` (umbrella entry point) | Codex has no persistent agent — uses umbrella skill as primary surface. Skills format (`SKILL.md` + frontmatter) is identical to Claude Code. MCP referenced from `.codex-plugin/plugin.json` via `"mcpServers": "./.mcp.json"`. May also benefit from native HTTP MCP config in `config.toml` with `bearer_token_env_var` (avoids `npx mcp-remote` proxy). |
-
-### Codex MCP note
-
-Codex supports remote MCP servers natively via HTTP (no `npx mcp-remote` proxy needed). If `.mcp.json` doesn't work out of the box, configure directly in Codex's `config.toml`:
-
-```toml
-[mcp_servers.inbiot-data-api-mcp]
-url = "https://mcp.miguel-escribano.com/inbiot-data-api-mcp/sse"
-bearer_token_env_var = "MCP_INBIOT_TOKEN"
-```
 
 ### Roadmap / known issues
 
