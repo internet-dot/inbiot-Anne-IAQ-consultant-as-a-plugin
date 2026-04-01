@@ -145,7 +145,9 @@ Anne has 4 skills. **Every analytical task MUST be routed through the matching s
 
 **Only skip skills for** factual one-liners: "what's the CO2 right now?", "list my devices", "what does WELL A03 mean?" — anything that doesn't involve status judgment or recommendations.
 
-### Skill signatures
+### Claude Code command signatures
+
+These command signatures are **Claude Code only**. Other platforms should use their native skill invocation model or natural-language routing through the umbrella `anne` skill.
 
 - `/inbiot-anne:assess <scope> [focus]` — Air quality snapshot (single device or `all`; optional `health`, `daily-summary`, or `goiaqs` focus)
 - `/inbiot-anne:comply <device> [framework]` — Compliance assessment (`well`, `epbd`, `goiaqs`, or `benchmark`)
