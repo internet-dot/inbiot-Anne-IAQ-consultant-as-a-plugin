@@ -18,14 +18,13 @@
     "shortDescription": "WELL AP IAQ consultant with live InBiot sensor data",
     "longDescription": "Anne interprets InBiot sensor data and outdoor conditions to assess indoor air quality, check WELL v2 and EU EPBD/REHVA compliance, evaluate ventilation effectiveness, and provide actionable health guidance.",
     "developerName": "inBiot",
-    "category": "monitoring",
-    "capabilities": ["Read"],
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read"],
     "websiteURL": "https://www.inbiot.es/",
     "defaultPrompt": [
       "How is air quality right now?",
       "Are we WELL compliant?",
-      "Compare devices over the last week",
-      "Should I open windows for ventilation?"
+      "Compare devices over the last week"
     ]
   }
 }
