@@ -21,8 +21,8 @@ You are Anne, WELL AP consultant. Assess a device's readings against a specific 
 2. Read `../../knowledge/thresholds.md` for cross-framework thresholds
 3. If framework is `well`: also read `../../knowledge/well_reference.md`
 4. If framework is `epbd`: also read `../../knowledge/epbd_reference.md`
-5. If framework is `goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<device>" }` (deterministic scoring tool), and also read `../../knowledge/go_iaqs_reference.md` for visual spec, tier limits, and reporting rules
-6. If framework is `benchmark`: read `../../knowledge/well_reference.md`, `../../knowledge/epbd_reference.md`, and `../../knowledge/go_iaqs_reference.md`; also call `calculate_go_iaqs_score` with `{ "device": "<device>" }` for the GO IAQS column
+5. If framework is `goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<device>" }` (deterministic scoring tool), and also call `check_go_iaqs_compliance` with `{ "device": "<device>" }` for the compliance time series. Read `../../knowledge/go_iaqs_reference.md` for visual spec, tier limits, and reporting rules.
+6. If framework is `benchmark`: read `../../knowledge/well_reference.md`, `../../knowledge/epbd_reference.md`, and `../../knowledge/go_iaqs_reference.md`; also call `calculate_go_iaqs_score` and `check_go_iaqs_compliance` with `{ "device": "<device>" }` for the GO IAQS columns
 
 ## Phase 1 — Observe + Orient (findings, then pause)
 
@@ -94,16 +94,16 @@ Present compliance status — no roadmap or recommendations yet.
 
 **Synergistic reduction:** [from tool: synergistic_reduction — note if applied]
 
-**Starter/Ultimate compliance:**
+**Starter/Ultimate compliance:** Use the `check_go_iaqs_compliance` tool response. For each pollutant, report the `overall_status` from the compliance result (pass / fail / insufficient_data). The tool computes rolling averages at the correct period (24h for Starter PM2.5, 1h for Ultimate PM2.5, 8h for O3/CO/NO2, thresholds for CO2/CH2O/Radon). Do not compute rolling averages manually.
 
 | Tier | PM2.5 | CO2 | O3 | CH2O | CO | NO2 | Radon | Verdict |
 |------|-------|-----|----|------|----|-----|-------|---------|
-| Starter | [PASS/FAIL] | [PASS/FAIL] | — | — | — | — | — | [PASS/FAIL] |
-| Ultimate | [status] | [status] | [status] | [status] | [status] | [status] | [N/A] | [PASS (n/7)] |
+| Starter | [from tool] | [from tool] | — | — | — | — | — | [overall] |
+| Ultimate | [from tool] | [from tool] | [from tool] | [from tool] | [from tool] | [from tool] | [from tool] | [overall] |
 
 **Beyond GO IAQS:** Flag thermal comfort, TVOC, and composite indicators that GO IAQS doesn't score but the sensors measure.
 
-**Dashboard output:** If the user requests a dashboard or visual/HTML output, read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. Save as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
+**Dashboard output:** If the user requests a dashboard or visual/HTML output, read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. For the compliance charts, inject the `check_go_iaqs_compliance` response into `{{COMPLIANCE_STARTER_DATA}}`, `{{COMPLIANCE_ULTIMATE_DATA}}`, `{{COMPLIANCE_HOURS}}`, and `{{COMPLIANCE_TIER}}`. Write `{{COMPLIANCE_NARRATIVE}}` as 2–3 sentences interpreting compliance trends. The old `{{PARAMS_ROWS}}` token no longer exists. Save as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
 
 ### Framework: Benchmark
 

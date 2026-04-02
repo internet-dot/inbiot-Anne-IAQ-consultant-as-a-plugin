@@ -67,7 +67,16 @@ If `focus=health`: add sensitive-population assessment (respiratory, allergy, el
 
 If `focus=goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<scope>" }` to get the deterministic GO IAQS result (score, grade, category, per-pollutant sub-scores, tier, dominant pollutant, health advice, synergistic reduction flag). Do NOT compute sub-scores manually — use the tool result as the single source of truth. Add a GO IAQS Score section after the parameter table, presenting the tool's output. Generate a brief narrative (2–3 sentences) interpreting the GO IAQS results: overall category, dominant pollutant with proximity to nearest band boundary, Starter/Ultimate compliance, and radon status. This narrative appears as a note block below the pollutant table in the dashboard — write it as natural prose, not bullet points or structured data. For deep GO IAQS analysis (roadmap), point the user to `comply <device> goiaqs`.
 
-If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for `{{GOIAQS_NARRATIVE}}` and `{{THERMAL_NARRATIVE}}`. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
+If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
+
+For the **compliance charts** section of the dashboard: call `check_go_iaqs_compliance` with `{ "device": "<scope>" }` to get the 24-hour compliance time series. From the tool response, inject:
+- `{{COMPLIANCE_TIER}}` — the `tier` field from the response (`"starter"` or `"ultimate"`)
+- `{{COMPLIANCE_HOURS}}` — the `hours` array from the response (JSON array of 24 ISO timestamps)
+- `{{COMPLIANCE_STARTER_DATA}}` — the `starter` object from the response (JSON)
+- `{{COMPLIANCE_ULTIMATE_DATA}}` — the `ultimate` object from the response (JSON object, or `null` if Starter-only)
+- `{{COMPLIANCE_NARRATIVE}}` — write 2–3 sentences interpreting the compliance trends: any exceedances during the 24h window, overall pass/fail per pollutant, which limits were breached and when. Natural prose, not bullets.
+
+The old `{{PARAMS_ROWS}}` token no longer exists — the compliance time series charts replace the static multi-framework table.
 
 ### Facility-Wide (scope=all)
 

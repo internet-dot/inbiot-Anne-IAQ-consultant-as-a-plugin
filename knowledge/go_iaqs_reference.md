@@ -173,6 +173,34 @@ Verified against the GO AQS Score specification with identical inputs. [Score]
 
 ---
 
+## Score vs Limits — two different instruments
+
+The GO IAQS framework defines two separate tools that cover the same pollutants but serve different purposes:
+
+**GO IAQS Score** = instantaneous index (0–10, A/B/Z) for real-time occupant awareness. Takes the current sensor readings, interpolates per-pollutant sub-scores against breakpoint bands, picks the worst, applies synergistic reduction. No averaging periods, no time windows. Computed by `calculate_go_iaqs_score`.
+
+**GO IAQS Limits** = time-averaged compliance thresholds. Different per tier (Starter vs Ultimate). Some are standing thresholds (CO2, CH2O, Radon — the current value must not exceed the limit), others require rolling averages over specific periods (PM2.5 24h or 1h, O3 8h, CO 8h/1h, NO2 8h/1h). Computed by `check_go_iaqs_compliance`.
+
+A building can show a Moderate Score (6) during a crowded afternoon meeting but still pass the 24-hour PM2.5 Starter limit because nighttime readings bring the average down. Conversely, a building with a Good Score (9) right now could be failing the 8-hour O3 limit because the morning had sustained ozone ingress. The Score tells occupants what to do right now; the Limits tell building managers whether they're meeting the standard over time.
+
+### Compliance limits reference
+
+| Pollutant | Starter Limit | Starter Avg. | Ultimate Limit | Ultimate Avg. | Source |
+|-----------|--------------|--------------|----------------|---------------|--------|
+| PM2.5 | ≤25 µg/m³ | 24h | ≤15 µg/m³ | 1h | WHO 2021 IT-4 / [Morawska] |
+| CO2 | ≤1000 ppm | — | ≤800 ppm | — | Outdoor baseline ~450 ppm [WP] |
+| O3 | — | — | ≤51 ppb | 8h | WHO 2021 [WP] |
+| CH2O | — | — | ≤27 ppb | — | ASHRAE 189.1-2020 [WP] |
+| CO | — | — | ≤9 ppm / ≤31 ppm | 8h / 1h | WHO 2010, [Morawska] |
+| NO2 | — | — | ≤21 ppb / ≤106 ppb | 8h / 1h | WHO 2010, national regs [WP] |
+| Radon | — | — | ≤100 Bq/m³ | — | Reference level, WHO 2010 [WP] |
+
+"Avg." = the averaging period the limit requires. "—" = standing threshold (no averaging, compare directly).
+
+CO and NO2 have **dual limits**: one for sustained exposure (8h, stricter) and one for acute peaks (1h, more lenient). Both must be satisfied.
+
+---
+
 ## Visual presentation specification
 
 When Anne generates dashboards, infographics, or HTML reports using GO IAQS, follow the **GO AQS Score visual specification** (CC BY-SA 4.0). [Score] This light-theme, card-based layout is the official GO IAQS visual language.
@@ -360,6 +388,7 @@ Adopting GO IAQS breakpoints would make inBiot's indices more protective, partic
 5. **Explain the framework** — communicate GO IAQS to clients using the category/grade/colour system
 6. **Generate visual dashboards** — read `@knowledge/templates/go-iaqs-dashboard.html`, replace all `{{PLACEHOLDER}}` tokens with computed data (see token reference in template header). Do **not** modify CSS, SVG paths, or JS — only substitute data tokens and write prose for narrative blocks (`{{GOIAQS_NARRATIVE}}`, `{{THERMAL_NARRATIVE}}`). Block token patterns (pollutant rows, thermal metrics, params rows, composite cards) are documented in the template header.
 7. **Compare with WELL / EPBD** — cross-reference using `thresholds.md`
+8. **Check compliance against Starter/Ultimate limits** — call `check_go_iaqs_compliance` to get 24-hour time series with rolling averages at the correct periods (24h, 8h, 1h, or threshold). Use this for dashboard compliance charts — replaces the old static multi-framework table. The tool returns chart-ready data; Anne substitutes it into template tokens without computing averages herself.
 
 ### Reporting rules
 
@@ -369,6 +398,7 @@ Adopting GO IAQS breakpoints would make inBiot's indices more protective, partic
 4. Flag radon as always requiring separate testing
 5. Flag TVOC as "elevated — further investigation recommended" (not scored in GO AQS)
 6. Always attribute: "Source: GO AQS v1.0 | goaqs.org"
+7. When generating dashboards, call `check_go_iaqs_compliance` for the compliance time series charts. The tool returns hourly rolling averages and limit comparisons — inject them into the template's `{{COMPLIANCE_STARTER_DATA}}` and `{{COMPLIANCE_ULTIMATE_DATA}}` tokens as JSON. Do not compute rolling averages manually.
 
 ---
 

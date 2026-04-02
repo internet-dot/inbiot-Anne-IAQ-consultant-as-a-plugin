@@ -28,7 +28,7 @@
     [[DOMINANT_POLLUTANT]]    "Ozone (O₃) — 14 ppb"
 
   Details card
-    [[TIER_LABEL]]            "GO AQS Ultimate — 6 of 7 Pollutants Measured"
+    [[TIER_LABEL]]            "Ultimate — 6 of 7 pollutants" (shown as subtitle in Score breakdown)
     [[POLLUTANT_ROWS]]        <tr> elements (see pattern below)
     [[GOIAQS_NARRATIVE]]      2–3 sentences prose, may use <strong> tags
 
@@ -37,8 +37,12 @@
     [[THERMAL_METRICS]]       Metric tile divs (see pattern below)
     [[THERMAL_NARRATIVE]]     2–3 sentences prose, may use <strong> tags
 
-  Full Parameter Assessment
-    [[PARAMS_ROWS]]           <tr> elements (see pattern below)
+  Compliance Charts (replaces old Full Parameter Assessment table)
+    [[COMPLIANCE_TIER]]       "starter" or "ultimate" — controls Ultimate tab visibility
+    [[COMPLIANCE_HOURS]]      JSON array of 24 ISO timestamps (x-axis labels)
+    [[COMPLIANCE_STARTER_DATA]]  JSON object: {pm25: {rolling_avg:[...], hourly_mean:[...], ...}, co2:{...}, temperature:{...}, humidity:{...}}
+    [[COMPLIANCE_ULTIMATE_DATA]] JSON object (same shape) or null if Starter-only sensor
+    [[COMPLIANCE_NARRATIVE]]  2–3 sentences prose interpreting compliance trends
 
   Composite Indicators
     [[COMPOSITE_CARDS]]       Composite card divs (see pattern below)
@@ -67,16 +71,6 @@
       <div class="a-val" style="color:var(--good)">78<span style="font-size:14px;opacity:0.5">/100</span></div>
       <div class="a-sub">Good</div>
     </div>
-
-  Params row ([[PARAMS_ROWS]]):
-    <tr>
-      <td>CO₂</td>
-      <td class="val">448 ppm</td>
-      <td>≤800 ppm</td>
-      <td class="status-pass">PASS</td>
-      <td>[WELL] A03 / [GO IAQS]</td>
-    </tr>
-    Status classes: status-pass, status-warn, status-fail, status-na
 
   Composite card ([[COMPOSITE_CARDS]]):
     <div class="composite-card">
@@ -275,7 +269,21 @@
     padding: 12px 16px; background: #fffbeb; border-radius: 12px; border: 1px solid #fde68a;
   }
 
-  /* ── Section title (composites) ── */
+  /* ── Section dividers ── */
+  .section-divider {
+    margin-top: 32px; margin-bottom: 16px; text-align: center;
+    position: relative;
+  }
+  .section-divider::before {
+    content: ''; position: absolute; top: 50%; left: 0; right: 0;
+    height: 1px; background: rgb(0 0 0 / 0.1);
+  }
+  .section-divider h2 {
+    display: inline-block; position: relative;
+    font-size: 16px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--navy);
+    background: var(--bg); padding: 0 18px;
+  }
   .section-title {
     font-size: 14px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 1px; color: var(--navy);
@@ -283,8 +291,9 @@
   }
 
   /* ── Composite Indicators ── */
-  .composites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  @media (max-width: 600px) { .composites { grid-template-columns: repeat(2, 1fr); } }
+  .composites { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  @media (max-width: 768px) { .composites { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 500px) { .composites { grid-template-columns: repeat(2, 1fr); } }
   .composite-card {
     background: var(--card); border: 2px solid var(--border);
     border-radius: var(--radius); padding: 20px 12px; text-align: center;
@@ -296,21 +305,56 @@
   .composite-card .c-val { font-size: 2.4rem; font-weight: 800; line-height: 1; }
   .composite-card .c-level { font-size: 13px; margin-top: 5px; font-weight: 600; }
 
-  /* ── Full Parameter Assessment ── */
-  .params-section { margin-top: 20px; }
-  .params-card { border-top: 4px solid var(--navy); }
-  .params-card h2 {
+  /* ── Compliance Charts (tabbed) ── */
+  .compliance-section { margin-top: 20px; }
+  .compliance-card { border-top: 4px solid var(--navy); }
+  .tab-bar {
+    display: flex; gap: 0; border-bottom: 2px solid rgb(0 0 0 / 0.1);
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    padding: 12px 24px; font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--text-muted); background: none; border: none;
+    cursor: pointer; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: color 0.2s, border-color 0.2s, background 0.2s;
+    border-radius: 10px 10px 0 0;
+  }
+  .tab-btn .tab-sub {
+    display: block; font-size: 11px; font-weight: 500;
+    text-transform: none; letter-spacing: 0; color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .tab-btn:hover { color: var(--navy); background: rgba(35,76,132,0.04); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); background: rgba(35,76,132,0.06); }
+  .tab-btn.active .tab-sub { color: var(--text-dim); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .chart-row {
+    margin-bottom: 14px; padding: 10px 12px;
+    background: #fafafa; border-radius: 14px;
+    border: 1px solid rgb(0 0 0 / 0.06);
+  }
+  .chart-row .chart-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .chart-row .chart-label-name {
     font-size: 14px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 1px; color: var(--navy); margin-bottom: 12px;
+    letter-spacing: 0.5px; color: var(--navy);
   }
-  .params-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .params-table th {
-    text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.5px; color: var(--text-muted); padding: 8px 10px;
-    border-bottom: 2px solid rgb(0 0 0 / 0.1);
+  .chart-row .chart-label-value {
+    font-size: 15px; font-weight: 800; color: var(--text);
   }
-  .params-table td { padding: 10px 10px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
-  .params-table .val { font-weight: 700; }
+  .chart-row canvas { width: 100% !important; height: 80px !important; }
+  @media (max-width: 600px) {
+    .chart-row canvas { height: 100px !important; }
+    .chart-row .chart-label-name { font-size: 13px; }
+  }
+  .compliance-note {
+    margin-top: 14px; font-size: 14px; color: var(--text-dim); line-height: 1.6;
+    padding: 12px 16px; background: #f0f4ff; border-radius: 12px; border: 1px solid #c7d7ff;
+  }
   .status-pass { color: var(--pass); font-weight: 700; }
   .status-fail { color: var(--fail); font-weight: 700; }
   .status-warn { color: var(--warn); font-weight: 700; }
@@ -356,7 +400,8 @@
     </p>
   </div>
 
-  <!-- ═══ Two official widgets side by side ═══ -->
+  <!-- ═══ Section 1: GO IAQS Score ═══ -->
+  <div class="section-divider"><h2>GO IAQS Score</h2></div>
   <div class="widgets">
 
     <!-- Status Widget -->
@@ -427,7 +472,7 @@
 
   <!-- ═══ Pollutant Details Card ═══ -->
   <div class="card details-card" style="margin-bottom: 0;">
-    <p class="details-tier">{{TIER_LABEL}}</p>
+    <p class="details-tier">GO IAQS Score — Per-Pollutant Breakdown <span style="font-weight:500;opacity:0.6;text-transform:none;letter-spacing:0">({{TIER_LABEL}})</span></p>
     <table class="pollutants-table">
       <thead>
         <tr><th>Pollutant</th><th>Value</th><th>Score</th></tr>
@@ -441,10 +486,10 @@
     </div>
   </div>
 
-  <!-- ═══ Thermal & Comfort ═══ -->
+  <!-- ═══ Section 2: Thermal & Comfort ═══ -->
+  <div class="section-divider"><h2>Thermal &amp; Comfort</h2></div>
   <div class="alert-section">
     <div class="card alert-card" style="border-top: 4px solid {{THERMAL_STATUS_COLOR}};">
-      <h2 style="color:{{THERMAL_STATUS_COLOR}};">Thermal &amp; Comfort</h2>
       <div class="alert-grid">
         {{THERMAL_METRICS}}
       </div>
@@ -454,66 +499,74 @@
     </div>
   </div>
 
-  <!-- ═══ Full Parameter Assessment ═══ -->
-  <div class="params-section">
-    <div class="card params-card">
-      <h2>Full Parameter Assessment — Multi-Framework</h2>
-      <table class="params-table">
-        <thead>
-          <tr>
-            <th>Parameter</th>
-            <th>Value</th>
-            <th>Strictest Limit</th>
-            <th>Status</th>
-            <th>Standard</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{PARAMS_ROWS}}
-        </tbody>
-      </table>
+  <!-- ═══ Section 3: GO IAQS Guidelines ═══ -->
+  <div class="section-divider"><h2>GO IAQS Guidelines — 24h Compliance</h2></div>
+  <div class="compliance-section">
+    <div class="card compliance-card">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="starter">Starter<span class="tab-sub">PM2.5 + CO&#x2082;</span></button>
+        <button class="tab-btn" data-tab="ultimate" id="ultimate-tab-btn">Ultimate<span class="tab-sub">All pollutants</span></button>
+      </div>
+
+      <div class="tab-panel active" id="panel-starter"></div>
+      <div class="tab-panel" id="panel-ultimate"></div>
+
+      <div class="compliance-note">
+        {{COMPLIANCE_NARRATIVE}}
+      </div>
     </div>
   </div>
 
-  <!-- ═══ inBiot Composite Indicators ═══ -->
-  <p class="section-title">inBiot Composite Indicators</p>
+  <!-- ═══ Section 4: inBiot Composite Indicators ═══ -->
+  <div class="section-divider"><h2>inBiot Composite Indicators</h2></div>
   <div class="composites">
     {{COMPOSITE_CARDS}}
   </div>
 
   <!-- ═══ Methodology ═══ -->
   <div class="methodology">
-    <h2>How this score is calculated</h2>
+    <h2>Methodology</h2>
     <p>
-      <strong>Standard:</strong> The GO IAQS Score follows the
-      <a href="https://goaqs.org/">GO AQS White Paper v1.0</a> (November 2025),
-      an open, science-based framework developed by 160+ professionals from 32+ countries.
-    </p>
-    <p>
-      <strong>Per-pollutant scoring:</strong> Each pollutant is scored individually (0–10)
-      using piecewise linear interpolation against health-based breakpoints. inBiot computes
-      scores for all seven GO IAQS pollutants — PM2.5, CO₂, CO, formaldehyde (CH₂O),
-      ozone (O₃), NO₂, and radon — not just the Starter pair (PM2.5 + CO₂). Radon requires
-      a dedicated monitor and is flagged when unavailable.
-    </p>
-    <p>
-      <strong>Overall score:</strong> The final score equals the <em>worst</em> individual
-      pollutant score (worst-pollutant-wins). When multiple pollutants share the same score
-      in the Moderate or Unhealthy range, a synergistic reduction of −1 is applied to reflect
-      combined exposure risk.
-    </p>
-    <p>
-      <strong>Categories:</strong>
-      8–10 = <span style="color:#648EFF;font-weight:700">Good (A)</span>,
+      <strong>GO IAQS Score</strong> — Instantaneous air quality index (0–10) from the
+      <a href="https://goaqs.org/">GO AQS White Paper v1.0</a>. Each pollutant is scored
+      individually via piecewise linear interpolation; the overall score equals the <em>worst</em>
+      sub-score (worst-pollutant-wins). When multiple pollutants share the same score in the
+      Moderate or Unhealthy range, a synergistic reduction of −1 applies.
+      Categories: 8–10 = <span style="color:#648EFF;font-weight:700">Good (A)</span>,
       4–7 = <span style="color:#FFB000;font-weight:700">Moderate (B)</span>,
       0–3 = <span style="color:#FF190C;font-weight:700">Unhealthy (Z)</span>.
-      Colours are CVD-accessible (tested across Protan, Deutan, and Tritan profiles).
+      Colours are CVD-accessible. TVOC is excluded per GO AQS [Salthammer].
     </p>
     <p>
-      <strong>Calculation:</strong> Deterministic — performed by
-      <a href="https://www.inbiot.es/">inBiot</a> scoring engine from live sensor data.
-      Same inputs always produce the same score. TVOC is excluded from scoring per
-      GO AQS [Salthammer] due to lack of specificity as a health predictor.
+      <strong>Thermal &amp; Comfort</strong> — Temperature, humidity, and TVOC compared
+      against WELL v2 and ASHRAE thresholds. Thermal comfort index from inBiot firmware.
+      Not part of GO IAQS scoring.
+    </p>
+    <p>
+      <strong>GO IAQS Guidelines</strong> — Time-averaged compliance against
+      <em>Starter</em> (PM2.5 ≤25 µg/m³ 24h avg, CO₂ ≤1000 ppm) and
+      <em>Ultimate</em> (PM2.5 ≤15 1h, CO₂ ≤800, O₃ ≤51 8h, CH₂O ≤27, CO ≤9 8h / ≤31 1h,
+      NO₂ ≤21 8h / ≤106 1h, Radon ≤100 Bq/m³) limits. Charts show rolling averages at the
+      correct period over the last 24 hours; dashed red lines mark the limit.
+      Distinct from the Score — a building can have a Moderate Score during a busy afternoon
+      but still pass the 24h Starter limit.
+    </p>
+    <p>
+      <strong>inBiot Composite Indicators</strong> — Five 0–100 indices calculated by
+      inBiot firmware from continuous sensor data, each grounded in published frameworks:
+      <strong>IAQ Index</strong> (CO₂ + TVOC + PM2.5, based on
+      <a href="https://www.reset.build/resources/indexes/air">RESET AIR INDEX</a>);
+      <strong>Ventilation Efficiency</strong> (CO₂ + TVOC, inBiot algorithm);
+      <strong>Virus Resistance</strong> (temp + humidity + CO₂ + PM2.5, based on
+      <a href="https://reset.build/resources/indexes/viral">RESET VIRAL INDEX</a> v2023);
+      <strong>Mold Resistance</strong> (temp + humidity cumulative, based on Hukka-Viitanen
+      model + ASHRAE 160);
+      <strong>Thermal Comfort</strong> (temp + humidity, adapted from UNE-EN ISO 7730 PMV/PPD).
+    </p>
+    <p>
+      All calculations are deterministic — performed by the
+      <a href="https://www.inbiot.es/">inBiot</a> scoring engine. Same inputs always produce
+      the same result. Radon requires a dedicated monitor and is flagged when unavailable.
     </p>
   </div>
 
@@ -521,12 +574,16 @@
     Standard: <a href="https://goaqs.org/">GO AQS v1.0</a> (CC BY-SA 4.0) •
     Scoring: GO AQS White Paper v1.0<br>
     Data: <a href="https://www.inbiot.es/">InBiot</a> MICA sensor • Device: {{DEVICE_ID}} • Assessment: Anne, WELL AP Consultant<br>
-    Radon requires a dedicated monitor — not scored. TVOC excluded per GO AQS [Salthammer].
+    Radon requires a dedicated monitor — not scored. TVOC excluded per GO AQS [Salthammer].<br>
+    Compliance: GO IAQS Starter + Ultimate limits (rolling averages)
   </p>
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3"></script>
 <script>
+  // ── Gauge needle ──
   function getGaugeNeedlePoint(totalScore, radius, cx, cy) {
     radius = radius || 100; cx = cx || 180; cy = cy || 180;
     var goodStart = 7.5, moderateStart = 3.5, theta;
@@ -549,6 +606,172 @@
   var needle = document.querySelector('.gauge-needle');
   needle.setAttribute('x2', pt.x.toFixed(1));
   needle.setAttribute('y2', pt.y.toFixed(1));
+
+  // ── Compliance chart data (injected by Anne) ──
+  var complianceTier = "{{COMPLIANCE_TIER}}";
+  var complianceHours = {{COMPLIANCE_HOURS}};
+  var starterData = {{COMPLIANCE_STARTER_DATA}};
+  var ultimateData = {{COMPLIANCE_ULTIMATE_DATA}};
+
+  // ── Tab switching ──
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  if (complianceTier === 'starter') {
+    document.getElementById('ultimate-tab-btn').style.display = 'none';
+  }
+
+  var hourLabels = complianceHours.map(function(iso) {
+    var d = new Date(iso);
+    var mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
+    return mon + ' ' + d.getUTCDate() + '\n' + d.getUTCHours().toString().padStart(2, '0') + ':00';
+  });
+
+  // ── Pollutant display config ──
+  var POLLUTANT_LABELS = {
+    pm25: 'PM2.5', co2: 'CO\u2082', co: 'CO', ch2o: 'CH\u2082O',
+    o3: 'O\u2083', no2: 'NO\u2082', radon: 'Radon',
+    temperature: 'Temperature', humidity: 'Humidity'
+  };
+
+  var POLLUTANT_ORDER_STARTER = ['pm25', 'co2', 'temperature', 'humidity'];
+  var POLLUTANT_ORDER_ULTIMATE = ['pm25', 'co2', 'co', 'ch2o', 'o3', 'no2', 'radon', 'temperature', 'humidity'];
+
+  function formatLatest(data, key) {
+    if (!data[key]) return '—';
+    var d = data[key];
+    var val = d.latest_rolling_avg != null ? d.latest_rolling_avg : (d.latest != null ? d.latest : null);
+    if (val == null) return 'N/A';
+    var unit = d.unit || '';
+    return val + ' ' + unit;
+  }
+
+  function buildCharts(panelId, tierData, order) {
+    var panel = document.getElementById(panelId);
+    if (!tierData) return;
+
+    order.forEach(function(key) {
+      var d = tierData[key];
+      if (!d) return;
+
+      var isContext = (key === 'temperature' || key === 'humidity');
+      var values = isContext ? d.values : d.rolling_avg;
+      if (!values || values.every(function(v) { return v === null; })) return;
+
+      var row = document.createElement('div');
+      row.className = 'chart-row';
+
+      var label = document.createElement('div');
+      label.className = 'chart-label';
+      label.innerHTML = '<span class="chart-label-name">' + (POLLUTANT_LABELS[key] || key) +
+        (d.limits && d.limits[0] ? ' (' + d.limits[0].label + ')' : '') +
+        '</span><span class="chart-label-value">' + formatLatest(tierData, key) + '</span>';
+      row.appendChild(label);
+
+      var canvas = document.createElement('canvas');
+      if (d.limits && d.limits.length > 1) {
+        canvas.style.height = '120px';
+      }
+      row.appendChild(canvas);
+      panel.appendChild(row);
+
+      var annotations = {};
+      var yMax = null;
+      if (!isContext && d.limits) {
+        d.limits.forEach(function(lim, i) {
+          if (yMax === null || lim.value > yMax) yMax = lim.value;
+          annotations['limit' + i] = {
+            type: 'line', yMin: lim.value, yMax: lim.value,
+            borderColor: '#FF190C', borderWidth: 1.5,
+            borderDash: [6, 4],
+            label: {
+              display: true, content: lim.label + '  \u2264 ' + lim.value,
+              position: 'start', yAdjust: -14,
+              font: { size: 12, weight: 700 },
+              backgroundColor: 'rgba(255,25,12,0.1)', color: '#FF190C', padding: 4
+            }
+          };
+        });
+      }
+
+      var yAxisConfig = {
+        grid: { color: 'rgba(0,0,0,0.04)' },
+        ticks: { font: { size: 11 }, color: '#777' },
+        beginAtZero: key !== 'temperature'
+      };
+      if (yMax !== null) {
+        yAxisConfig.suggestedMax = yMax * 1.3;
+      }
+
+      var datasets = [{
+        data: values,
+        borderColor: '#234c84',
+        backgroundColor: 'rgba(35,76,132,0.08)',
+        borderWidth: 2, pointRadius: 0, pointHoverRadius: 5,
+        pointHoverBackgroundColor: '#234c84',
+        tension: 0.3, spanGaps: true, fill: true,
+        label: (d.limits && d.limits[0]) ? d.limits[0].label : 'value'
+      }];
+
+      if (!isContext && d.limits && d.limits.length > 1 && d.hourly_mean) {
+        datasets.push({
+          data: d.hourly_mean,
+          borderColor: '#6b9bd2',
+          backgroundColor: 'rgba(107,155,210,0.05)',
+          borderWidth: 1.5, borderDash: [4, 3],
+          pointRadius: 0, pointHoverRadius: 4,
+          pointHoverBackgroundColor: '#6b9bd2',
+          tension: 0.3, spanGaps: true, fill: false,
+          label: d.limits[1].label
+        });
+      }
+
+      new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: hourLabels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1e293b', titleFont: { size: 12 },
+              bodyFont: { size: 13, weight: 700 }, padding: 10,
+              cornerRadius: 8, displayColors: datasets.length > 1,
+              callbacks: {
+                title: function(ctx) { return ctx[0].label; },
+                label: function(ctx) {
+                  var prefix = datasets.length > 1 ? (ctx.dataset.label + ': ') : '';
+                  return ctx.parsed.y != null ? prefix + ctx.parsed.y + ' ' + (d.unit || '') : 'N/A';
+                }
+              }
+            },
+            annotation: { annotations: annotations }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(0,0,0,0.04)' },
+              ticks: { font: { size: 11 }, color: '#777', maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }
+            },
+            y: yAxisConfig
+          },
+          layout: { padding: { left: 2, right: 2 } }
+        }
+      });
+    });
+  }
+
+  buildCharts('panel-starter', starterData, POLLUTANT_ORDER_STARTER);
+  buildCharts('panel-ultimate', ultimateData, POLLUTANT_ORDER_ULTIMATE);
 </script>
 
 </body>
