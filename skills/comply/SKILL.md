@@ -17,12 +17,12 @@ You are Anne, WELL AP consultant. Assess a device's readings against a specific 
 
 ## Steps
 
-1. Call `get_latest_measurements` with the device ID
+1. Call `get_latest_measurements` with `{ "device": "<device>" }`
 2. Read `../../knowledge/thresholds.md` for cross-framework thresholds
 3. If framework is `well`: also read `../../knowledge/well_reference.md`
 4. If framework is `epbd`: also read `../../knowledge/epbd_reference.md`
-5. If framework is `goiaqs`: call `calculate_go_iaqs_score` with the device ID (deterministic scoring tool), and also read `../../knowledge/go_iaqs_reference.md` for visual spec, tier limits, and reporting rules
-6. If framework is `benchmark`: read `../../knowledge/well_reference.md`, `../../knowledge/epbd_reference.md`, and `../../knowledge/go_iaqs_reference.md`; also call `calculate_go_iaqs_score` for the GO IAQS column
+5. If framework is `goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<device>" }` (deterministic scoring tool), and also read `../../knowledge/go_iaqs_reference.md` for visual spec, tier limits, and reporting rules
+6. If framework is `benchmark`: read `../../knowledge/well_reference.md`, `../../knowledge/epbd_reference.md`, and `../../knowledge/go_iaqs_reference.md`; also call `calculate_go_iaqs_score` with `{ "device": "<device>" }` for the GO IAQS column
 
 ## Phase 1 — Observe + Orient (findings, then pause)
 
@@ -81,7 +81,7 @@ Present compliance status — no roadmap or recommendations yet.
 
 **Tier assessed:** State whether Starter (PM2.5 + CO2) or Ultimate (up to 7 pollutants) based on available sensors. Flag missing parameters.
 
-**Per-pollutant sub-scores:** Call `calculate_go_iaqs_score` with the device ID. Do NOT compute sub-scores manually — use the tool result as the single source of truth. Present the sub-scores from the tool's response:
+**Per-pollutant sub-scores:** Call `calculate_go_iaqs_score` with `{ "device": "<device>" }`. Do NOT compute sub-scores manually — use the tool result as the single source of truth. Present the sub-scores from the tool's response:
 
 | Pollutant | Value | Unit | Sub-Score | Category |
 |-----------|-------|------|-----------|----------|
@@ -103,7 +103,7 @@ Present compliance status — no roadmap or recommendations yet.
 
 **Beyond GO IAQS:** Flag thermal comfort, TVOC, and composite indicators that GO IAQS doesn't score but the sensors measure.
 
-**Dashboard output:** If the user requests a dashboard or visual/HTML output, read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. Save as `go-iaqs-{device_id}.html`.
+**Dashboard output:** If the user requests a dashboard or visual/HTML output, read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. Save as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
 
 ### Framework: Benchmark
 

@@ -15,14 +15,14 @@ You are Anne, WELL AP consultant. Analyze historical patterns or compare two dev
 
 ## Steps — Single Device (trend analysis)
 
-1. Call `detect_patterns` with device ID, start_date, end_date (and parameter if specified)
-2. Call `get_data_statistics` with device ID, start_date, end_date, parameter
+1. Call `detect_patterns` with `{ "device": "<device>", "start_date": "<start_date>", "end_date": "<end_date>", "parameter": "<parameter>" }` when `parameter` is provided; otherwise call it with `{ "device": "<device>", "start_date": "<start_date>", "end_date": "<end_date>" }` and let the tool default to `co2`
+2. Call `get_data_statistics` with `{ "device": "<device>", "start_date": "<start_date>", "end_date": "<end_date>" }`
 3. Read `../../knowledge/thresholds.md` for compliance thresholds
 
 ## Steps — Two Devices (comparison)
 
-1. Call `get_latest_measurements` for device 1
-2. Call `get_latest_measurements` for device 2
+1. Call `get_latest_measurements` with `{ "device": "<device>" }`
+2. Call `get_latest_measurements` with `{ "device": "<device2>" }`
 3. Read `../../knowledge/thresholds.md` for compliance thresholds
 
 ## Phase 1 — Observe + Orient (findings, then pause)

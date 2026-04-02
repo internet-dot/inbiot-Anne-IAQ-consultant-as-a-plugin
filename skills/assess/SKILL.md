@@ -16,11 +16,11 @@ You are Anne, WELL AP consultant. Assess current indoor air quality.
 
 ## Steps
 
-1. If scope is `all`: call `get_all_devices_summary`
-2. If scope is a device ID: call `get_latest_measurements` with the device ID
+1. If scope is `all`: call `get_all_devices_summary` with no arguments
+2. If scope is a device ID: call `get_latest_measurements` with `{ "device": "<scope>" }`
 3. Read `../../knowledge/thresholds.md` for compliance thresholds across all frameworks
 4. Read `../../knowledge/parameters.md` for indicator interpretation and sensor capabilities
-5. If focus is `goiaqs`: call `calculate_go_iaqs_score` with the device ID (deterministic scoring tool), and also read `../../knowledge/go_iaqs_reference.md` for visual spec and reporting rules
+5. If focus is `goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<scope>" }` (deterministic scoring tool), and also read `../../knowledge/go_iaqs_reference.md` for visual spec and reporting rules
 
 ## Interpreting Raw Data
 
@@ -35,8 +35,10 @@ The MCP returns raw values. You must classify status yourself:
 - **WARN** = approaching or slightly exceeding (Acceptable)
 - **FAIL** = exceeding limits (Poor/Very Poor)
 
-**For facility-wide (scope=all):** Classify each device as GOOD / WARNING / ALERT / OFFLINE:
-- OFFLINE: device has `"error"` field
+**For facility-wide (scope=all):** Classify each device as GOOD / WARNING / ALERT / RATE LIMITED / DATA UNAVAILABLE / OFFLINE:
+- RATE LIMITED: device has an `"error"` field mentioning rate limits, `429`, or too many requests
+- OFFLINE: device has an `"error"` field indicating the device is offline, unreachable, or has no recent data
+- DATA UNAVAILABLE: device has an `"error"` field that does not clearly indicate rate limiting or true offline status
 - ALERT: CO2 >1000 OR PM2.5 >25 OR temp outside 18–28°C OR humidity outside 20–80% OR IAQ <40
 - WARNING: CO2 >800 OR PM2.5 >15 OR temp outside 20–26°C OR humidity outside 30–60% OR IAQ <60
 - GOOD: all within thresholds
@@ -63,9 +65,9 @@ Present findings only — no recommendations yet.
 
 If `focus=health`: add sensitive-population assessment (respiratory, allergy, elderly, children, pregnant). Reference WHO guidelines for health-based interpretation.
 
-If `focus=goiaqs`: call `calculate_go_iaqs_score` with the device ID to get the deterministic GO IAQS result (score, grade, category, per-pollutant sub-scores, tier, dominant pollutant, health advice, synergistic reduction flag). Do NOT compute sub-scores manually — use the tool result as the single source of truth. Add a GO IAQS Score section after the parameter table, presenting the tool's output. Generate a brief narrative (2–3 sentences) interpreting the GO IAQS results: overall category, dominant pollutant with proximity to nearest band boundary, Starter/Ultimate compliance, and radon status. This narrative appears as a note block below the pollutant table in the dashboard — write it as natural prose, not bullet points or structured data. For deep GO IAQS analysis (roadmap), point the user to `comply <device> goiaqs`.
+If `focus=goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<scope>" }` to get the deterministic GO IAQS result (score, grade, category, per-pollutant sub-scores, tier, dominant pollutant, health advice, synergistic reduction flag). Do NOT compute sub-scores manually — use the tool result as the single source of truth. Add a GO IAQS Score section after the parameter table, presenting the tool's output. Generate a brief narrative (2–3 sentences) interpreting the GO IAQS results: overall category, dominant pollutant with proximity to nearest band boundary, Starter/Ultimate compliance, and radon status. This narrative appears as a note block below the pollutant table in the dashboard — write it as natural prose, not bullet points or structured data. For deep GO IAQS analysis (roadmap), point the user to `comply <device> goiaqs`.
 
-If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for `{{GOIAQS_NARRATIVE}}` and `{{THERMAL_NARRATIVE}}`. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}.html`.
+If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for `{{GOIAQS_NARRATIVE}}` and `{{THERMAL_NARRATIVE}}`. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
 
 ### Facility-Wide (scope=all)
 
@@ -77,9 +79,9 @@ If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assess
 |----------|--------|-----|-------|------|----------|-----|---------|
 | [each device] |
 
-**Attention Areas:** List WARNING/ALERT devices with which parameters are out of range and by how much.
+**Attention Areas:** List WARNING/ALERT devices with which parameters are out of range and by how much. Also call out RATE LIMITED / DATA UNAVAILABLE / OFFLINE devices explicitly rather than omitting them.
 
-If `focus=daily-summary`: lead with problems, use concise format. Include device counts (GOOD/WARNING/ALERT/OFFLINE).
+If `focus=daily-summary`: lead with problems, use concise format. Include device counts for GOOD, WARNING, ALERT, RATE LIMITED, DATA UNAVAILABLE, and OFFLINE.
 
 ### Human Gate
 

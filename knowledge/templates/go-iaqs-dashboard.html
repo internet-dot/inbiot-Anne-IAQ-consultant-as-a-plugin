@@ -1,7 +1,7 @@
 <!--
   GO IAQS Dashboard Template — inBiot
   ====================================
-  Anne reads this template and replaces all {{PLACEHOLDER}} tokens with
+  Anne reads this template and replaces all runtime {{PLACEHOLDER}} tokens with
   actual sensor data. CSS, SVG geometry, and JS are fixed — only the
   data tokens and generated prose blocks change per dashboard.
 
@@ -10,52 +10,52 @@
   ═══════════════════════════════════════════════════════════════
 
   Header
-    {{DEVICE_NAME}}           "Main Office Space WELL"
-    {{BUILDING}}              "InBiot HQ"
-    {{MICA_VARIANT}}          "InBiot MICA sensor (WELL variant)"
-    {{READING_DATE}}          "Mar 31, 2026"
+    [[DEVICE_NAME]]           "Main Office Space WELL"
+    [[BUILDING]]              "InBiot HQ"
+    [[MICA_VARIANT]]          "InBiot MICA sensor (WELL variant)"
+    [[READING_DATE]]          "Mar 31, 2026"
 
   Score (drives status widget, gauge, details card, and colours)
-    {{SCORE}}                 Integer 0–10
-    {{GRADE}}                 A (8–10), B (4–7), or Z (0–3)
-    {{CATEGORY}}              Good, Moderate, or Unhealthy
-    {{AQS_COLOR_HEX}}         #648EFF (A), #FFB000 (B), #FF190C (Z)
-    {{MARKER_LEFT_PCT}}       ((10 - score + 0.5) / 11) × 100, e.g. "13.6"
+    [[SCORE]]                 Integer 0–10
+    [[GRADE]]                 A (8–10), B (4–7), or Z (0–3)
+    [[CATEGORY]]              Good, Moderate, or Unhealthy
+    [[AQS_COLOR_HEX]]         #648EFF (A), #FFB000 (B), #FF190C (Z)
+    [[MARKER_LEFT_PCT]]       ((10 - score + 0.5) / 11) × 100, e.g. "13.6"
 
   Status widget
-    {{DATE_LINE}}             "Mar 31, 2026"
-    {{HEALTH_ADVICE}}         Category health message (prose)
-    {{DOMINANT_POLLUTANT}}    "Ozone (O₃) — 14 ppb"
+    [[DATE_LINE]]             "Mar 31, 2026"
+    [[HEALTH_ADVICE]]         Category health message (prose)
+    [[DOMINANT_POLLUTANT]]    "Ozone (O₃) — 14 ppb"
 
   Details card
-    {{TIER_LABEL}}            "GO AQS Ultimate — 6 of 7 Pollutants Measured"
-    {{POLLUTANT_ROWS}}        <tr> elements (see pattern below)
-    {{GOIAQS_NARRATIVE}}      2–3 sentences prose, may use <strong> tags
+    [[TIER_LABEL]]            "GO AQS Ultimate — 6 of 7 Pollutants Measured"
+    [[POLLUTANT_ROWS]]        <tr> elements (see pattern below)
+    [[GOIAQS_NARRATIVE]]      2–3 sentences prose, may use <strong> tags
 
   Thermal & Comfort
-    {{THERMAL_STATUS_COLOR}}  CSS colour for border/heading: var(--warn) or var(--pass)
-    {{THERMAL_METRICS}}       Metric tile divs (see pattern below)
-    {{THERMAL_NARRATIVE}}     2–3 sentences prose, may use <strong> tags
+    [[THERMAL_STATUS_COLOR]]  CSS colour for border/heading: var(--warn) or var(--pass)
+    [[THERMAL_METRICS]]       Metric tile divs (see pattern below)
+    [[THERMAL_NARRATIVE]]     2–3 sentences prose, may use <strong> tags
 
   Full Parameter Assessment
-    {{PARAMS_ROWS}}           <tr> elements (see pattern below)
+    [[PARAMS_ROWS]]           <tr> elements (see pattern below)
 
   Composite Indicators
-    {{COMPOSITE_CARDS}}       Composite card divs (see pattern below)
+    [[COMPOSITE_CARDS]]       Composite card divs (see pattern below)
 
   Footer
-    {{DEVICE_ID}}             "main_office"
+    [[DEVICE_ID]]             "main_office"
 
   ═══════════════════════════════════════════════════════════════
   BLOCK PATTERNS — copy these patterns when generating rows/tiles
   ═══════════════════════════════════════════════════════════════
 
-  Pollutant row ({{POLLUTANT_ROWS}}):
+  Pollutant row ([[POLLUTANT_ROWS]]):
     Normal:  <tr><td>PM2.5</td><td>2.0 µg/m³</td><td style="color:var(--good)">10</td></tr>
     N/A:     <tr class="na"><td>Radon</td><td>Not measured</td><td>—</td></tr>
     Score colour: 8–10 → var(--good), 4–7 → var(--moderate), 0–3 → var(--unhealthy)
 
-  Thermal metric ({{THERMAL_METRICS}}):
+  Thermal metric ([[THERMAL_METRICS]]):
     <div class="alert-metric">
       <div class="a-label">Temperature</div>
       <div class="a-val" style="color:var(--warn)">19.2°C</div>
@@ -68,7 +68,7 @@
       <div class="a-sub">Good</div>
     </div>
 
-  Params row ({{PARAMS_ROWS}}):
+  Params row ([[PARAMS_ROWS]]):
     <tr>
       <td>CO₂</td>
       <td class="val">448 ppm</td>
@@ -78,7 +78,7 @@
     </tr>
     Status classes: status-pass, status-warn, status-fail, status-na
 
-  Composite card ({{COMPOSITE_CARDS}}):
+  Composite card ([[COMPOSITE_CARDS]]):
     <div class="composite-card">
       <div class="c-label">IAQ Index</div>
       <div class="c-val" style="color:var(--good)">98</div>

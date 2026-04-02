@@ -59,6 +59,8 @@ url = "https://mcp.miguel-escribano.com/inbiot-data-api-mcp/sse"
 bearer_token_env_var = "MCP_INBIOT_TOKEN"
 ```
 
+Ventilation workflows depend on outdoor weather context from the backing MCP environment. If `OPENWEATHER_API_KEY` is not configured there, `ventilate` should degrade to indoor-only findings and explicitly mark outdoor context as unavailable.
+
 ### 2c. Cursor
 
 Open the plugin folder in Cursor. It reads `.cursorrules` and `rules/anne-iaq-context.mdc` for persona activation. MCP is configured via `.mcp.json`.
