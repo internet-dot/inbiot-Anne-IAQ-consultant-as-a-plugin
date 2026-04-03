@@ -69,7 +69,8 @@ If `focus=goiaqs`: call `calculate_go_iaqs_score` with `{ "device": "<scope>" }`
 
 If the user asks for a **dashboard** or **HTML output** alongside GO IAQS assessment: read the template at `../../knowledge/templates/go-iaqs-dashboard.html` and replace all `{{PLACEHOLDER}}` tokens with computed data. Do not modify CSS, SVG, or JS — only substitute tokens and write prose for narrative blocks. The token reference and block patterns are in the template's header comment. Save the completed HTML as `go-iaqs-{device_id}-{YYYY-MM-DD-HHMM}.html`.
 
-For the **compliance charts** section of the dashboard: call `check_go_iaqs_compliance` with `{ "device": "<scope>" }` to get the 24-hour compliance time series. From the tool response, inject:
+For the **compliance charts** and **score time series**: call `check_go_iaqs_compliance` with `{ "device": "<scope>" }` to get the 24-hour compliance and score data. From the tool response, inject:
+- `{{SCORE_SERIES_DATA}}` — the `score_series` array from the response (JSON array of 24 objects with score, category, grade, dominant)
 - `{{COMPLIANCE_TIER}}` — the `tier` field from the response (`"starter"` or `"ultimate"`)
 - `{{COMPLIANCE_HOURS}}` — the `hours` array from the response (JSON array of 24 ISO timestamps)
 - `{{COMPLIANCE_STARTER_DATA}}` — the `starter` object from the response (JSON)

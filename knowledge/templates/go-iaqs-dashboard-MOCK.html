@@ -374,6 +374,14 @@
     </article>
   </div>
 
+  <div class="chart-row" style="margin-top:16px; margin-bottom:16px;">
+    <div class="chart-label">
+      <span class="chart-label-name">Score — Last 24 Hours</span>
+      <span class="chart-label-value" style="color:var(--aqs-color)">7</span>
+    </div>
+    <canvas id="score-series-chart" style="height:110px !important;"></canvas>
+  </div>
+
   <div class="card details-card" style="margin-bottom: 0;">
     <p class="details-tier">GO IAQS Score — Per-Pollutant Breakdown <span style="font-weight:500;opacity:0.6;text-transform:none;letter-spacing:0">(Ultimate — 6 of 7 pollutants)</span></p>
     <table class="pollutants-table">
@@ -549,6 +557,100 @@
   var needle = document.querySelector('.gauge-needle');
   needle.setAttribute('x2', pt.x.toFixed(1));
   needle.setAttribute('y2', pt.y.toFixed(1));
+
+  // ── Score 24h time series (mock) ──
+  var scoreSeriesData = [
+    {hour:"2026-04-01T11:00:00+00:00",score:9,category:"Good",grade:"A",dominant:["co2"]},
+    {hour:"2026-04-01T12:00:00+00:00",score:8,category:"Good",grade:"A",dominant:["co2"]},
+    {hour:"2026-04-01T13:00:00+00:00",score:7,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-01T14:00:00+00:00",score:5,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-01T15:00:00+00:00",score:4,category:"Moderate",grade:"B",dominant:["co2","pm25"]},
+    {hour:"2026-04-01T16:00:00+00:00",score:3,category:"Unhealthy",grade:"Z",dominant:["co2"]},
+    {hour:"2026-04-01T17:00:00+00:00",score:3,category:"Unhealthy",grade:"Z",dominant:["co2"]},
+    {hour:"2026-04-01T18:00:00+00:00",score:5,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-01T19:00:00+00:00",score:6,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-01T20:00:00+00:00",score:7,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-01T21:00:00+00:00",score:8,category:"Good",grade:"A",dominant:["co2"]},
+    {hour:"2026-04-01T22:00:00+00:00",score:9,category:"Good",grade:"A",dominant:["pm25"]},
+    {hour:"2026-04-01T23:00:00+00:00",score:9,category:"Good",grade:"A",dominant:["pm25"]},
+    {hour:"2026-04-02T00:00:00+00:00",score:10,category:"Good",grade:"A",dominant:["pm25","co2"]},
+    {hour:"2026-04-02T01:00:00+00:00",score:10,category:"Good",grade:"A",dominant:["pm25","co2"]},
+    {hour:"2026-04-02T02:00:00+00:00",score:10,category:"Good",grade:"A",dominant:["pm25","co2"]},
+    {hour:"2026-04-02T03:00:00+00:00",score:10,category:"Good",grade:"A",dominant:["pm25","co2"]},
+    {hour:"2026-04-02T04:00:00+00:00",score:10,category:"Good",grade:"A",dominant:["pm25","co2"]},
+    {hour:"2026-04-02T05:00:00+00:00",score:9,category:"Good",grade:"A",dominant:["co2"]},
+    {hour:"2026-04-02T06:00:00+00:00",score:8,category:"Good",grade:"A",dominant:["co2"]},
+    {hour:"2026-04-02T07:00:00+00:00",score:6,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-02T08:00:00+00:00",score:5,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-02T09:00:00+00:00",score:5,category:"Moderate",grade:"B",dominant:["co2"]},
+    {hour:"2026-04-02T10:00:00+00:00",score:7,category:"Moderate",grade:"B",dominant:["co2"]}
+  ];
+  (function() {
+    var canvas = document.getElementById('score-series-chart');
+    if (!canvas || !scoreSeriesData || !scoreSeriesData.length) return;
+
+    var labels = scoreSeriesData.map(function(p) {
+      var d = new Date(p.hour);
+      var mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
+      return mon + ' ' + d.getUTCDate() + '\n' + d.getUTCHours().toString().padStart(2, '0') + ':00';
+    });
+    var scores = scoreSeriesData.map(function(p) { return p.score; });
+
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: scores,
+          borderColor: '#234c84', borderWidth: 2.5,
+          pointRadius: 0, pointHoverRadius: 6,
+          pointHoverBackgroundColor: '#234c84',
+          tension: 0.3, spanGaps: true, fill: false
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1e293b', titleFont: { size: 12 },
+            bodyFont: { size: 13, weight: 700 }, padding: 10,
+            cornerRadius: 8, displayColors: false,
+            callbacks: {
+              title: function(ctx) { return ctx[0].label; },
+              label: function(ctx) {
+                var i = ctx.dataIndex;
+                var p = scoreSeriesData[i];
+                if (p.score == null) return 'N/A';
+                var dom = p.dominant && p.dominant.length ? ' | ' + p.dominant.join(', ') : '';
+                return 'Score ' + p.score + ' (' + p.grade + ' \u2014 ' + p.category + ')' + dom;
+              }
+            }
+          },
+          annotation: {
+            annotations: {
+              goodBand:     { type: 'box', yMin: 8, yMax: 10, backgroundColor: 'rgba(100,142,255,0.1)', borderWidth: 0 },
+              moderateBand: { type: 'box', yMin: 4, yMax: 8,  backgroundColor: 'rgba(255,176,0,0.1)',   borderWidth: 0 },
+              unhealthyBand:{ type: 'box', yMin: 0, yMax: 4,  backgroundColor: 'rgba(255,25,12,0.1)',   borderWidth: 0 }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(0,0,0,0.04)' },
+            ticks: { font: { size: 11 }, color: '#777', maxRotation: 0, autoSkip: true, maxTicksLimit: 8 }
+          },
+          y: {
+            min: 0, max: 10,
+            grid: { color: 'rgba(0,0,0,0.04)' },
+            ticks: { font: { size: 11 }, color: '#777', stepSize: 2 }
+          }
+        },
+        layout: { padding: { left: 2, right: 2 } }
+      }
+    });
+  })();
 
   // ── Mock compliance data ──
   var complianceTier = "ultimate";
