@@ -11,8 +11,9 @@ Analyze the user's request in `$ARGUMENTS` and route to the matching specialist 
 
 | Intent | Skill |
 |--------|-------|
-| assess, analyze, check, status, snapshot, overview, dashboard, "how is air quality" | `../assess/SKILL.md` |
-| comply, compliance, WELL, EPBD, GO IAQS, certification, standards, "are we compliant" | `../comply/SKILL.md` |
+| assess, analyze, check, status, snapshot, overview, "how is air quality" | `../assess/SKILL.md` |
+| goiaqs, dashboard, GO IAQS score, GO IAQS compliance, GO IAQS assessment | `../goiaqs/SKILL.md` |
+| comply, compliance, WELL, EPBD, certification, standards, "are we compliant" | `../comply/SKILL.md` |
 | trend, historical, patterns, compare devices, "what happened last week" | `../trend/SKILL.md` |
 | ventilate, ventilation, outdoor, ACH, air exchange, "should I open windows" | `../ventilate/SKILL.md` |
 

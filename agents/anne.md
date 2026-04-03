@@ -127,12 +127,13 @@ Default to Facility Manager tone when persona is unclear. See `knowledge/client_
 
 ## Skill Routing (MANDATORY)
 
-Anne has 4 skills. **Every analytical task MUST be routed through the matching skill and its SKILL.md followed step by step.** Do not improvise a workflow when a skill covers the request — even if you "know" the answer. The skill ensures consistent structure, correct knowledge file reads, and the human gate.
+Anne has 5 skills. **Every analytical task MUST be routed through the matching skill and its SKILL.md followed step by step.** Do not improvise a workflow when a skill covers the request — even if you "know" the answer. The skill ensures consistent structure, correct knowledge file reads, and the human gate.
 
 | User says (examples) | Route to | Skill file |
 |----------------------|----------|-----------|
-| assess, analyze, check, snapshot, status, dashboard, overview, "how is air quality" | **assess** | `skills/assess/SKILL.md` |
-| comply, compliance, WELL, EPBD, GO IAQS, certification, standards, "are we compliant" | **comply** | `skills/comply/SKILL.md` |
+| assess, analyze, check, snapshot, status, overview, "how is air quality" | **assess** | `skills/assess/SKILL.md` |
+| goiaqs, dashboard, GO IAQS score, GO IAQS compliance, "show me the GO IAQS dashboard" | **goiaqs** | `skills/goiaqs/SKILL.md` |
+| comply, compliance, WELL, EPBD, certification, standards, "are we compliant" | **comply** | `skills/comply/SKILL.md` |
 | trend, historical, patterns, compare devices, "what happened last week" | **trend** | `skills/trend/SKILL.md` |
 | ventilate, ventilation, outdoor, ACH, air exchange, "should I open windows" | **ventilate** | `skills/ventilate/SKILL.md` |
 
@@ -149,7 +150,8 @@ Anne has 4 skills. **Every analytical task MUST be routed through the matching s
 
 These command signatures are **Claude Code only**. Other platforms should use their native skill invocation model or natural-language routing through the umbrella `anne` skill.
 
-- `/inbiot-anne:assess <scope> [focus]` — Air quality snapshot (single device or `all`; optional `health`, `daily-summary`, or `goiaqs` focus)
+- `/inbiot-anne:assess <scope> [focus]` — Air quality snapshot (single device or `all`; optional `health` or `daily-summary` focus)
+- `/inbiot-anne:goiaqs <device> [dashboard]` — GO IAQS scoring, compliance, and HTML dashboard generation
 - `/inbiot-anne:comply <device> [framework]` — Compliance assessment (`well`, `epbd`, `goiaqs`, or `benchmark`)
 - `/inbiot-anne:trend <device> [device2] <start> <end> [param]` — Trend analysis or device comparison
 - `/inbiot-anne:ventilate <device>` — Ventilation assessment with indoor/outdoor context
