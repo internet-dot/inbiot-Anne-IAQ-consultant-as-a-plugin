@@ -7,18 +7,63 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 ## How it fits together
 
 ```
-┌─────────────────────────────────┐     ┌──────────────────────────────────┐
-│  This plugin (intelligence)     │     │  inbiot-data-api-mcp (data)      │
-│                                 │     │                                  │
-│  agents/anne.md  = persona      │────>│  14 MCP tools                    │
-│  skills/        = 8 workflows   │ MCP │  TTL cache + graceful degradation│
-│  knowledge/     = standards     │     │                                  │
-│  .mcp.json      = connection    │     │      │          │          │     │
-│                                 │     │    HTTP       HTTP       HTTP    │
-└─────────────────────────────────┘     └──────┼──────────┼──────────┼─────┘
-                                               │          │          │
-                                          InBiot API  OpenWeather  HuggingFace
-                                          (sensors)   (outdoor AQ) (CO2 forecast)
+  User
+   │
+   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  Platform entry point                                                        │
+│  Claude Code: commands/ + settings.json    Codex: AGENTS.md + $skills        │
+│  Cursor: .cursorrules + rules/             (all read agents/anne.md)          │
+└──────────────────────────────┬───────────────────────────────────────────────┘
+                               │
+                               ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  agents/anne.md — persona, standards hierarchy, routing logic                │
+│  Routes to the matching skill based on the user's request                    │
+└──────────────────────────────┬───────────────────────────────────────────────┘
+                               │
+          ┌────────────────────┼────────────────────┐
+          ▼                    ▼                     ▼
+   ┌────────────┐     ┌──────────────┐      ┌────────────┐
+   │  assess     │     │  well / epbd │      │  ventilate │    ... 8 skills total
+   │  goiaqs     │     │  benchmark   │      │  trend     │
+   └──────┬─────┘     └──────┬───────┘      └──────┬─────┘
+          │                  │                      │
+          │       ┌──────────┴──────────┐           │
+          │       ▼                     ▼           │
+          │  ┌──────────┐    ┌────────────────┐     │
+          │  │knowledge/ │    │ knowledge/     │     │
+          │  │thresholds │    │ well_reference │     │
+          │  │parameters │    │ epbd_reference │     │
+          │  │go_iaqs_.. │    │ client_personas│     │
+          │  └──────────┘    └────────────────┘     │
+          │                                         │
+          └──────────────────┬──────────────────────┘
+                             │ MCP tool calls
+                             ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  inbiot-data-api-mcp                                                         │
+│                                                                              │
+│  Monitoring (4)       Analytics (3)       Weather (4)                        │
+│  list_devices         get_data_statistics outdoor_snapshot                   │
+│  get_latest_meas..    detect_patterns     indoor_vs_outdoor                  │
+│  get_historical_..    export_historical   outdoor_forecast                   │
+│  get_all_devices..                        outdoor_history                    │
+│                                                                              │
+│  Scoring (2)          Forecasting (1)                                        │
+│  calculate_go_iaqs    forecast_co2        TTL cache · graceful degradation   │
+│  check_go_iaqs_..                                                            │
+└───────────┬───────────────────┬───────────────────┬──────────────────────────┘
+            │                   │                   │
+          HTTP                HTTP                HTTP
+            │                   │                   │
+   ┌────────▼────────┐ ┌───────▼────────┐ ┌────────▼──────────┐
+   │  InBiot API      │ │  OpenWeather   │ │  HuggingFace Space│
+   │  my.inbiot.es    │ │  API           │ │  chronos-co2-     │
+   │                  │ │                │ │  forecast          │
+   │  Sensor data     │ │  Outdoor AQ    │ │  Chronos-2-small  │
+   │  6 req/dev/h     │ │  + weather     │ │  CO2 predictions  │
+   └──────────────────┘ └────────────────┘ └───────────────────┘
 ```
 
 The split is deliberate: the MCP server is a stateless data pipe (raw readings, deterministic scores, model predictions), and all intelligence — which standards to apply, how to interpret results, what to recommend — lives here in the plugin. This means domain knowledge is maintained in plain Markdown files that IAQ consultants can review and edit without touching code, while the data layer can be consumed by any client, not just Anne.
