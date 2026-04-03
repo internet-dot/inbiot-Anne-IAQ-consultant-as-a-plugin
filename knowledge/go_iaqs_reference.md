@@ -228,7 +228,7 @@ When Anne generates dashboards, infographics, or HTML reports using GO IAQS, fol
 - **Navy blue** (`#234c84`) for headings and gauge accents
 - **Category colour** for score numerals, gauge needle, and detail card top borders
 - Attribution to GO AQS v1.0 (goaqs.org) and inBiot in footer
-- **Header hierarchy:** Title (28px, weight 800, navy `#234c84`) → Location/device line (18px, weight 600, dark text `#111`) → Metadata (12px, muted grey). The location line (e.g., "Main Office Space WELL — InBiot HQ") identifies which sensor and physical space the dashboard refers to — critical for multi-device facilities, so it must be prominent, not muted.
+- **Header hierarchy:** Compact title (22px, weight 800, navy `#234c84`) → Metadata line (12px, muted grey: "Assessment by Anne, WELL AP • GO AQS v1.0") → **Device identity card** (white card, 2-column grid): left column shows device name (24px, weight 800, dark text), building (15px, weight 600, navy), and location with coordinates (13px, dim text); right column shows sensor model (12px uppercase muted), timestamp (13px, weight 700), and online status with pulsing green dot. The device card is the primary identity panel — critical for multi-device facilities — and must feel like a live monitoring element, not static metadata.
 
 **Typography scale (minimum sizes for dashboard readability):**
 

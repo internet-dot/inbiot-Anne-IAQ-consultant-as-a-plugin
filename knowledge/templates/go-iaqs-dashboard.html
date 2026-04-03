@@ -5,60 +5,75 @@
   actual sensor data. CSS, SVG geometry, and JS are fixed — only the
   data tokens and generated prose blocks change per dashboard.
 
+  SECTION ORDER:
+    1. GO IAQS Score (widgets + 24h time series + pollutant details)
+    2. GO IAQS Guidelines — 24h Compliance (tabbed charts)
+    3. Outdoor Conditions (weather + air quality context)
+    4. Thermal & Comfort (temperature, humidity, TVOC)
+    5. inBiot Composite Indicators
+
   ═══════════════════════════════════════════════════════════════
   TOKEN REFERENCE
   ═══════════════════════════════════════════════════════════════
 
-  Header
-    [[DEVICE_NAME]]           "Main Office Space WELL"
-    [[BUILDING]]              "InBiot HQ"
-    [[MICA_VARIANT]]          "InBiot MICA sensor (WELL variant)"
-    [[READING_DATE]]          "Mar 31, 2026"
+  Device Card (header identity panel)
+    {{DEVICE_NAME}}           "Main Office Space WELL"
+    {{BUILDING}}              "InBiot HQ"
+    {{LOCATION_LINE}}         "Pamplona, Navarra, Spain"
+    {{COORDINATES}}           "42.80°N, 1.61°W"
+    {{MICA_VARIANT}}          "InBiot MICA WELL"
+    {{READING_DATE}}          "Apr 3, 2026 / 8:19 PM UTC"
 
   Score (drives status widget, gauge, details card, and colours)
-    [[SCORE]]                 Integer 0–10
-    [[GRADE]]                 A (8–10), B (4–7), or Z (0–3)
-    [[CATEGORY]]              Good, Moderate, or Unhealthy
-    [[AQS_COLOR_HEX]]         #648EFF (A), #FFB000 (B), #FF190C (Z)
-    [[MARKER_LEFT_PCT]]       ((10 - score + 0.5) / 11) × 100, e.g. "13.6"
+    {{SCORE}}                 Integer 0–10
+    {{GRADE}}                 A (8–10), B (4–7), or Z (0–3)
+    {{CATEGORY}}              Good, Moderate, or Unhealthy
+    {{AQS_COLOR_HEX}}         #648EFF (A), #FFB000 (B), #FF190C (Z)
+    {{MARKER_LEFT_PCT}}       ((10 - score + 0.5) / 11) × 100, e.g. "13.6"
 
   Status widget
-    [[DATE_LINE]]             "Mar 31, 2026"
-    [[HEALTH_ADVICE]]         Category health message (prose)
-    [[DOMINANT_POLLUTANT]]    "Ozone (O₃) — 14 ppb"
+    {{DATE_LINE}}             "Apr 3, 2026<br>8:19 PM UTC"
+    {{HEALTH_ADVICE}}         Category health message (prose)
+    {{DOMINANT_POLLUTANT}}    "Ozone (O₃) — 14 ppb"
 
   Score 24h time series
-    [[SCORE_SERIES_DATA]]     JSON array of 24 objects: [{score, category, grade, dominant}, ...]
-    [[SCORE_TREND_NARRATIVE]]  2–3 sentences interpreting the 24h score evolution (worst moment, cause, trend)
+    {{SCORE_SERIES_DATA}}     JSON array of 24 objects: [{score, category, grade, dominant}, ...]
+    {{SCORE_TREND_NARRATIVE}} 2–3 sentences interpreting the 24h score evolution
 
   Details card
-    [[TIER_LABEL]]            "Ultimate — 6 of 7 pollutants" (shown as subtitle in Score breakdown)
-    [[POLLUTANT_ROWS]]        <tr> elements (see pattern below)
-    [[GOIAQS_NARRATIVE]]      2–3 sentences prose, may use <strong> tags
+    {{TIER_LABEL}}            "Ultimate — 6 of 7 pollutants"
+    {{POLLUTANT_ROWS}}        <tr> elements (see block patterns below)
+    {{GOIAQS_NARRATIVE}}      2–3 sentences prose, may use <strong> tags
+
+  Compliance Charts
+    {{COMPLIANCE_TIER}}       "starter" or "ultimate" — controls Ultimate tab visibility
+    {{COMPLIANCE_HOURS}}      JSON array of 24 ISO timestamps (x-axis labels)
+    {{COMPLIANCE_STARTER_DATA}}  JSON object: {pm25:{rolling_avg:[...], ...}, co2:{...}, ...}
+    {{COMPLIANCE_ULTIMATE_DATA}} JSON object (same shape) or null if Starter-only
+    {{COMPLIANCE_NARRATIVE}}  2–3 sentences prose interpreting compliance trends
+
+  Outdoor Conditions (hidden gracefully when data unavailable)
+    {{OUTDOOR_WEATHER_TILES}} Weather tile divs: temp, humidity, wind (see pattern below)
+    {{OUTDOOR_AQ_TILES}}      AQ tiles: AQI badge + PM2.5, O₃, NO₂ (see pattern below)
+    {{OUTDOOR_NARRATIVE}}     2–3 sentences interpreting outdoor context vs indoor readings
+    {{OUTDOOR_SOURCE}}        "Source: OpenWeather API · Coordinates: 42.80°N, 1.61°W"
 
   Thermal & Comfort
-    [[THERMAL_STATUS_COLOR]]  CSS colour for border/heading: var(--warn) or var(--pass)
-    [[THERMAL_METRICS]]       Metric tile divs (see pattern below)
-    [[THERMAL_NARRATIVE]]     2–3 sentences prose, may use <strong> tags
-
-  Compliance Charts (replaces old Full Parameter Assessment table)
-    [[COMPLIANCE_TIER]]       "starter" or "ultimate" — controls Ultimate tab visibility
-    [[COMPLIANCE_HOURS]]      JSON array of 24 ISO timestamps (x-axis labels)
-    [[COMPLIANCE_STARTER_DATA]]  JSON object: {pm25: {rolling_avg:[...], hourly_mean:[...], ...}, co2:{...}, temperature:{...}, humidity:{...}}
-    [[COMPLIANCE_ULTIMATE_DATA]] JSON object (same shape) or null if Starter-only sensor
-    [[COMPLIANCE_NARRATIVE]]  2–3 sentences prose interpreting compliance trends
+    {{THERMAL_STATUS_COLOR}}  CSS colour: var(--warn) or var(--pass)
+    {{THERMAL_METRICS}}       Metric tile divs (see pattern below)
+    {{THERMAL_NARRATIVE}}     2–3 sentences prose, may use <strong> tags
 
   Composite Indicators
-    [[COMPOSITE_CARDS]]       Composite card divs (see pattern below)
+    {{COMPOSITE_CARDS}}       Composite card divs (see pattern below)
 
   Footer
-    [[DEVICE_ID]]             "main_office"
+    {{DEVICE_ID}}             "main_office"
 
   ═══════════════════════════════════════════════════════════════
   BLOCK PATTERNS — copy these patterns when generating rows/tiles
   ═══════════════════════════════════════════════════════════════
 
-  Pollutant row ([[POLLUTANT_ROWS]]) — 7 columns with col-sep on Starter/Ultimate:
+  Pollutant row ({{POLLUTANT_ROWS}}) — 7 columns with col-sep on Starter/Ultimate:
     Columns: Pollutant | Last Value | Score | Starter (avg / limit) | Status | Ultimate (avg / limit) | Status
     The avg is latest_rolling_avg from check_go_iaqs_compliance per tier. For CO/NO2, show 8h limit only.
     <tr>
@@ -73,7 +88,7 @@
     Score colour: 8–10 → var(--good), 4–7 → var(--moderate), 0–3 → var(--unhealthy)
     Status classes: status-pass, status-fail, status-na
 
-  Thermal metric ([[THERMAL_METRICS]]):
+  Thermal metric ({{THERMAL_METRICS}}):
     <div class="alert-metric">
       <div class="a-label">Temperature</div>
       <div class="a-val" style="color:var(--warn)">19.2°C</div>
@@ -86,7 +101,26 @@
       <div class="a-sub">Good</div>
     </div>
 
-  Composite card ([[COMPOSITE_CARDS]]):
+  Outdoor weather tile ({{OUTDOOR_WEATHER_TILES}}):
+    <div class="outdoor-tile">
+      <div class="o-label">Temp</div>
+      <div class="o-val" style="color:var(--good)">9.1°C</div>
+      <div class="o-sub">Clear sky</div>
+    </div>
+
+  Outdoor AQ tiles ({{OUTDOOR_AQ_TILES}}) — AQI badge first, then pollutant tiles:
+    <div class="aqi-badge">
+      <div class="aqi-circle" style="background:var(--warn)">2</div>
+      <div class="aqi-text" style="color:var(--warn)">Fair</div>
+    </div>
+    <div class="outdoor-tile">
+      <div class="o-label">PM2.5</div>
+      <div class="o-val" style="color:var(--pass)">0.65</div>
+      <div class="o-sub">µg/m³</div>
+    </div>
+    AQI circle colour: 1(Good)→var(--pass), 2(Fair)→var(--warn), 3+(Poor)→var(--fail)
+
+  Composite card ({{COMPOSITE_CARDS}}):
     <div class="composite-card">
       <div class="c-label">IAQ Index</div>
       <div class="c-val" style="color:var(--good)">98</div>
@@ -133,17 +167,132 @@
 
   .dashboard { max-width: 960px; margin: 0 auto; }
 
-  .header { text-align: center; margin-bottom: 28px; }
+  .header { text-align: center; margin-bottom: 20px; }
   .header h1 {
-    font-size: 28px; font-weight: 800;
-    color: var(--navy); letter-spacing: -0.5px;
+    font-size: 22px; font-weight: 800;
+    color: var(--navy); letter-spacing: -0.3px;
   }
-  .header .location {
-    font-size: 18px; font-weight: 600;
-    color: var(--text); margin-top: 6px; letter-spacing: -0.2px;
-  }
-  .header .meta { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+  .header .meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
   .header .meta a { color: var(--good); text-decoration: none; }
+
+  /* ── Device Card ── */
+  .device-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 4px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 600px) {
+    .device-card { grid-template-columns: 1fr; text-align: center; }
+  }
+  .device-name {
+    font-size: 24px; font-weight: 800; color: var(--text);
+    letter-spacing: -0.5px; line-height: 1.15;
+  }
+  .device-building {
+    font-size: 15px; font-weight: 600; color: var(--navy);
+    margin-top: 3px;
+  }
+  .device-location {
+    font-size: 13px; font-weight: 500; color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .device-location .coords {
+    color: var(--text-muted); font-size: 12px;
+  }
+  .device-details {
+    text-align: right;
+    display: flex; flex-direction: column; gap: 4px;
+    align-items: flex-end;
+  }
+  @media (max-width: 600px) {
+    .device-details { align-items: center; text-align: center; }
+  }
+  .device-sensor {
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .device-reading {
+    font-size: 13px; font-weight: 700; color: var(--text-dim);
+  }
+  .device-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--pass);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .device-status .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--pass);
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+
+  /* ── Outdoor Conditions ── */
+  .outdoor-section { margin-top: 20px; }
+  .outdoor-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) { .outdoor-grid { grid-template-columns: 1fr; } }
+  .outdoor-half-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px;
+    padding-bottom: 4px; border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  }
+  .outdoor-metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .outdoor-metrics.aq { grid-template-columns: auto repeat(3, 1fr); }
+  @media (max-width: 480px) {
+    .outdoor-metrics { grid-template-columns: repeat(2, 1fr); }
+    .outdoor-metrics.aq { grid-template-columns: repeat(2, 1fr); }
+  }
+  .outdoor-tile {
+    background: #fafafa; border-radius: 12px; padding: 10px 8px;
+    text-align: center; border: 1px solid rgb(0 0 0 / 0.05);
+  }
+  .outdoor-tile .o-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.3px; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .outdoor-tile .o-val {
+    font-size: 1.4rem; font-weight: 800; line-height: 1.1;
+  }
+  .outdoor-tile .o-sub {
+    font-size: 11px; color: var(--text-muted); margin-top: 2px;
+  }
+  .aqi-badge {
+    background: #fafafa; border-radius: 12px; padding: 10px 12px;
+    text-align: center; border: 1px solid rgb(0 0 0 / 0.05);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .aqi-badge .aqi-circle {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 1.3rem; font-weight: 800; color: #fff;
+    margin-bottom: 4px;
+  }
+  .aqi-badge .aqi-text {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .outdoor-note {
+    margin-top: 12px; font-size: 14px; color: var(--text-dim); line-height: 1.6;
+    padding: 12px 16px; background: #eef6ff; border-radius: 12px; border: 1px solid #bdd7f5;
+  }
+  .outdoor-source {
+    font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 8px;
+  }
 
   .widgets {
     display: grid; grid-template-columns: 1fr 1fr;
@@ -407,16 +556,29 @@
 
 <div class="dashboard">
 
+  <!-- ═══ HEADER ═══ -->
   <div class="header">
     <img src="https://cdn.prod.website-files.com/62cd3926b5783244d0a104e3/62cd3926b5783225d6a10507_Frame.svg"
-         alt="inBiot" width="160" style="margin-bottom: 12px;">
+         alt="inBiot" width="140" style="margin-bottom: 8px;">
     <h1>GO IAQS Dashboard</h1>
-    <p class="location">{{DEVICE_NAME}} — {{BUILDING}}</p>
     <p class="meta">
-      {{MICA_VARIANT}} • Latest reading: {{READING_DATE}} •
       Assessment by Anne, WELL AP •
       <a href="https://goaqs.org/" target="_blank">GO AQS v1.0</a>
     </p>
+  </div>
+
+  <!-- ═══ DEVICE CARD ═══ -->
+  <div class="device-card">
+    <div class="device-main">
+      <p class="device-name">{{DEVICE_NAME}}</p>
+      <p class="device-building">{{BUILDING}}</p>
+      <p class="device-location">{{LOCATION_LINE}} <span class="coords">· {{COORDINATES}}</span></p>
+    </div>
+    <div class="device-details">
+      <p class="device-sensor">{{MICA_VARIANT}}</p>
+      <p class="device-reading">{{READING_DATE}}</p>
+      <p class="device-status"><span class="pulse"></span> Online</p>
+    </div>
   </div>
 
   <!-- ═══ Section 1: GO IAQS Score ═══ -->
@@ -521,20 +683,7 @@
     </div>
   </div>
 
-  <!-- ═══ Section 2: Thermal & Comfort ═══ -->
-  <div class="section-divider"><h2>Thermal &amp; Comfort</h2></div>
-  <div class="alert-section">
-    <div class="card alert-card">
-      <div class="alert-grid">
-        {{THERMAL_METRICS}}
-      </div>
-      <div class="alert-note">
-        {{THERMAL_NARRATIVE}}
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ Section 3: GO IAQS Guidelines ═══ -->
+  <!-- ═══ Section 2: GO IAQS Guidelines ═══ -->
   <div class="section-divider"><h2>GO IAQS Guidelines — 24h Compliance</h2></div>
   <div class="compliance-section">
     <div class="card compliance-card">
@@ -552,7 +701,45 @@
     </div>
   </div>
 
-  <!-- ═══ Section 4: inBiot Composite Indicators ═══ -->
+  <!-- ═══ Section 3: Outdoor Conditions ═══ -->
+  <div class="section-divider"><h2>Outdoor Conditions</h2></div>
+  <div class="outdoor-section">
+    <div class="card outdoor-card" id="outdoor-banner">
+      <div class="outdoor-grid">
+        <div class="outdoor-half">
+          <p class="outdoor-half-label">Weather</p>
+          <div class="outdoor-metrics">
+            {{OUTDOOR_WEATHER_TILES}}
+          </div>
+        </div>
+        <div class="outdoor-half">
+          <p class="outdoor-half-label">Air Quality</p>
+          <div class="outdoor-metrics aq">
+            {{OUTDOOR_AQ_TILES}}
+          </div>
+        </div>
+      </div>
+      <div class="outdoor-note">
+        {{OUTDOOR_NARRATIVE}}
+      </div>
+      <p class="outdoor-source">{{OUTDOOR_SOURCE}}</p>
+    </div>
+  </div>
+
+  <!-- ═══ Section 4: Thermal & Comfort ═══ -->
+  <div class="section-divider"><h2>Thermal &amp; Comfort</h2></div>
+  <div class="alert-section">
+    <div class="card alert-card">
+      <div class="alert-grid">
+        {{THERMAL_METRICS}}
+      </div>
+      <div class="alert-note">
+        {{THERMAL_NARRATIVE}}
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Section 5: inBiot Composite Indicators ═══ -->
   <div class="section-divider"><h2>inBiot Composite Indicators</h2></div>
   <div class="composites">
     {{COMPOSITE_CARDS}}
@@ -571,6 +758,13 @@
       4–7 = <span style="color:#FFB000;font-weight:700">Moderate (B)</span>,
       0–3 = <span style="color:#FF190C;font-weight:700">Unhealthy (Z)</span>.
       Colours are CVD-accessible. TVOC is excluded per GO AQS [Salthammer].
+    </p>
+    <p>
+      <strong>Outdoor Context</strong> — Current weather and ambient air quality from
+      OpenWeather API at the device's configured coordinates. Provides indoor–outdoor
+      comparison for ventilation decisions and source attribution (e.g. outdoor O₃ ingress
+      explaining indoor ozone spikes). AQI uses the European Common Air Quality Index
+      (CAQI) scale: 1=Good, 2=Fair, 3=Moderate, 4=Poor, 5=Very Poor.
     </p>
     <p>
       <strong>Thermal &amp; Comfort</strong> — Temperature, humidity, and TVOC compared
@@ -608,7 +802,8 @@
   <p class="footer">
     Standard: <a href="https://goaqs.org/">GO AQS v1.0</a> (CC BY-SA 4.0) •
     Scoring: GO AQS White Paper v1.0<br>
-    Data: <a href="https://www.inbiot.es/">InBiot</a> MICA sensor • Device: {{DEVICE_ID}} • Assessment: Anne, WELL AP Consultant<br>
+    Data: <a href="https://www.inbiot.es/">InBiot</a> MICA sensor • Device: {{DEVICE_ID}} •
+    Outdoor: OpenWeather API • Assessment: Anne, WELL AP Consultant<br>
     Radon requires a dedicated monitor — not scored. TVOC excluded per GO AQS [Salthammer].<br>
     Compliance: GO IAQS Starter + Ultimate limits (rolling averages)
   </p>
@@ -630,6 +825,18 @@
       theta = (totalScore * (Math.PI / 3)) / moderateStart;
     return { x: cx + radius * Math.cos(theta), y: cy - radius * Math.sin(theta) };
   }
+
+  // ── Outdoor banner graceful degradation ──
+  (function() {
+    var banner = document.getElementById('outdoor-banner');
+    if (!banner) return;
+    var note = banner.querySelector('.outdoor-note');
+    if (note && note.textContent.trim() === '') {
+      banner.closest('.outdoor-section').style.display = 'none';
+      var divider = banner.closest('.outdoor-section').previousElementSibling;
+      if (divider && divider.classList.contains('section-divider')) divider.style.display = 'none';
+    }
+  })();
 
   var score = {{SCORE}};
   var root = document.documentElement;
