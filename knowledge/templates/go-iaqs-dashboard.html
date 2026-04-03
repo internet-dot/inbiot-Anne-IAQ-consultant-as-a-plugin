@@ -29,6 +29,7 @@
 
   Score 24h time series
     [[SCORE_SERIES_DATA]]     JSON array of 24 objects: [{score, category, grade, dominant}, ...]
+    [[SCORE_TREND_NARRATIVE]]  2–3 sentences interpreting the 24h score evolution (worst moment, cause, trend)
 
   Details card
     [[TIER_LABEL]]            "Ultimate — 6 of 7 pollutants" (shown as subtitle in Score breakdown)
@@ -482,6 +483,9 @@
       <span class="chart-label-value" style="color:var(--aqs-color)">{{SCORE}}</span>
     </div>
     <canvas id="score-series-chart" style="height:300px !important;"></canvas>
+    <div class="details-note" style="margin-top:10px;">
+      {{SCORE_TREND_NARRATIVE}}
+    </div>
   </div>
 
   <!-- ═══ Pollutant Details Card ═══ -->
