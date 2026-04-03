@@ -38,11 +38,13 @@ Frameworks marked **[M]** are mandatory (EU law); **[V]** are voluntary certific
 | CO2 | [val] | ppm | ≤800 | ≤800 above ambient | ≤550/≤800/≤1350 (G/Y/O) | ≤800 | — | ≤1000 | [which] | [status] |
 | PM2.5 | [val] | µg/m³ | ≤15 (24h) | <10 (annual) / <25 (24h) | <5/≥5/≥15 (G/Y/R) | ≤15 (1h) | ≤10 (annual) | — | [which] | [status] |
 | PM10 | [val] | µg/m³ | ≤50 | — | — | — | ≤20 (annual) | — | [which] | [status] |
-| TVOC | [val] | µg/m³ | ≤500 | — | — | No limit | ≤300 | ≤500 | [which] | [status] |
+| TVOC | [converted val] | µg/m³ (Molhave) | ≤500 | — | — | No limit | ≤300 | ≤500 | [which] | [status] |
 | HCHO | [val] | µg/m³ | ≤9 (A05) | — | — | ≤33 | ≤100 | ≤9 | [which] | [status] |
 | CO | [val] | ppm | ≤9 (8h) | — | — | ≤9 (8h) | ≤7 (24h) | ≤9 (8h) | [which] | [status] |
 
 For parameters not measured by the device (O3, NO2, Radon), show value as "—" and status as "NOT MEASURED".
+
+**TVOC conversion (MANDATORY):** API returns TVOC in ppb (ethanol-calibrated). All thresholds in this table are µg/m³ (Molhave). Convert first: `TVOC_µg/m³ = TVOC_ppb × 2.61`. Show converted value and provenance: "[converted] µg/m³ (API: [raw] ppb × 2.61)". See `parameters.md` → API Unit Conversions.
 
 **Note:** TVOC has no GO IAQS limit (lacks specificity as health predictor per Salthammer 2022). Report elevated TVOC as "requires further investigation," not as a GO IAQS compliance failure.
 
@@ -123,6 +125,7 @@ After the consultant adds context:
 - Apply the **strictest limit** when identifying overall status for a parameter
 - Averaging periods differ across frameworks (WELL 24h, EPBD annual/24h, GO IAQS 1h/8h/24h) — note this context in the table but assess the snapshot value against all
 - TVOC: no GO IAQS limit — do not penalize in GO IAQS column
+- **TVOC unit conversion (MANDATORY):** API returns ppb (ethanol). Convert `× 2.61` to µg/m³ (Molhave) before comparing against WELL, WHO, ASHRAE thresholds. See `parameters.md`.
 - TAIL overall rating: worst individual parameter rating
 - Never simulate or estimate data — only use API values
 - Always pause after Orient for the consultant before building the roadmap

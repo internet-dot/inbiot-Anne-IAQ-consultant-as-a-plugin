@@ -46,7 +46,7 @@ Total available: 110 points (100 across concepts + 10 Innovation). Max 12 per co
 
 **Part 2 — Organic Gases:**
 - Option 1 (lab): Benzene ≤10, Formaldehyde ≤50, Toluene ≤300 µg/m³
-- Option 2 (sensor): TVOC ≤500 µg/m³
+- Option 2 (sensor): TVOC ≤500 µg/m³ (Molhave). ⚠️ API returns ppb (ethanol-calibrated) — convert: `ppb × 2.61 = µg/m³ Molhave` before comparison.
 
 **Part 3 — Inorganic Gases:** CO ≤9 ppm, O3 ≤51 ppb (commercial kitchen: CO ≤30 ppm)
 
@@ -112,7 +112,7 @@ T02: Occupant satisfaction survey (80%/90%). T03: Thermal zoning. T04: Personal 
 | WELL Feature | InBiot Parameter | Coverage |
 |--------------|------------------|----------|
 | A01.1, A05.1 | PM2.5, PM10 | Full |
-| A01.2, A05.2 | TVOC, HCHO | Full (HCHO: Plus/WELL only) |
+| A01.2, A05.2 | TVOC (ppb→µg/m³ ×2.61), HCHO | Full (HCHO: Plus/WELL only; TVOC requires unit conversion) |
 | A01.3, A05.3 | CO | Full |
 | A03, A06 | CO2 | Full |
 | A08 | Multi-parameter | Full (≥3 params) |
@@ -164,7 +164,7 @@ Parameters measured periodically and uploaded as On-going Data Reports. No thres
 | Parameter | Range | Accuracy | Resolution | Interval |
 |-----------|-------|----------|------------|----------|
 | PM2.5/PM10 | 1–1000 µg/m³ | ±5 µg/m³ + 20% | 1 µg/m³ | ≤15 min |
-| TVOC | 10–2000 µg/m³ | ±20 µg/m³ + 15% | 10 µg/m³ | ≤15 min |
+| TVOC | 10–2000 µg/m³ (Molhave; API returns ppb ethanol — convert ×2.61) | ±20 µg/m³ + 15% | 10 µg/m³ | ≤15 min |
 | CO | 0.1–25 ppm | ±1 ppm (<10) | 0.1 ppm | ≤15 min |
 | CO2 | 400–5000 ppm | ±50 ppm + 5% | 1 ppm | ≤15 min |
 | O3 | 10–500 ppb | ±10 ppb (0–100) | 5 ppb | ≤15 min |

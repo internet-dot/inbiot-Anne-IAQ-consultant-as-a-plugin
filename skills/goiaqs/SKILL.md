@@ -56,7 +56,7 @@ Use the `check_go_iaqs_compliance` tool response. For each pollutant, report the
 
 **Score 24h trend:** Summarize the `score_series` from the compliance response — when was the worst moment, which pollutant caused it, how long it lasted, and whether the current trend is improving or worsening.
 
-**Beyond GO IAQS:** Flag thermal comfort, TVOC, and composite indicators that GO IAQS doesn't score but the sensors measure.
+**Beyond GO IAQS:** Flag thermal comfort, TVOC, and composite indicators that GO IAQS doesn't score but the sensors measure. When reporting TVOC in this section, convert from API ppb (ethanol) to µg/m³ (Molhave) using `×2.61` for comparison against WELL/WHO thresholds. See `parameters.md` → API Unit Conversions.
 
 ### Human Gate
 
@@ -223,8 +223,9 @@ Block pattern (from template header):
 
 ## Rules
 
-- Do NOT compute GO IAQS sub-scores manually — `calculate_go_iaqs_score` is the single source of truth
+- Do NOT compute GO IAQS sub-scores manually — `calculate_go_iaqs_score` is the single source of truth (it handles Formaldehyde µg/m³→ppb conversion internally)
 - Do NOT compute rolling averages manually — `check_go_iaqs_compliance` is the single source of truth
+- **TVOC in "Beyond GO IAQS" context:** GO IAQS has no TVOC limit, but when flagging TVOC against WELL/WHO, convert API ppb × 2.61 = µg/m³ Molhave first
 - Never simulate or estimate data — only use API values
 - Include device ID and timestamp for provenance
 - Do not modify CSS, SVG, or JS in the template — only substitute tokens and write narrative blocks

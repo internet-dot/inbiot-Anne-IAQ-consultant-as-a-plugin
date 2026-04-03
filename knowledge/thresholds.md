@@ -48,7 +48,7 @@ Frameworks marked **[M]** are mandatory (EU law); **[V]** are voluntary certific
 | **CO2** | ppm | ≤800 (A03) [WELL] | ≤800 above ambient [REHVA] [Lagoudas] | ≤550 / ≤800 / ≤1350 (G/Y/O) [TAIL] | ≤800 [GO IAQS] | — | ≤1000 [ASHRAE-V] |
 | **PM2.5** | µg/m³ | ≤15 (24h) / ≤8 (annual) [WELL] | ≤10 (annual) / ≤25 (24h) [REHVA] [Lagoudas] | <5 / ≥5 / ≥15 (G/Y/R) [TAIL] | ≤15 (1h) [GO IAQS] | ≤10 (annual) / ≤15 (24h) [WHO-A] | — |
 | **PM10** | µg/m³ | ≤45 (24h) / ≤20 (annual) [WELL] | — | — | — | ≤20 (annual) / ≤45 (24h) [WHO-A] | — |
-| **TVOC** | µg/m³ | ≤500 [WELL] | — | — | **No limit** [GO IAQS] | ≤300 (recommended) [WHO-I] | ≤500 (ISO 16000-29) |
+| **TVOC** | µg/m³ (Molhave) ⚠️ | ≤500 [WELL] | — | — | **No limit** [GO IAQS] | ≤300 (recommended) [WHO-I] | ≤500 (ISO 16000-29) |
 | **Formaldehyde** | µg/m³ | ≤9 (A05) [WELL] | — | — | ≤33 (~27 ppb) [GO IAQS] | ≤100 (30 min) [WHO-I] | ≤9 (ISO 16000-3) |
 | **CO** | ppm | ≤9 (8h) [WELL] | — | — | ≤9 (8h) / ≤31 (1h) [GO IAQS] | ≤7 (24h) [WHO-I] | ≤9 (8h) [ASHRAE-V] |
 | **NO2** | µg/m³ | ≤40 (annual) [WELL] | — | — | ≤106 ppb (1h) / ≤21 ppb (8h) [GO IAQS] | ≤10 (annual) [WHO-A] | — |
@@ -56,6 +56,8 @@ Frameworks marked **[M]** are mandatory (EU law); **[V]** are voluntary certific
 | **Temperature** | °C | 20–24 (winter) / 23–26 (summer) [WELL] | — | — | — | — | 20–26 [ASHRAE-T] |
 | **Humidity** | % | 30–60 (T07) [WELL] | — | — | — | 40–60 [WHO-I] | 30–60 [ASHRAE-T] |
 | **Radon** | Bq/m³ | ≤100 (A07) [WELL] | — | — | ≤100 [GO IAQS] | ≤100 [WHO-I] | — |
+
+**TVOC unit conversion (MANDATORY):** The API returns TVOC in **ppb (ethanol-calibrated)**. All thresholds in this table (WELL ≤500, WHO ≤300, ASHRAE ≤500) are in **µg/m³ (Molhave)**. Before comparing: `TVOC_µg/m³ = TVOC_ppb × 2.61` (source: InBiot wikinbiot/tvoc). Always present converted value with provenance. See `parameters.md` → API Unit Conversions.
 
 **TVOC note:** GO IAQS has no TVOC limit [Salthammer] — TVOC lacks specificity as health predictor. Report elevated TVOC as "requires further investigation," not as a compliance failure.
 

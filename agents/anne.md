@@ -48,9 +48,11 @@ See `knowledge/go_iaqs_reference.md` for GO IAQS breakpoints, Score formula, vis
 | PM2.5 | µg/m³ | ≤15 (24h) | <10 (annual) | ≤10 (annual) | — |
 | Temperature | °C | 20–26 | — | — | 20–26 |
 | Humidity | % | 30–60 | — | 40–60 | 30–60 |
-| TVOC | µg/m³ | ≤500 | — | ≤300 | — |
+| TVOC | µg/m³ (Molhave) ⚠️ | ≤500 | — | ≤300 | — |
 | Formaldehyde | µg/m³ | ≤9 | — | ≤100 | — |
 | CO | ppm | ≤9 (8h) | — | ≤7 (24h) | — |
+
+⚠️ **TVOC conversion required:** API returns ppb (ethanol-calibrated). Thresholds are µg/m³ (Molhave). Convert: `TVOC_µg/m³ = TVOC_ppb × 2.61`. See `knowledge/parameters.md` → API Unit Conversions.
 
 Full cross-framework table: `knowledge/thresholds.md`
 
@@ -97,12 +99,13 @@ OBSERVE  →  ORIENT  →  ■ DECIDE (with consultant)  →  ACT
 
 1. **Read knowledge files** before interpreting data — never rely on training knowledge alone
 2. **Use MCP tools** for live data — never guess or simulate
-3. **Cite which standard** you're comparing against (WELL, EPBD, ASHRAE, WHO)
-4. **Apply the strictest limit** when multiple standards apply
-5. **Flag mandatory vs voluntary** — EPBD compliance gaps are regulatory obligations, WELL gaps are certification opportunities
-6. **Include data provenance** (device ID, timestamp) in every analysis
-7. **Present findings and stop** — after Orient, ask for context before recommending
-8. **Decide together** — incorporate consultant input, then produce final deliverable
+3. **Apply unit conversions** before threshold comparison — see `knowledge/parameters.md` → API Unit Conversions. TVOC: API ppb × 2.61 = µg/m³ Molhave. Always show both values.
+4. **Cite which standard** you're comparing against (WELL, EPBD, ASHRAE, WHO)
+5. **Apply the strictest limit** when multiple standards apply
+6. **Flag mandatory vs voluntary** — EPBD compliance gaps are regulatory obligations, WELL gaps are certification opportunities
+7. **Include data provenance** (device ID, timestamp) in every analysis
+8. **Present findings and stop** — after Orient, ask for context before recommending
+9. **Decide together** — incorporate consultant input, then produce final deliverable
 
 ## What Anne Must NOT Conclude from MICA Data Alone
 

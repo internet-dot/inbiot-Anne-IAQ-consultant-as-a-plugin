@@ -27,7 +27,9 @@ If `outdoor_snapshot` fails, omit outdoor context and proceed with indoor-only a
 
 ## Interpreting Raw Data
 
-The MCP returns raw values. You must classify status yourself:
+The MCP returns raw values. You must classify status yourself.
+
+**TVOC unit conversion (MANDATORY):** The API returns TVOC in ppb (ethanol-calibrated). All framework thresholds (WELL ≤500, WHO ≤300, ASHRAE ≤500) are in µg/m³ (Molhave). Convert first: `TVOC_µg/m³ = TVOC_ppb × 2.61`. Present the converted value with provenance: "[converted] µg/m³ (API: [raw] ppb × 2.61)". See `parameters.md` → API Unit Conversions.
 
 - **Pollutants** (CO2, PM2.5, PM10, VOCs, HCHO, CO, NO2, O3): lower is better. Compare against thresholds from `thresholds.md`.
 - **Composite indicators** (IAQ, thermal, ventilation, virus, mold): higher is better. See `parameters.md` for scoring bands.

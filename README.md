@@ -12,7 +12,7 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
 │  skills/        = 8 workflows   │ MCP │                                  │
-│  knowledge/     = standards     │     │  10 tools: InBiot sensors +      │
+│  knowledge/     = standards     │     │  13 tools: InBiot sensors +      │
 │  .mcp.json      = connection    │     │  OpenWeather + GO IAQS scoring   │
 │                                 │     │  + TTL cache                     │
 └─────────────────────────────────┘     └──────────────────────────────────┘
@@ -173,9 +173,10 @@ Anne is designed as a single shared plugin that works across multiple AI coding 
 - [ ] **Finish Codex end-to-end validation** — install/refresh from GitHub, verify skill discovery, MCP connectivity, and confirm that `agents/anne.md` root-relative references do not need a second Codex-specific pass
 - [x] **Fix Codex skill path resolution** — specialist skills now use explicit relative paths to shared `knowledge/` and the umbrella skill uses explicit relative paths to `agents/anne.md` and sibling skills
 - [x] **Add Codex marketplace metadata** — `.agents/plugins/marketplace.json` added so the repo can be installed from GitHub in Codex
-- [ ] **Add LICENSE file** — README says MIT but no LICENSE file exists
+- [x] **Add LICENSE file** — MIT LICENSE added to both plugin and MCP server repos
+- [x] **Fix tool count** — architecture diagram said 10 tools; actual count is 13 (4 monitoring + 3 analytics + 4 weather + 2 scoring)
 - [ ] **Verify `SessionStart` hook longevity** — monitor across Claude Code updates; fallback is moving greeting into `CLAUDE.md`
-- [ ] **Evaluate moving `commands/`, `hooks/`, `settings.json` into `.claude-plugin/`** — cleaner separation, but need to verify Claude Code still discovers them from a subdirectory
+- [x] **Evaluate moving `commands/`, `hooks/`, `settings.json` into `.claude-plugin/`** — investigated: **not possible**. Claude Code auto-discovers commands, hooks, and settings from the plugin root only; `.claude-plugin/` is reserved exclusively for `plugin.json`
 - [ ] **Rename repo directory** — current name is long; target: `inbiot-anne`
 
 ## License

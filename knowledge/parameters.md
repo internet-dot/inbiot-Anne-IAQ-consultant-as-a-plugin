@@ -36,12 +36,48 @@ RESET-accredited. Sensor life: 10+ years.
 
 ---
 
+## API Unit Conversions (MANDATORY)
+
+The InBiot API returns values in units that **do not always match** the units used by IAQ standards. You MUST apply these conversions before comparing against framework thresholds.
+
+### TVOC: API returns ppb (ethanol-calibrated) — standards use µg/m³ (Molhave)
+
+The MICA MOx sensor (Sensirion SGP) produces a VOC Index (0–500). The InBiot API converts this to **ppb ethanol-equivalent** (`vocs`, unit: `ppb`). However, WELL v2, WHO, and ASHRAE thresholds are defined in **µg/m³ Molhave** (a different reference compound and scale).
+
+**Conversion (source: InBiot wikinbiot/tvoc):**
+
+```
+TVOC_Molhave [µg/m³] = TVOC_ethanol [ppb] × 2.61
+```
+
+| API returns | Multiply by | Result | Used for |
+|-------------|-------------|--------|----------|
+| `vocs` ppb (ethanol) | × 2.61 | µg/m³ (Molhave) | WELL A01.2 (≤500), WHO (≤300), ASHRAE (≤500) |
+
+**Example:** API returns 71 ppb → 71 × 2.61 = **185.3 µg/m³** (Molhave) → compare against WELL ≤500 µg/m³.
+
+**CRITICAL:** Without this conversion, a raw ppb value is compared against a µg/m³ threshold (different scales). A reading of 200 ppb (ethanol) looks like it passes WELL ≤500 — but 200 × 2.61 = 522 µg/m³ (Molhave), which **fails**. Always convert first.
+
+### Formaldehyde: API returns µg/m³ — GO IAQS uses ppb
+
+The MICA electrochemical sensor natively measures in **µg/m³**. The API returns `formaldehyde` in `µg/m³`. WELL thresholds (≤9 µg/m³) use the same unit — no conversion needed. GO IAQS uses ppb (≤27 ppb), but the `calculate_go_iaqs_score` MCP tool handles this conversion internally.
+
+**Conversion (if ever needed manually):**
+
+```
+HCHO [ppb] = HCHO [µg/m³] ÷ 1.228
+```
+
+**Note:** The InBiot CSV export mislabels Formaldehyde as "ppb" — the values are actually µg/m³ from the sensor. This is a known export labeling bug.
+
+---
+
 ## MICA Accuracy vs WELL PVG
 
 | Parameter | WELL PVG spec | MICA status |
 |-----------|--------------|-------------|
 | CO2 | ±50 ppm + 5% | NDIR, self-calibration — likely meets |
-| TVOC | ±20 µg/m³ + 15% | ±10 Index points — meets |
+| TVOC | ±20 µg/m³ + 15% | MOx sensor; API returns ppb (ethanol). Convert ×2.61 to µg/m³ Molhave before PVG comparison |
 | PM2.5/PM10 | ±5 µg/m³ + 20% | Laser scattering — likely meets |
 | Temperature | ±0.5 °C | Confirm datasheet |
 | Humidity | ±5% (10–90%) | Confirm datasheet |
@@ -59,8 +95,9 @@ InBiot states MICA WELL complies with PVG Table 3. Verify before using in certif
 - **Patterns:** Rising through day → insufficient ventilation for occupancy. Spike then drop → brief event or window opened. High overnight → very low ventilation rate.
 - **ACH from decay:** When CO2 drops after occupancy ends, ACH ≈ 1 / (hours to remove 63% of excess CO2)
 
-### TVOC (VOC Index)
+### TVOC (API unit: ppb ethanol-calibrated)
 - **Indicates:** Combined volatile organic compounds (relative, not speciated)
+- **API unit:** ppb (ethanol-equivalent). See "API Unit Conversions" section above — multiply by 2.61 to get µg/m³ (Molhave) before comparing against WELL (≤500), WHO (≤300), or ASHRAE (≤500) thresholds.
 - **Patterns:** Elevated mornings → overnight off-gassing or cleaning products. Persistent → ongoing source (new furniture, paints).
 - **Limitation:** MOx sensors cross-react with humidity. Not equivalent to lab VOC speciation.
 
