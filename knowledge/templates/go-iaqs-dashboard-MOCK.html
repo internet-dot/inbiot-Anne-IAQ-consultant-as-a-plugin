@@ -157,10 +157,12 @@
     color: var(--text-muted); padding: 8px 12px;
     border-bottom: 2px solid rgb(0 0 0 / 0.1);
   }
-  .pollutants-table th:last-child { text-align: center; }
-  .pollutants-table td { padding: 9px 12px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
+  .pollutants-table td { padding: 9px 10px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
   .pollutants-table td:first-child { font-weight: 600; }
-  .pollutants-table td:last-child { text-align: center; font-weight: 700; font-size: 1.15rem; }
+  .pollutants-table .col-score { text-align: center; font-weight: 700; font-size: 1.15rem; }
+  .pollutants-table .col-limit { font-size: 12px; color: var(--text-dim); }
+  .pollutants-table .col-status { text-align: center; font-weight: 700; font-size: 12px; text-transform: uppercase; }
+  .pollutants-table .col-sep { border-left: 2px solid rgb(0 0 0 / 0.12); }
   .pollutants-table .na td { opacity: 0.4; }
   .details-note {
     margin-top: 14px; font-size: 14px; color: var(--text-dim); line-height: 1.6;
@@ -391,15 +393,21 @@
   <div class="card details-card" style="margin-bottom: 0;">
     <p class="details-tier">GO IAQS Score — Per-Pollutant Breakdown <span style="font-weight:500;opacity:0.6;text-transform:none;letter-spacing:0">(Ultimate — 6 of 7 pollutants)</span></p>
     <table class="pollutants-table">
-      <thead><tr><th>Pollutant</th><th>Value</th><th>Score</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Pollutant</th><th>Last Value</th><th style="text-align:center">Score</th>
+          <th class="col-sep">Starter (avg / limit)</th><th style="text-align:center">Status</th>
+          <th class="col-sep">Ultimate (avg / limit)</th><th style="text-align:center">Status</th>
+        </tr>
+      </thead>
       <tbody>
-        <tr><td>PM2.5</td><td>8.2 µg/m³</td><td style="color:var(--good)">9</td></tr>
-        <tr><td>CO&#x2082;</td><td>820 ppm</td><td style="color:var(--moderate)">7</td></tr>
-        <tr><td>CO</td><td>0.8 ppm</td><td style="color:var(--good)">9</td></tr>
-        <tr><td>CH&#x2082;O</td><td>22 ppb</td><td style="color:var(--good)">9</td></tr>
-        <tr><td>O&#x2083;</td><td>18 ppb</td><td style="color:var(--good)">9</td></tr>
-        <tr><td>NO&#x2082;</td><td>14 ppb</td><td style="color:var(--good)">9</td></tr>
-        <tr class="na"><td>Radon</td><td>Not measured</td><td>—</td></tr>
+        <tr><td>PM2.5</td><td>8.2 µg/m³</td><td class="col-score" style="color:var(--good)">9</td><td class="col-limit col-sep">8.8 / ≤25 (24h)</td><td class="col-status status-pass">PASS</td><td class="col-limit col-sep">8.2 / ≤15 (1h)</td><td class="col-status status-pass">PASS</td></tr>
+        <tr><td>CO&#x2082;</td><td>820 ppm</td><td class="col-score" style="color:var(--moderate)">7</td><td class="col-limit col-sep">820 / ≤1000</td><td class="col-status status-pass">PASS</td><td class="col-limit col-sep">820 / ≤800</td><td class="col-status status-fail">FAIL</td></tr>
+        <tr><td>CO</td><td>0.8 ppm</td><td class="col-score" style="color:var(--good)">9</td><td class="col-limit col-sep">—</td><td class="col-status status-na">—</td><td class="col-limit col-sep">0.8 / ≤9 (8h)</td><td class="col-status status-pass">PASS</td></tr>
+        <tr><td>CH&#x2082;O</td><td>22 ppb</td><td class="col-score" style="color:var(--good)">9</td><td class="col-limit col-sep">—</td><td class="col-status status-na">—</td><td class="col-limit col-sep">22 / ≤27</td><td class="col-status status-pass">PASS</td></tr>
+        <tr><td>O&#x2083;</td><td>18 ppb</td><td class="col-score" style="color:var(--good)">9</td><td class="col-limit col-sep">—</td><td class="col-status status-na">—</td><td class="col-limit col-sep">18 / ≤51 (8h)</td><td class="col-status status-pass">PASS</td></tr>
+        <tr><td>NO&#x2082;</td><td>14 ppb</td><td class="col-score" style="color:var(--good)">9</td><td class="col-limit col-sep">—</td><td class="col-status status-na">—</td><td class="col-limit col-sep">14 / ≤21 (8h)</td><td class="col-status status-pass">PASS</td></tr>
+        <tr class="na"><td>Radon</td><td>—</td><td class="col-score">—</td><td class="col-limit col-sep">—</td><td class="col-status">—</td><td class="col-limit col-sep">— / ≤100</td><td class="col-status status-na">N/A</td></tr>
       </tbody>
     </table>
     <div class="details-note">

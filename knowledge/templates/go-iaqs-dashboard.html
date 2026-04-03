@@ -58,10 +58,20 @@
   BLOCK PATTERNS — copy these patterns when generating rows/tiles
   ═══════════════════════════════════════════════════════════════
 
-  Pollutant row ([[POLLUTANT_ROWS]]):
-    Normal:  <tr><td>PM2.5</td><td>2.0 µg/m³</td><td style="color:var(--good)">10</td></tr>
-    N/A:     <tr class="na"><td>Radon</td><td>Not measured</td><td>—</td></tr>
+  Pollutant row ([[POLLUTANT_ROWS]]) — 7 columns with col-sep on Starter/Ultimate:
+    Columns: Pollutant | Last Value | Score | Starter (avg / limit) | Status | Ultimate (avg / limit) | Status
+    The avg is latest_rolling_avg from check_go_iaqs_compliance per tier. For CO/NO2, show 8h limit only.
+    <tr>
+      <td>PM2.5</td><td>1.0 µg/m³</td>
+      <td class="col-score" style="color:var(--good)">10</td>
+      <td class="col-limit col-sep">0.7 / ≤25 (24h)</td><td class="col-status status-pass">PASS</td>
+      <td class="col-limit col-sep">1.0 / ≤15 (1h)</td><td class="col-status status-pass">PASS</td>
+    </tr>
+    N/A: <tr class="na"><td>Radon</td><td>—</td><td class="col-score">—</td>
+      <td class="col-limit col-sep">—</td><td class="col-status">—</td>
+      <td class="col-limit col-sep">— / ≤100</td><td class="col-status status-na">N/A</td></tr>
     Score colour: 8–10 → var(--good), 4–7 → var(--moderate), 0–3 → var(--unhealthy)
+    Status classes: status-pass, status-fail, status-na
 
   Thermal metric ([[THERMAL_METRICS]]):
     <div class="alert-metric">
@@ -240,10 +250,12 @@
     color: var(--text-muted); padding: 8px 12px;
     border-bottom: 2px solid rgb(0 0 0 / 0.1);
   }
-  .pollutants-table th:last-child { text-align: center; }
-  .pollutants-table td { padding: 9px 12px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
+  .pollutants-table td { padding: 9px 10px; border-bottom: 1px solid rgb(0 0 0 / 0.06); }
   .pollutants-table td:first-child { font-weight: 600; }
-  .pollutants-table td:last-child { text-align: center; font-weight: 700; font-size: 1.15rem; }
+  .pollutants-table .col-score { text-align: center; font-weight: 700; font-size: 1.15rem; }
+  .pollutants-table .col-limit { font-size: 12px; color: var(--text-dim); }
+  .pollutants-table .col-status { text-align: center; font-weight: 700; font-size: 12px; text-transform: uppercase; }
+  .pollutants-table .col-sep { border-left: 2px solid rgb(0 0 0 / 0.12); }
   .pollutants-table .na td { opacity: 0.4; }
   .details-note {
     margin-top: 14px; font-size: 14px; color: var(--text-dim); line-height: 1.6;
@@ -494,7 +506,11 @@
     <p class="details-tier">GO IAQS Score — Per-Pollutant Breakdown <span style="font-weight:500;opacity:0.6;text-transform:none;letter-spacing:0">({{TIER_LABEL}})</span></p>
     <table class="pollutants-table">
       <thead>
-        <tr><th>Pollutant</th><th>Value</th><th>Score</th></tr>
+        <tr>
+          <th>Pollutant</th><th>Last Value</th><th style="text-align:center">Score</th>
+          <th class="col-sep">Starter (avg / limit)</th><th style="text-align:center">Status</th>
+          <th class="col-sep">Ultimate (avg / limit)</th><th style="text-align:center">Status</th>
+        </tr>
       </thead>
       <tbody>
         {{POLLUTANT_ROWS}}
