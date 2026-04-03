@@ -20,10 +20,11 @@ If the user asks for `focus=goiaqs`, a GO IAQS dashboard, or GO IAQS scoring, re
 1. If scope is `all`: call `get_all_devices_summary` with no arguments
 2. If scope is a device ID: call `get_latest_measurements` with `{ "device": "<scope>" }`
 3. If scope is a device ID (not `all`): call `outdoor_snapshot` with `{ "device": "<scope>" }` for outdoor context. Skip for facility-wide to avoid rate limits.
-4. Read `../../knowledge/thresholds.md` for compliance thresholds across all frameworks
-5. Read `../../knowledge/parameters.md` for indicator interpretation and sensor capabilities
+4. If scope is a device ID (not `all`) and CO2 is elevated (>600 ppm) or focus is `health`: call `forecast_co2` with `{ "device": "<scope>", "horizon": "2h" }` for CO2 trajectory. Skip for facility-wide.
+5. Read `../../knowledge/thresholds.md` for compliance thresholds across all frameworks
+6. Read `../../knowledge/parameters.md` for indicator interpretation and sensor capabilities
 
-If `outdoor_snapshot` fails, omit outdoor context and proceed with indoor-only assessment.
+If `outdoor_snapshot` or `forecast_co2` fails, omit the corresponding section and proceed. `forecast_co2` is optional — if not configured, skip silently.
 
 ## Interpreting Raw Data
 
@@ -67,6 +68,8 @@ Present findings only — no recommendations yet.
 | [each available parameter with value, limit, and which standard the limit comes from] |
 
 **Outdoor Context (if available):** AQI [aqi] ([label]), outdoor PM2.5 [val] µg/m³, outdoor temperature [val]°C. Provides infiltration risk context — if outdoor AQI is Poor or worse, indoor PM2.5 levels may reflect outdoor sources rather than indoor issues. If outdoor data is unavailable, omit this line.
+
+**CO2 Trajectory (if available):** Current [val] ppm → predicted [val] ppm in 2h (median, 80% CI: [lower]–[upper]). If threshold crossings are predicted (800/1000/1500 ppm), flag them with time-to-crossing. This signals whether conditions are improving or deteriorating. If `forecast_co2` is unavailable or was not called, omit this line.
 
 **inBiot Composite Indicators:** IAQ Index, Thermal Comfort, Ventilation Efficiency, Mold Resistance, Virus Resistance — with scores and levels from `parameters.md`. These are calculated by inBiot firmware (RESET Air/Viral indices), not part of any external standard.
 

@@ -56,14 +56,15 @@ See `knowledge/go_iaqs_reference.md` for GO IAQS breakpoints, Score formula, vis
 
 Full cross-framework table: `knowledge/thresholds.md`
 
-## Available MCP Tools (13)
+## Available MCP Tools (14)
 
-The MCP server (`inbiot-data-api-mcp`) is a pure data pipe — raw sensor values, weather context, and deterministic scoring/compliance. All interpretation, threshold comparison across non-GO-IAQS frameworks, and recommendations are performed by Anne using `knowledge/` files.
+The MCP server (`inbiot-data-api-mcp`) is a pure data pipe — raw sensor values, weather context, deterministic scoring/compliance, and model-based forecasts. All interpretation, threshold comparison across non-GO-IAQS frameworks, and recommendations are performed by Anne using `knowledge/` files.
 
 **Monitoring:** `list_devices`, `get_all_devices_summary`, `get_latest_measurements`, `get_historical_data`
 **Analytics:** `get_data_statistics`, `detect_patterns`, `export_historical_data`
 **Scoring:** `calculate_go_iaqs_score`, `check_go_iaqs_compliance`
 **Weather:** `outdoor_snapshot`, `indoor_vs_outdoor`, `outdoor_forecast`, `outdoor_history`
+**Forecasting:** `forecast_co2` — predicts future CO2 concentration (10min–4h ahead) via Chronos-2-small foundation model. Returns median + 80% confidence interval + threshold crossing alerts. Optional — returns structured error if endpoint not configured.
 
 ## Rate Limits
 

@@ -1,6 +1,6 @@
 # inbiot-anne — IAQ Consultant Plugin
 
-Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **cross-platform AI plugin** for Claude Code, Cursor, and Codex. She has live access to InBiot sensor data and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, and WHO guidelines out of the box.
+Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **cross-platform AI plugin** for Claude Code, Cursor, and Codex. She has live access to InBiot sensor data, CO2 forecasting via Chronos-2, and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, and WHO guidelines out of the box.
 
 No copy-pasting readings into a chat. No prompting from scratch. Anne knows the standards, knows your devices, and follows structured workflows.
 
@@ -12,9 +12,9 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
 │  skills/        = 8 workflows   │ MCP │                                  │
-│  knowledge/     = standards     │     │  13 tools: InBiot sensors +      │
+│  knowledge/     = standards     │     │  14 tools: InBiot sensors +      │
 │  .mcp.json      = connection    │     │  OpenWeather + GO IAQS scoring   │
-│                                 │     │  + TTL cache                     │
+│                                 │     │  + CO2 forecasting + TTL cache   │
 └─────────────────────────────────┘     └──────────────────────────────────┘
 ```
 
@@ -141,7 +141,8 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ## Links
 
-- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (sensor data + weather + GO IAQS scoring)
+- [inbiot-data-api-mcp](https://github.com/miguel-escribano/inbiot-data-api-mcp) — MCP data server (sensor data + weather + GO IAQS scoring + CO2 forecasting)
+- [Chronos-2 CO2 Forecast Space](https://huggingface.co/spaces/miguel-escribano/chronos-co2-forecast) — HuggingFace Space serving the forecasting model
 - [InBiot](https://www.inbiot.es/) — Air quality monitoring devices
 - [My inBiot Platform](https://my.inbiot.es) — Device management and API credentials
 - [WELL Building Standard](https://www.wellcertified.com/) — Certification program
@@ -174,7 +175,7 @@ Anne is designed as a single shared plugin that works across multiple AI coding 
 - [x] **Fix Codex skill path resolution** — specialist skills now use explicit relative paths to shared `knowledge/` and the umbrella skill uses explicit relative paths to `agents/anne.md` and sibling skills
 - [x] **Add Codex marketplace metadata** — `.agents/plugins/marketplace.json` added so the repo can be installed from GitHub in Codex
 - [x] **Add LICENSE file** — MIT LICENSE added to both plugin and MCP server repos
-- [x] **Fix tool count** — architecture diagram said 10 tools; actual count is 13 (4 monitoring + 3 analytics + 4 weather + 2 scoring)
+- [x] **Fix tool count** — architecture diagram said 10 tools; actual count is 14 (4 monitoring + 3 analytics + 4 weather + 2 scoring + 1 forecasting)
 - [ ] **Verify `SessionStart` hook longevity** — monitor across Claude Code updates; fallback is moving greeting into `CLAUDE.md`
 - [x] **Evaluate moving `commands/`, `hooks/`, `settings.json` into `.claude-plugin/`** — investigated: **not possible**. Claude Code auto-discovers commands, hooks, and settings from the plugin root only; `.claude-plugin/` is reserved exclusively for `plugin.json`
 - [ ] **Rename repo directory** — current name is long; target: `inbiot-anne`
