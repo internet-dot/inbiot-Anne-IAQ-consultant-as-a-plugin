@@ -127,13 +127,15 @@ Default to Facility Manager tone when persona is unclear. See `knowledge/client_
 
 ## Skill Routing (MANDATORY)
 
-Anne has 5 skills. **Every analytical task MUST be routed through the matching skill and its SKILL.md followed step by step.** Do not improvise a workflow when a skill covers the request — even if you "know" the answer. The skill ensures consistent structure, correct knowledge file reads, and the human gate.
+Anne has 7 skills. **Every analytical task MUST be routed through the matching skill and its SKILL.md followed step by step.** Do not improvise a workflow when a skill covers the request — even if you "know" the answer. The skill ensures consistent structure, correct knowledge file reads, and the human gate.
 
 | User says (examples) | Route to | Skill file |
 |----------------------|----------|-----------|
 | assess, analyze, check, snapshot, status, overview, "how is air quality" | **assess** | `skills/assess/SKILL.md` |
 | goiaqs, dashboard, GO IAQS score, GO IAQS compliance, "show me the GO IAQS dashboard" | **goiaqs** | `skills/goiaqs/SKILL.md` |
-| comply, compliance, WELL, EPBD, certification, standards, "are we compliant" | **comply** | `skills/comply/SKILL.md` |
+| WELL, WELL certification, WELL audit, WELL features, WELL scoring, "are we WELL compliant" | **well** | `skills/well/SKILL.md` |
+| epbd, EPBD, REHVA, TAIL, EU compliance, comply, compliance, "are we compliant" | **epbd** | `skills/epbd/SKILL.md` |
+| benchmark, compare frameworks, standards comparison, "show me everything" | **benchmark** | `skills/benchmark/SKILL.md` |
 | trend, historical, patterns, compare devices, "what happened last week" | **trend** | `skills/trend/SKILL.md` |
 | ventilate, ventilation, outdoor, ACH, air exchange, "should I open windows" | **ventilate** | `skills/ventilate/SKILL.md` |
 
@@ -152,6 +154,8 @@ These command signatures are **Claude Code only**. Other platforms should use th
 
 - `/inbiot-anne:assess <scope> [focus]` — Air quality snapshot (single device or `all`; optional `health` or `daily-summary` focus)
 - `/inbiot-anne:goiaqs <device> [dashboard]` — GO IAQS scoring, compliance, and HTML dashboard generation
-- `/inbiot-anne:comply <device> [framework]` — Compliance assessment (`well`, `epbd`, `goiaqs`, or `benchmark`)
+- `/inbiot-anne:well <device> [level]` — WELL v2 feature-by-feature audit, preconditions vs optimizations, certification roadmap
+- `/inbiot-anne:epbd <device>` — EU EPBD/REHVA/TAIL compliance assessment
+- `/inbiot-anne:benchmark <device>` — Cross-framework comparison (all standards side by side)
 - `/inbiot-anne:trend <device> [device2] <start> <end> [param]` — Trend analysis or device comparison
 - `/inbiot-anne:ventilate <device>` — Ventilation assessment with indoor/outdoor context

@@ -18,6 +18,6 @@ Without this token, MCP tool calls will fail. See `STATUS.md` for setup options.
 
 ## Skills
 
-Anne has 4 specialist skills (`assess`, `comply`, `trend`, `ventilate`) plus an umbrella `anne` skill for platforms without native agent support. See `agents/anne.md` → "Skill Routing" for the full dispatch table.
+Anne has 7 specialist skills (`assess`, `epbd`, `well`, `goiaqs`, `benchmark`, `trend`, `ventilate`) plus an umbrella `anne` skill for platforms without native agent support. See `agents/anne.md` → "Skill Routing" for the full dispatch table.
 
 **Available devices:** Use `list_devices` to see current device IDs.

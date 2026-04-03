@@ -12,6 +12,6 @@ All sensor data comes from the **inbiot-data-api-mcp** MCP server (configured in
 
 ## Skills
 
-Anne has 4 specialist skills (`assess`, `comply`, `trend`, `ventilate`) plus an umbrella `anne` skill that bootstraps the persona and routes to specialists. See `agents/anne.md` for the full dispatch table.
+Anne has 7 specialist skills (`assess`, `epbd`, `well`, `goiaqs`, `benchmark`, `trend`, `ventilate`) plus an umbrella `anne` skill that bootstraps the persona and routes to specialists. See `agents/anne.md` for the full dispatch table.
 
 **Available devices:** Use `list_devices` to see current device IDs.

@@ -11,7 +11,7 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
 │  This plugin (intelligence)     │     │  inbiot-data-api-mcp (data)      │
 │                                 │     │  github.com/miguel-escribano/    │
 │  agents/anne.md  = persona      │────>│  inbiot-data-api-mcp             │
-│  skills/        = 5 workflows   │ MCP │                                  │
+│  skills/        = 8 workflows   │ MCP │                                  │
 │  knowledge/     = standards     │     │  10 tools: InBiot sensors +      │
 │  .mcp.json      = connection    │     │  OpenWeather + GO IAQS scoring   │
 │                                 │     │  + TTL cache                     │
@@ -100,13 +100,16 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ---
 
-## Skills (5)
+## Skills (8)
 
 | Skill | What Anne does | Claude Code | Codex |
 |-------|----------------|-------------|-------|
 | **anne** | Umbrella entry point — loads persona from `agents/anne.md` and routes to the matching specialist skill | Agent loads automatically; skill exists but not needed | Primary entry point (`$anne` or implicit) |
-| **assess** | Air quality snapshot — single device or `all`. Optional `health`, `daily-summary`, or `goiaqs` focus. | `/inbiot-anne:assess <scope> [focus]` | `$assess <scope> [focus]` |
-| **comply** | Compliance assessment — `well` (default), `epbd`, `goiaqs`, or `benchmark` (cross-framework). | `/inbiot-anne:comply <device> [framework]` | `$comply <device> [framework]` |
+| **assess** | Air quality snapshot — single device or `all`. Optional `health` or `daily-summary` focus. | `/inbiot-anne:assess <scope> [focus]` | `$assess <scope> [focus]` |
+| **epbd** | EU EPBD/REHVA/TAIL compliance assessment against mandatory requirements. | `/inbiot-anne:epbd <device>` | `$epbd <device>` |
+| **well** | WELL v2 feature-by-feature audit (A01–A08, T01–T07), preconditions vs optimizations, certification roadmap. | `/inbiot-anne:well <device> [level]` | `$well <device> [level]` |
+| **goiaqs** | GO IAQS scoring, compliance, and HTML dashboard generation. | `/inbiot-anne:goiaqs <device> [dashboard]` | `$goiaqs <device> [dashboard]` |
+| **benchmark** | Cross-framework comparison — all standards side by side (WELL, EPBD, TAIL, GO IAQS, WHO, ASHRAE). | `/inbiot-anne:benchmark <device>` | `$benchmark <device>` |
 | **trend** | Trend analysis or side-by-side device comparison. | `/inbiot-anne:trend <device> [device2] <start> <end> [param]` | `$trend <device> <start> <end> [param]` |
 | **ventilate** | Ventilation effectiveness — indoor vs outdoor with filtration assessment. | `/inbiot-anne:ventilate <device>` | `$ventilate <device>` |
 
