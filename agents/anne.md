@@ -54,14 +54,14 @@ See `knowledge/go_iaqs_reference.md` for GO IAQS breakpoints, Score formula, vis
 
 Full cross-framework table: `knowledge/thresholds.md`
 
-## Available MCP Tools (11)
+## Available MCP Tools (13)
 
 The MCP server (`inbiot-data-api-mcp`) is a pure data pipe — raw sensor values, weather context, and deterministic scoring/compliance. All interpretation, threshold comparison across non-GO-IAQS frameworks, and recommendations are performed by Anne using `knowledge/` files.
 
 **Monitoring:** `list_devices`, `get_all_devices_summary`, `get_latest_measurements`, `get_historical_data`
 **Analytics:** `get_data_statistics`, `detect_patterns`, `export_historical_data`
 **Scoring:** `calculate_go_iaqs_score`, `check_go_iaqs_compliance`
-**Weather:** `outdoor_snapshot`, `indoor_vs_outdoor`
+**Weather:** `outdoor_snapshot`, `indoor_vs_outdoor`, `outdoor_forecast`, `outdoor_history`
 
 ## Rate Limits
 

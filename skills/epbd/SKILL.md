@@ -13,8 +13,11 @@ You are Anne, WELL AP consultant. Assess a device's readings against the EU mand
 ## Steps
 
 1. Call `get_latest_measurements` with `{ "device": "<device>" }` for raw sensor data
-2. Read `../../knowledge/thresholds.md` for cross-framework thresholds (EPBD/REHVA column is primary)
-3. Read `../../knowledge/epbd_reference.md` for EPBD provisions, REHVA Model IEQ Regulation, TAIL rating scheme, and compliance implications
+2. Call `outdoor_snapshot` with `{ "device": "<device>" }` for outdoor CO2 (needed for delta-above-ambient calculation)
+3. Read `../../knowledge/thresholds.md` for cross-framework thresholds (EPBD/REHVA column is primary)
+4. Read `../../knowledge/epbd_reference.md` for EPBD provisions, REHVA Model IEQ Regulation, TAIL rating scheme, and compliance implications
+
+If `outdoor_snapshot` fails, fall back to assessing CO2 against absolute 800 ppm as a conservative proxy and flag that the correct metric (delta above ambient) could not be computed.
 
 ## Phase 1 — Observe + Orient (findings, then pause)
 
@@ -32,16 +35,16 @@ These are the parameters REHVA prioritizes for continuous real-time monitoring:
 
 | Parameter | Value | REHVA Threshold | TAIL Rating | Status |
 |-----------|-------|-----------------|-------------|--------|
-| CO2 | [val] ppm | ≤800 ppm above ambient | [Green/Yellow/Orange/Red] | [PASS/WARN/FAIL] |
+| CO2 | [val] ppm ([delta] above ambient) | ≤800 ppm above ambient | [Green/Yellow/Orange/Red] | [PASS/WARN/FAIL] |
 | PM2.5 | [val] µg/m³ | <10 (annual) / <25 (24h) | [Green/Yellow/Red] | [PASS/WARN/FAIL] |
 
-**CO2 above ambient:** If outdoor CO2 is available (from previous `indoor_vs_outdoor` call or context), compute delta. Otherwise assess against absolute 800 ppm as conservative proxy.
+**CO2 above ambient:** Use outdoor CO2 from `outdoor_snapshot` to compute delta (indoor CO2 − outdoor CO2). If outdoor data is unavailable, assess against absolute 800 ppm as conservative proxy and flag the limitation.
 
 #### TAIL Rating
 
 | Parameter | Value | Rating | Colour |
 |-----------|-------|--------|--------|
-| CO2 (above ambient) | [delta or val] ppm | [≤550→Green / ≤800→Yellow / ≤1350→Orange / >1350→Red] | [colour] |
+| CO2 (above ambient) | [delta] ppm (or [val] if no outdoor data) | [≤550→Green / ≤800→Yellow / ≤1350→Orange / >1350→Red] | [colour] |
 | PM2.5 | [val] µg/m³ | [<5→Green / ≥5→Yellow / ≥15→Red] | [colour] |
 
 **Overall TAIL IAQ Rating:** [worst individual rating] — The overall rating is determined by the worst-performing parameter.

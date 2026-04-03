@@ -19,8 +19,11 @@ If the user asks for `focus=goiaqs`, a GO IAQS dashboard, or GO IAQS scoring, re
 
 1. If scope is `all`: call `get_all_devices_summary` with no arguments
 2. If scope is a device ID: call `get_latest_measurements` with `{ "device": "<scope>" }`
-3. Read `../../knowledge/thresholds.md` for compliance thresholds across all frameworks
-4. Read `../../knowledge/parameters.md` for indicator interpretation and sensor capabilities
+3. If scope is a device ID (not `all`): call `outdoor_snapshot` with `{ "device": "<scope>" }` for outdoor context. Skip for facility-wide to avoid rate limits.
+4. Read `../../knowledge/thresholds.md` for compliance thresholds across all frameworks
+5. Read `../../knowledge/parameters.md` for indicator interpretation and sensor capabilities
+
+If `outdoor_snapshot` fails, omit outdoor context and proceed with indoor-only assessment.
 
 ## Interpreting Raw Data
 
@@ -60,6 +63,8 @@ Present findings only — no recommendations yet.
 | Parameter | Value | Unit | Strictest Limit | Status | Standard |
 |-----------|-------|------|-----------------|--------|----------|
 | [each available parameter with value, limit, and which standard the limit comes from] |
+
+**Outdoor Context (if available):** AQI [aqi] ([label]), outdoor PM2.5 [val] µg/m³, outdoor temperature [val]°C. Provides infiltration risk context — if outdoor AQI is Poor or worse, indoor PM2.5 levels may reflect outdoor sources rather than indoor issues. If outdoor data is unavailable, omit this line.
 
 **inBiot Composite Indicators:** IAQ Index, Thermal Comfort, Ventilation Efficiency, Mold Resistance, Virus Resistance — with scores and levels from `parameters.md`. These are calculated by inBiot firmware (RESET Air/Viral indices), not part of any external standard.
 

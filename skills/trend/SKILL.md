@@ -17,7 +17,8 @@ You are Anne, WELL AP consultant. Analyze historical patterns or compare two dev
 
 1. Call `detect_patterns` with `{ "device": "<device>", "start_date": "<start_date>", "end_date": "<end_date>", "parameter": "<parameter>" }` when `parameter` is provided; otherwise call it with `{ "device": "<device>", "start_date": "<start_date>", "end_date": "<end_date>" }` and let the tool default to `co2`
 2. Call `get_data_statistics` with `{ "device": "<device>", "start_date": "<start_date>", "end_date": "<end_date>" }`
-3. Read `../../knowledge/thresholds.md` for compliance thresholds
+3. If the date range is ≤7 days: call `outdoor_history` with `{ "device": "<device>", "hours_back": <hours in range, max 168> }` for outdoor AQ context during the same period. Skip for ranges >7 days (exceeds tool limit).
+4. Read `../../knowledge/thresholds.md` for compliance thresholds
 
 ## Steps — Two Devices (comparison)
 
@@ -43,9 +44,12 @@ Present findings only — no recommendations yet.
 
 "% Time Compliant" = percentage of readings within strictest threshold (target: ≥90% per WELL continuous monitoring).
 
+**Outdoor Context (if available):** Average outdoor AQI [avg], worst [worst] ([label]), best [best] ([label]) during the analysis period. Note if indoor PM2.5 or CO2 spikes correlate with poor outdoor AQ periods. If outdoor data is unavailable or range exceeds 7 days, omit this section.
+
 **Patterns Detected:**
 - Daily: peak hours, occupancy correlation (CO2 as proxy), overnight recovery
 - Weekly: weekday vs weekend, day-of-week trends
+- Indoor-outdoor correlation: note if indoor exceedances coincide with elevated outdoor AQI
 
 **Threshold Exceedances:** Periods where parameters exceeded limits — duration, frequency.
 
