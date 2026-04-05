@@ -1,19 +1,18 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "inbiot-anne",
+  "version": "1.0.0",
+  "description": "inBiot Anne — WELL AP IAQ Consultant Plugin",
   "owner": {
     "name": "Miguel Escribano",
     "email": "mescribano@inbiot.es"
-  },
-  "metadata": {
-    "description": "inBiot Anne — WELL AP IAQ Consultant Plugin",
-    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "inbiot-anne",
       "description": "Anne — WELL AP IAQ consultant with live InBiot sensor data. Analyzes air quality, WELL v2 compliance, ventilation, and health risk across monitored spaces.",
       "source": "./",
-      "category": "monitoring"
+      "category": "productivity"
     }
   ]
 }
