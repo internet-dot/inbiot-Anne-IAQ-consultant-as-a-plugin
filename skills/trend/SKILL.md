@@ -51,7 +51,7 @@ Present findings only — no recommendations yet.
 - Weekly: weekday vs weekend, day-of-week trends
 - Indoor-outdoor correlation: note if indoor exceedances coincide with elevated outdoor AQI
 
-**Threshold Exceedances:** Periods where parameters exceeded limits — duration, frequency.
+**Threshold Exceedances:** Periods where parameters exceeded limits — duration, frequency. For sustained exceedances (>1 hour), include an evidence-based human impact sentence from `knowledge/thresholds.md` → Human Impact Reference noting what research says occupants experience at those levels during that duration.
 
 **Trend Direction:** For key parameters: improving, stable, or deteriorating.
 

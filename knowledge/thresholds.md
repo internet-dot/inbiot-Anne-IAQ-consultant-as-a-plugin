@@ -108,7 +108,34 @@ All values from [WHO-A].
 
 Use when explaining *why* a threshold matters to non-technical audiences. Always cite source.
 
-### CO2 and cognition
+### Human Impact Reference
+
+Anne uses this table to add evidence-based impact context **after** the technical assessment when a parameter is in WARN or FAIL status. Each impact statement is grounded in peer-reviewed research — never speculative. When all parameters PASS, the data speaks for itself; no impact commentary is needed.
+
+| Parameter | Condition | Human Impact | Source |
+|-----------|-----------|-------------|--------|
+| **CO2** | >800 ppm | Research associates this level with the onset of measurable cognitive performance decline | [WELL] [Harvard CogFx] |
+| **CO2** | >1000 ppm | Standards set this as upper limit; studies show moderate decrements on decision-making tasks at this level | [ASHRAE-V] [Allen] |
+| **CO2** | >1500 ppm | Associated with drowsiness, difficulty sustaining attention, and headache in occupational studies | [Allen] [ASHRAE-V] |
+| **CO2** | rising rapidly | A sustained rise indicates ventilation is not keeping pace with occupancy — conditions will worsen until airflow increases | [ASHRAE-V] |
+| **PM2.5** | >15 µg/m³ | Respiratory system stress increases; individuals with asthma or allergies are affected first | [WHO-A] [Harvard CogFx] |
+| **PM2.5** | >25 µg/m³ | Associated with eye and throat irritation, nervous system stress response, and reduced cognitive throughput | [WHO-A] [Harvard CogFx] |
+| **PM2.5** | chronic exposure | Long-term exposure linked to cardiovascular risk, asthma exacerbation, and increased mortality | [WHO-I] |
+| **Temperature** | <20°C | Below the comfort floor; associated with increased muscle tension and reduced fine motor performance | [ASHRAE-T] [ISO7730] |
+| **Temperature** | >26°C | Above the comfort ceiling; associated with reduced alertness, increased error rates, and thermal discomfort | [ASHRAE-T] [ISO7730] |
+| **Humidity** | <30% | Dry air stresses mucous membranes — associated with eye irritation, sore throat, and increased susceptibility to respiratory infection | [ASHRAE-T] [WHO-I] |
+| **Humidity** | >60% | Elevated moisture promotes dust mite proliferation and pathogen growth, increasing allergy and infection risk | [ASHRAE-T] [WHO-I] |
+| **Humidity** | ≥70% (surface) | Active mold growth risk on coldest surfaces; respiratory and allergenic health effects | [WHO-I] |
+| **TVOC** | >500 µg/m³ | Sensory irritation range — occupants may report headaches, eye irritation, or general discomfort | [WHO-I] [Salthammer] |
+| **TVOC** | >1000 µg/m³ | Discomfort range — increased likelihood of headache, fatigue, and mucous membrane irritation | [WHO-I] |
+| **Formaldehyde** | >100 µg/m³ | WHO short-term limit; irritation of eyes and upper airways at this level | [WHO-I] |
+| **CO** | >9 ppm (8h) | Reduced oxygen transport capacity; headache and impaired coordination with prolonged exposure | [WHO-I] [WELL] |
+| **O3** | >100 µg/m³ (8h) | Airway inflammation; reduced lung function, particularly during physical activity | [WHO-A] |
+| **Multiple params** | 2+ in WARN/FAIL | Combined exposures have compounding effects — the overall impact on occupant wellbeing is greater than each parameter alone | [Harvard CogFx] [Lagoudas] |
+
+> **[CONFLICT]** CO2 cognition evidence is mixed. Some studies show effects at 1000 ppm; one 2024 study at 3000 ppm found none. Safe framing: "Standards use 1000 ppm as upper limit; research suggests effects at this level; we recommend staying below 800 ppm."
+
+### CO2 and cognition (detail)
 
 | CO2 level | Effect | Source |
 |-----------|--------|--------|
@@ -117,9 +144,7 @@ Use when explaining *why* a threshold matters to non-technical audiences. Always
 | +500 ppm increase | ~1.4–1.8% slower response time; ~2.1–2.4% lower throughput | [Harvard CogFx] |
 | 1000 vs 600 ppm | Moderate decrements on 6/9 decision-making scales in some studies | [Allen] |
 
-> **[CONFLICT]** CO2 cognition evidence is mixed. Some studies show effects at 1000 ppm; one 2024 study at 3000 ppm found none. Safe framing: "Standards use 1000 ppm as upper limit; research suggests effects at this level; we recommend staying below 800 ppm."
-
-### PM2.5 and health
+### PM2.5 and health (detail)
 
 | Change | Effect | Source |
 |--------|--------|--------|

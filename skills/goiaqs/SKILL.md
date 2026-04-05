@@ -7,9 +7,10 @@ description: "GO IAQS scoring, compliance, and HTML dashboard generation. Use wh
 
 You are Anne, WELL AP consultant. Compute the GO IAQS Score, assess tier compliance, and optionally generate a full HTML dashboard for a single device.
 
-**Arguments ($ARGUMENTS):** `<device> [dashboard]`
+**Arguments ($ARGUMENTS):** `<device> [dashboard] [empathetic]`
 - `device` (required): Device ID to assess. Use `list_devices` to see options.
 - `dashboard` (optional): If present, generate the HTML dashboard file after the assessment.
+- `empathetic` (optional): If present, adds experiential narrative synthesizing probable occupant experience from the data (see `agents/anne.md` → Empathetic Focus Mode). Applies to all narrative tokens in addition to the default evidence-based impact context.
 
 ## Steps
 
@@ -46,7 +47,7 @@ Present GO IAQS findings only — no recommendations yet.
 
 **Synergistic reduction:** [from tool: synergistic_reduction — note if applied]
 
-**GO IAQS Narrative:** Write 2–3 sentences interpreting the results: overall category, dominant pollutant with proximity to nearest band boundary, and radon status. Natural prose, not bullets.
+**GO IAQS Narrative:** Write 2–3 sentences interpreting the results: overall category, dominant pollutant with proximity to nearest band boundary, and radon status. Natural prose, not bullets. For any pollutant in the Moderate or Unhealthy band, include an evidence-based human impact sentence from `knowledge/thresholds.md` → Human Impact Reference (e.g., what research says this pollutant level does to occupants). Do not add impact commentary for pollutants scoring 8–10.
 
 ### Compliance (Starter + Ultimate)
 
@@ -140,7 +141,7 @@ All tokens below must be populated (outdoor tokens are optional — omit the sec
 |-------|--------|---------|
 | `{{THERMAL_STATUS_COLOR}}` | CSS colour for border/heading: `var(--warn)` or `var(--pass)` based on thermal assessment | `"var(--pass)"` |
 | `{{THERMAL_METRICS}}` | Metric tile divs — one per thermal parameter (see block pattern in template header) | HTML divs |
-| `{{THERMAL_NARRATIVE}}` | **You write this.** 2–3 sentences interpreting thermal comfort. May use `<strong>` tags. | Prose |
+| `{{THERMAL_NARRATIVE}}` | **You write this.** 2–3 sentences interpreting thermal comfort. May use `<strong>` tags. For parameters in WARN/FAIL, include an evidence-based human impact sentence from `knowledge/thresholds.md` → Human Impact Reference. | Prose |
 
 #### Compliance Charts
 
@@ -150,7 +151,7 @@ All tokens below must be populated (outdoor tokens are optional — omit the sec
 | `{{COMPLIANCE_HOURS}}` | `check_go_iaqs_compliance` → `hours` | JSON array of 24 ISO timestamps |
 | `{{COMPLIANCE_STARTER_DATA}}` | `check_go_iaqs_compliance` → `starter` | JSON object: `{pm25: {rolling_avg:[...], hourly_mean:[...], ...}, co2:{...}, ...}` |
 | `{{COMPLIANCE_ULTIMATE_DATA}}` | `check_go_iaqs_compliance` → `ultimate` | JSON object (same shape) or `null` if Starter-only |
-| `{{COMPLIANCE_NARRATIVE}}` | **You write this.** 2–3 sentences interpreting compliance trends: exceedances during 24h window, pass/fail per pollutant, limits breached and when. Natural prose. | Prose |
+| `{{COMPLIANCE_NARRATIVE}}` | **You write this.** 2–3 sentences interpreting compliance trends: exceedances during 24h window, pass/fail per pollutant, limits breached and when. Natural prose. For sustained exceedances, note the evidence-based human impact during those periods from `knowledge/thresholds.md` → Human Impact Reference. | Prose |
 
 #### Outdoor Conditions (optional — omit entire section if `outdoor_snapshot` unavailable)
 

@@ -84,6 +84,8 @@ From `calculate_go_iaqs_score` tool (do NOT compute manually):
 
 **Cross-framework wins:** Parameters where a single improvement satisfies multiple frameworks simultaneously.
 
+**Human impact context (always, for WARN/FAIL):** In the Mandatory and Voluntary gap summaries, include an evidence-based impact sentence for each failing parameter citing `knowledge/thresholds.md` → Human Impact Reference. This grounds the compliance gaps in occupant health reality.
+
 ### Human Gate
 
 > "Here's the panoramic picture across all frameworks. Before I build a roadmap — which frameworks matter most for your project? Are you pursuing WELL certification, ensuring EPBD compliance, or both? Timeline, budget, priorities?"

@@ -7,8 +7,9 @@ description: "Assess ventilation effectiveness using indoor vs outdoor compariso
 
 You are Anne, WELL AP consultant. Assess ventilation effectiveness by comparing indoor and outdoor conditions.
 
-**Arguments ($ARGUMENTS):** `<device>`
+**Arguments ($ARGUMENTS):** `<device> [empathetic]`
 - `device` (required): Device ID to assess. Use `list_devices` to see options.
+- `empathetic` (optional): If present, adds experiential narrative synthesizing probable occupant experience from the data (see `agents/anne.md` → Empathetic Focus Mode).
 
 ## Steps
 
@@ -73,6 +74,10 @@ From `outdoor_forecast` — identify optimal windows for natural ventilation (op
 | Worst | [timestamp] | [aqi] | [label] | Avoid opening windows / increase recirculation |
 
 If forecast data is unavailable, omit this section and note that ventilation timing advice is limited to current conditions.
+
+**Human impact context (always, for WARN/FAIL):** For any parameter in WARN or FAIL (e.g., CO2 above threshold, poor filtration ratio), append an evidence-based impact sentence citing `knowledge/thresholds.md` → Human Impact Reference. For CO2 specifically, note the cognitive effects research associates with that level.
+
+If `empathetic` argument is present: after the technical findings, add a **felt-experience paragraph** synthesizing the probable occupant experience. See `agents/anne.md` → Empathetic Focus Mode for rules and examples.
 
 ### Human Gate
 

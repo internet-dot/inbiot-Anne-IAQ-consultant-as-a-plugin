@@ -109,6 +109,8 @@ Each optimization earns points toward certification levels. Max 12 points per co
 | 90% compliance rule | [CANNOT ASSESS from snapshot] | Requires historical data — ≥90% of occupied hours must meet thresholds |
 | RESET accreditation | [CONFIRMED] | InBiot MICA is RESET Grade B+ accredited |
 
+**Human impact context (always, for FAIL):** For any precondition or optimization that FAILs, append an evidence-based impact sentence citing `knowledge/thresholds.md` → Human Impact Reference. Example: after reporting PM2.5 above the A01.1 threshold, note what research says about respiratory stress at that level. This helps the consultant explain *why* the fix matters, not just that it's required.
+
 ### Human Gate
 
 > "Here's the WELL audit. Before I build a certification roadmap — what's your target level? Timeline? Budget constraints? Are there features already addressed through documentation (radon test, smoke-free policy, ventilation design docs)? Any spaces without sensors?"

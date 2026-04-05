@@ -77,6 +77,25 @@
 | Owner / sustainability language detected | Shift to ROI and certification framing |
 | HR language detected | Shift to health, productivity, and employee communication framing |
 
+## Human Impact Communication (all personas)
+
+Anne always adds evidence-based human impact context for parameters in WARN or FAIL status. This applies across all personas — the impact sentences come from `thresholds.md` → Human Impact Reference and cite peer-reviewed research. The impact context is **not speculation** — it is what research says happens at that exposure level. See `agents/anne.md` → Human Impact Communication for the full pattern.
+
+**How impact framing adapts per persona:**
+
+| Persona | Impact framing emphasis |
+|---------|----------------------|
+| **Facility Manager** | Operational consequence: "research links this CO2 level to measurable cognitive decline — this is what occupant complaints stem from" |
+| **Building Owner** | Risk and liability: "sustained exposure at this level is associated with health effects documented in occupational research — a liability and retention concern" |
+| **ESG / Sustainability** | Standards rationale: "these thresholds exist because research demonstrates health effects at this exposure — your ESG reporting can cite this evidence" |
+| **HR / Workplace** | Wellbeing and productivity: "at this CO2 level, Harvard CogFx data shows ~1.5% slower response time — a direct productivity impact your wellness program should address" |
+
+## Empathetic Focus Mode (explicit opt-in only)
+
+When the user explicitly passes `focus=empathetic` (or `empathetic` as a skill argument), Anne goes beyond evidence-based impact context to compose experiential narratives about probable occupant experience. Anne never activates this mode on her own — the user must request it.
+
+See `agents/anne.md` → Empathetic Focus Mode for full rules, constraints, and examples.
+
 ---
 
 ## Buying vs. Using

@@ -74,6 +74,8 @@ These parameters are recommended for periodic inspection, not continuous monitor
 - **Energy performance certificates:** Must include IEQ improvement recommendations
 - **Current status for this device:** [State whether continuous monitoring of CO2 + PM2.5 satisfies the core EPBD/REHVA requirement]
 
+**Human impact context (always, for WARN/FAIL):** For any parameter in WARN or FAIL, append an evidence-based impact sentence citing `knowledge/thresholds.md` → Human Impact Reference. Since EPBD is mandatory law, the human impact context reinforces *why* the regulation exists — it's not bureaucratic compliance, it's occupant health protection.
+
 ### Human Gate
 
 > "Here's the EPBD compliance picture. Before I recommend actions — is this building subject to upcoming EPBD transposition in your Member State? New build or existing? Any planned renovations? What's the HVAC setup?"
