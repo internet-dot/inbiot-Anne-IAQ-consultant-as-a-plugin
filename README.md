@@ -25,7 +25,7 @@ No copy-pasting readings into a chat. No prompting from scratch. Anne knows the 
           ┌────────────────────┼────────────────────┐
           ▼                    ▼                     ▼
    ┌────────────┐     ┌──────────────┐      ┌────────────┐
-   │  assess     │     │  well / epbd │      │  ventilate │    ... 8 skills total
+   │  assess     │     │  well / epbd │      │  ventilate │    ... 9 skills total
    │  goiaqs     │     │  benchmark   │      │  trend     │
    └──────┬─────┘     └──────┬───────┘      └──────┬─────┘
           │                  │                      │
@@ -144,13 +144,14 @@ Each skill is a structured workflow that tells Anne exactly which MCP tools to c
 | Skill | What Anne does | MCP tools used | Knowledge consulted |
 |-------|----------------|----------------|---------------------|
 | **anne** | Umbrella entry point — loads persona from `agents/anne.md` and routes to the matching specialist skill | (delegates to specialist) | — |
-| **assess** | Air quality snapshot — single device or `all`. Optional `health` or `daily-summary` focus. | `get_all_devices_summary` or `get_latest_measurements`, `outdoor_snapshot`, `forecast_co2` | `thresholds.md`, `parameters.md` |
+| **help** | User onboarding — lists available devices, skills, focus options, and how Anne works. Reads from `agents/anne.md` as single source of truth. | `list_devices` | — |
+| **assess** | Air quality snapshot — single device or `all`. Optional `health`, `daily-summary`, or `empathetic` focus. | `get_all_devices_summary` or `get_latest_measurements`, `outdoor_snapshot`, `forecast_co2` | `thresholds.md`, `parameters.md` |
 | **epbd** | EU EPBD/REHVA/TAIL compliance assessment against mandatory requirements. | `get_latest_measurements`, `outdoor_snapshot` | `epbd_reference.md`, `thresholds.md` |
 | **well** | WELL v2 feature-by-feature audit (A01–A08, T01–T07), preconditions vs optimizations, certification roadmap. | `get_latest_measurements`, `indoor_vs_outdoor` | `well_reference.md`, `thresholds.md` |
-| **goiaqs** | GO IAQS scoring, compliance, and HTML dashboard generation. | `get_latest_measurements`, `calculate_go_iaqs_score`, `check_go_iaqs_compliance`, `outdoor_snapshot` | `go_iaqs_reference.md`, `templates/go-iaqs-dashboard.html` |
+| **goiaqs** | GO IAQS scoring, compliance, and optional HTML dashboard. Optional `empathetic` argument. | `get_latest_measurements`, `calculate_go_iaqs_score`, `check_go_iaqs_compliance`, `outdoor_snapshot` | `go_iaqs_reference.md`, `templates/go-iaqs-dashboard.html` |
 | **benchmark** | Cross-framework comparison — all standards side by side (WELL, EPBD, TAIL, GO IAQS, WHO, ASHRAE). | `get_latest_measurements`, `calculate_go_iaqs_score`, `check_go_iaqs_compliance` | `thresholds.md`, `well_reference.md`, `epbd_reference.md`, `go_iaqs_reference.md` |
 | **trend** | Trend analysis or side-by-side device comparison. | `detect_patterns`, `get_data_statistics`, `outdoor_history` (or `get_latest_measurements` ×2 for comparison) | `thresholds.md` |
-| **ventilate** | Ventilation effectiveness — indoor vs outdoor with filtration assessment and CO2 trajectory. | `get_latest_measurements`, `indoor_vs_outdoor`, `outdoor_forecast`, `forecast_co2` | `thresholds.md`, `parameters.md` |
+| **ventilate** | Ventilation effectiveness — indoor vs outdoor with filtration assessment and CO2 trajectory. Optional `empathetic` argument. | `get_latest_measurements`, `indoor_vs_outdoor`, `outdoor_forecast`, `forecast_co2` | `thresholds.md`, `parameters.md` |
 
 **Focus options** (assess, goiaqs, ventilate): `health` (sensitive population framing), `daily-summary` (concise end-of-day, assess only), `empathetic` (experiential narrative about probable occupant experience, explicit opt-in — see "Human impact communication" below).
 
@@ -158,13 +159,14 @@ Each skill is a structured workflow that tells Anne exactly which MCP tools to c
 
 | Skill | Claude Code | Codex | Cursor |
 |-------|-------------|-------|--------|
+| help | `/inbiot-anne:help` | `$help` or ask: "what can you do?" | ask naturally |
 | assess | `/inbiot-anne:assess <scope> [focus]` | `$assess <scope> [focus]` | `/assess <scope> [focus]` or ask naturally |
 | epbd | `/inbiot-anne:epbd <device>` | `$epbd <device>` | `/epbd <device>` |
 | well | `/inbiot-anne:well <device> [level]` | `$well <device> [level]` | `/well <device> [level]` |
-| goiaqs | `/inbiot-anne:goiaqs <device> [dashboard]` | `$goiaqs <device> [dashboard]` | `/goiaqs <device> [dashboard]` |
+| goiaqs | `/inbiot-anne:goiaqs <device> [dashboard] [empathetic]` | `$goiaqs <device> [dashboard]` | `/goiaqs <device> [dashboard]` |
 | benchmark | `/inbiot-anne:benchmark <device>` | `$benchmark <device>` | `/benchmark <device>` |
 | trend | `/inbiot-anne:trend <device> [device2] <start> <end> [param]` | `$trend <device> <start> <end> [param]` | natural language |
-| ventilate | `/inbiot-anne:ventilate <device>` | `$ventilate <device>` | `/ventilate <device>` |
+| ventilate | `/inbiot-anne:ventilate <device> [empathetic]` | `$ventilate <device>` | `/ventilate <device>` |
 
 ---
 
@@ -259,6 +261,11 @@ The `ventilate` skill depends on outdoor weather context from the MCP server's w
 - [ ] **Finish Codex end-to-end validation** — install/refresh from GitHub, verify skill discovery, MCP connectivity, and confirm that root-relative references work without a Codex-specific pass
 - [ ] **Verify `SessionStart` hook longevity** — monitor across Claude Code updates; fallback is moving greeting into `CLAUDE.md`
 - [ ] **Rename repo directory** — current name `inbiot-Anne-IAQ-consultant-as-a-plugin` is long; target: `inbiot-anne`
+- [ ] **Test empathetic mode** against real sensor data — verify guardrails hold (flagged as inference, validation prompt present, no creative writing drift)
+- [x] Add human impact communication — evidence-based impact sentences for WARN/FAIL parameters, Human Impact Reference table in `thresholds.md` (18 entries)
+- [x] Add empathetic focus mode — explicit opt-in via `focus=empathetic` in assess, goiaqs, ventilate
+- [x] Add output format awareness — Anne considers visual outputs (charts, gauges, status grids) when platform supports them
+- [x] Add `/help` skill — cross-platform onboarding, reads from `agents/anne.md` as single source of truth
 - [x] Fix Codex skill path resolution — specialist skills now use explicit relative paths to shared `knowledge/` and sibling skills
 - [x] Add Codex marketplace metadata — `.agents/plugins/marketplace.json` added
 - [x] Add LICENSE file — MIT LICENSE added to both plugin and MCP server repos
