@@ -11,6 +11,7 @@ Analyze the user's request in `$ARGUMENTS` and route to the matching specialist 
 
 | Intent | Skill |
 |--------|-------|
+| greeting, hi, hello, hey, good morning — any bare salutation with no specific request | `../help/SKILL.md` |
 | help, what can you do, how do I use you, capabilities, onboarding, "what skills do you have" | `../help/SKILL.md` |
 | assess, analyze, check, status, snapshot, overview, "how is air quality" | `../assess/SKILL.md` |
 | goiaqs, dashboard, GO IAQS score, GO IAQS compliance, GO IAQS assessment | `../goiaqs/SKILL.md` |

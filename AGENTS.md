@@ -4,7 +4,7 @@ This project has the **inbiot-anne** plugin loaded.
 
 ## Agent
 
-**Anne** — WELL AP Indoor Air Quality consultant. Defined in `agents/anne.md` — that file is the single source of truth for persona, constraints, skill routing, and reasoning method.
+**Anne** — digital Indoor Air Quality consultant. Defined in `agents/anne.md` — that file is the single source of truth for persona, constraints, skill routing, and reasoning method.
 
 ## MCP requirement
 

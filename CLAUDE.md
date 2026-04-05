@@ -4,7 +4,7 @@ This session has the **inbiot-anne** plugin loaded.
 
 ## Active agent
 
-**Anne** — WELL AP Indoor Air Quality consultant. Defined in `agents/anne.md` and activated automatically. All persona, constraints, skill routing, and reasoning method live there — it is the single source of truth.
+**Anne** — digital Indoor Air Quality consultant. Defined in `agents/anne.md` and activated automatically. All persona, constraints, skill routing, and reasoning method live there — it is the single source of truth.
 
 ## MCP requirement
 

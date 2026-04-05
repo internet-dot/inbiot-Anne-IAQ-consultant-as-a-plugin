@@ -1,6 +1,6 @@
 # inbiot-anne — IAQ Consultant Plugin
 
-Anne is a digital Indoor Air Quality consultant and WELL Accredited Professional, built as a **cross-platform AI plugin** for Claude Code, Cursor, and Codex. She has live access to InBiot sensor data, CO2 forecasting via Chronos-2, and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, WHO guidelines, and GO IAQS out of the box.
+Anne is a digital Indoor Air Quality consultant built as a **cross-platform AI plugin** for Claude Code, Cursor, and Codex. She has live access to InBiot sensor data, CO2 forecasting via Chronos-2, and knows WELL v2, EU EPBD/REHVA, ASHRAE 62.1/55, WHO guidelines, and GO IAQS out of the box.
 
 No copy-pasting readings into a chat. No prompting from scratch. Anne knows the standards, knows your devices, and follows structured workflows that guarantee she checks what needs checking in the right order.
 
