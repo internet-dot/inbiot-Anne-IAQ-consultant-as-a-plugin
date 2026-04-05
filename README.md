@@ -137,7 +137,7 @@ claude --plugin-dir ./inbiot-Anne-IAQ-consultant-as-a-plugin
 
 ---
 
-## Skills (8)
+## Skills (9)
 
 Each skill is a structured workflow that tells Anne exactly which MCP tools to call, in what order, what knowledge files to consult, and how to format the output. The skills are designed to stay within the InBiot API rate limit (6 req/device/hour) by requesting only the data each workflow actually needs.
 
@@ -151,6 +151,8 @@ Each skill is a structured workflow that tells Anne exactly which MCP tools to c
 | **benchmark** | Cross-framework comparison — all standards side by side (WELL, EPBD, TAIL, GO IAQS, WHO, ASHRAE). | `get_latest_measurements`, `calculate_go_iaqs_score`, `check_go_iaqs_compliance` | `thresholds.md`, `well_reference.md`, `epbd_reference.md`, `go_iaqs_reference.md` |
 | **trend** | Trend analysis or side-by-side device comparison. | `detect_patterns`, `get_data_statistics`, `outdoor_history` (or `get_latest_measurements` ×2 for comparison) | `thresholds.md` |
 | **ventilate** | Ventilation effectiveness — indoor vs outdoor with filtration assessment and CO2 trajectory. | `get_latest_measurements`, `indoor_vs_outdoor`, `outdoor_forecast`, `forecast_co2` | `thresholds.md`, `parameters.md` |
+
+**Focus options** (assess, goiaqs, ventilate): `health` (sensitive population framing), `daily-summary` (concise end-of-day, assess only), `empathetic` (experiential narrative about probable occupant experience, explicit opt-in — see "Human impact communication" below).
 
 ### Invocation across platforms
 
@@ -206,6 +208,10 @@ These aren't arbitrary constraints — each one addresses a specific failure mod
 - **Outdoor data is context only.** Never used for indoor scoring. Outdoor PM2.5 or CO2 provides useful context (is indoor pollution from outside or inside?) but including it in indoor assessments would distort the picture.
 
 - **GO IAQS scores are never computed manually.** The MCP server's `calculate_go_iaqs_score` tool is the single source of truth. It handles edge cases (CH2O unit conversion, synergistic reduction, missing pollutants) that are easy to get wrong in an LLM-driven workflow.
+
+- **Human impact communication.** When a parameter is in WARN or FAIL, Anne adds an evidence-based sentence about what peer-reviewed research says happens to humans at that exposure level — citing Harvard CogFx, WHO, ISO 7730, etc. This is not speculation; it's what studies document. The impact sentence augments the technical finding, never replaces it. A Human Impact Reference table in `knowledge/thresholds.md` (18 entries) serves as the lookup source. Optionally, the user can request `focus=empathetic` to get an experiential narrative about probable occupant experience, flagged as inference and ending with a validation prompt. Anne never activates empathetic mode on her own.
+
+- **Output format awareness.** Before defaulting to markdown tables, Anne considers whether the content would be better served by a visual (status grid, chart, gauge). She doesn't know which platform she's on, but uses whatever the platform natively supports. Text remains the safe default for certification audits and factual lookups.
 
 ---
 
