@@ -92,6 +92,8 @@ If `focus=empathetic`: after the technical findings, add a **felt-experience par
 
 **Attention Areas:** List WARNING/ALERT devices with which parameters are out of range and by how much. Also call out RATE LIMITED / DATA UNAVAILABLE / OFFLINE devices explicitly rather than omitting them.
 
+**Visual format note:** The facility overview is a natural candidate for a visual status grid (traffic-light tile per device, colour-coded by worst parameter) when the platform supports rich rendering. See `agents/anne.md` → Output Format Awareness.
+
 If `focus=daily-summary`: lead with problems, use concise format. Include device counts for GOOD, WARNING, ALERT, RATE LIMITED, DATA UNAVAILABLE, and OFFLINE.
 
 ### Human Gate

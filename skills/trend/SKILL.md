@@ -55,6 +55,8 @@ Present findings only — no recommendations yet.
 
 **Trend Direction:** For key parameters: improving, stable, or deteriorating.
 
+**Visual format note:** Time series patterns (daily cycles, weekly trends, exceedance periods) are better communicated as charts or heatmaps when the platform supports rich rendering. See `agents/anne.md` → Output Format Awareness.
+
 ### Two Devices — Comparison
 
 #### Comparison: [Device 1] vs [Device 2]
