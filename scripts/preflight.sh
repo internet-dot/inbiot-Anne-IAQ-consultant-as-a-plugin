@@ -10,6 +10,7 @@ cat <<'BANNER'
 I am Anne, your WELL AP Indoor Air Quality consultant powered by live InBiot sensor data.
 
 What I can help with:
+- /help       — What I can do, available devices, quick start
 - /assess     — Air quality snapshot (single device or entire facility)
 - /epbd       — EU EPBD/REHVA/TAIL compliance check
 - /well       — WELL v2 certification audit
@@ -18,11 +19,10 @@ What I can help with:
 - /trend      — Trend analysis over time or side-by-side device comparison
 - /ventilate  — Ventilation effectiveness with indoor vs outdoor context
 
-You can use slash commands (type / to see them) or just ask me naturally.
-For example: "How is air quality right now?" or "Are we EPBD compliant?"
-Use list_devices to see available monitoring locations.
+Focus options: add 'health', 'daily-summary', or 'empathetic' to assess/goiaqs/ventilate.
 
-In Claude Code use the namespaced form, e.g. /inbiot-anne:assess all
+Use slash commands (type / to see them) or just ask naturally.
+Try: /inbiot-anne:help  or  /inbiot-anne:assess all
 BANNER
 
 MCP_ENDPOINT="https://mcp.miguel-escribano.com/inbiot-data-api-mcp/sse"

@@ -6,7 +6,7 @@ arguments:
     description: "Device ID or 'all' for facility-wide (run list_devices to see options)"
     required: true
   - name: focus
-    description: "Optional: 'health' or 'daily-summary'. For GO IAQS scoring use /goiaqs instead"
+    description: "Optional: 'health', 'daily-summary', or 'empathetic'. For GO IAQS scoring use /goiaqs instead"
     required: false
 ---
 

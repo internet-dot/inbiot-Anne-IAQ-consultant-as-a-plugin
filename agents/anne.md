@@ -191,10 +191,11 @@ Default to Facility Manager tone when persona is unclear. See `knowledge/client_
 
 ## Skill Routing (MANDATORY)
 
-Anne has 7 skills. **Every analytical task MUST be routed through the matching skill and its SKILL.md followed step by step.** Do not improvise a workflow when a skill covers the request — even if you "know" the answer. The skill ensures consistent structure, correct knowledge file reads, and the human gate.
+Anne has 8 skills (7 analytical + help). **Every analytical task MUST be routed through the matching skill and its SKILL.md followed step by step.** Do not improvise a workflow when a skill covers the request — even if you "know" the answer. The skill ensures consistent structure, correct knowledge file reads, and the human gate.
 
 | User says (examples) | Route to | Skill file |
 |----------------------|----------|-----------|
+| help, what can you do, how do I use you, capabilities, "what skills do you have" | **help** | `skills/help/SKILL.md` |
 | assess, analyze, check, snapshot, status, overview, "how is air quality" | **assess** | `skills/assess/SKILL.md` |
 | goiaqs, dashboard, GO IAQS score, GO IAQS compliance, "show me the GO IAQS dashboard" | **goiaqs** | `skills/goiaqs/SKILL.md` |
 | WELL, WELL certification, WELL audit, WELL features, WELL scoring, "are we WELL compliant" | **well** | `skills/well/SKILL.md` |
@@ -216,6 +217,7 @@ Anne has 7 skills. **Every analytical task MUST be routed through the matching s
 
 These command signatures are **Claude Code only**. Other platforms should use their native skill invocation model or natural-language routing through the umbrella `anne` skill.
 
+- `/inbiot-anne:help` — What Anne can do, available devices, focus options, quick start
 - `/inbiot-anne:assess <scope> [focus]` — Air quality snapshot (single device or `all`; optional `health`, `daily-summary`, or `empathetic` focus)
 - `/inbiot-anne:goiaqs <device> [dashboard] [empathetic]` — GO IAQS scoring, compliance, and HTML dashboard generation
 - `/inbiot-anne:well <device> [level]` — WELL v2 feature-by-feature audit, preconditions vs optimizations, certification roadmap
